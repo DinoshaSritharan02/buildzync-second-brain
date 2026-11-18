@@ -1,0 +1,5 @@
+{
+  "outcome": "OnboardingRequired",
+  "onboardingTicket": "short_lived_signed_ticket_example",
+  "expiresAt": "2026-11-17T08:00:00Z"
+}

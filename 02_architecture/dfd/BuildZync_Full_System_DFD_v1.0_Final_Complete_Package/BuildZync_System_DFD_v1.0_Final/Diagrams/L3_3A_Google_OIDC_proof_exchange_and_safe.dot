@@ -1,0 +1,29 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 3  |  Google OIDC proof exchange and safe account linking (P1 detail)";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D1" [label="D1 Identity & Sessions",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"q5" [label="A.5 Issue own BuildZync session",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"q3" [label="A.3 Resolve issuer+subject",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"q1" [label="A.1 Start state / PKCE attempt",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"q4" [label="A.4 Provision or secure-link user",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"q2" [label="A.2 Validate Google identity proof",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_G" [label="Google\nOIDC Identity Provider",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_O" -> "q1" [label="Owner Google login\nintent"];
+"E_C" -> "q1" [label="PM Google login intent"];
+"q1" -> "D1" [label="Short-lived OAuth\nattempt state"];
+"q1" -> "E_G" [label="Authorized OIDC\nchallenge"];
+"E_G" -> "q2" [label="Code / signed ID token"];
+"q2" -> "D1" [label="Attempt state / nonce"];
+"q2" -> "q3" [label="Verified iss, aud, exp,\nnonce, sub"];
+"q3" -> "D1" [label="Read issuer+subject\nmapping"];
+"q3" -> "q4" [label="User exists OR needs\nproof-of-link"];
+"q4" -> "D1" [label="Unique provider identity\n/ BuildZync user"];
+"q4" -> "q5" [label="Role and eligibility\ncontext"];
+"q5" -> "D1" [label="BuildZync refresh\nsession"];
+"q5" -> "E_O" [label="Own session / onboarding\naction"];
+"q5" -> "E_C" [label="PM session /\nverification pending"];
+}

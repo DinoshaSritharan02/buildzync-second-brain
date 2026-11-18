@@ -1,0 +1,29 @@
+data_packet,owner_process,conceptual_fields,classification,logical_store,invariant
+IdentityProof,P1,OIDC signed proof or password/OTP attempt; Google issuer/sub claim,Identity/Secrets,D1,"Public auth flow, not public account data"
+BuildZyncSession,P1,"Application JWT, rotated refresh session, role/assignment projection",Restricted,D1,Token is not stored in ordinary client business state
+VerificationCase,P2/P10,"BRN/CIDA evidence refs, review state, decision and appeal",Restricted,D2,Admin review; PM sees own decision
+ContractorDirectoryProjection,P2,"Verified firm public name, services, eligibility and portfolio",Public/Scoped,D2,Never include Vault pricing/internal margin
+OwnerProjectBrief,P3,"Project type, budget, site details, scope, drawings",Private Owner/Invited PM,D3/F1,Invite-specific projection only
+TenderInvitation,P3,One direct invite OR 2–3 competitive invitation IDs,Tender-party scoped,D3,No public tender marketplace
+QuotationVersion,P3,"Immutable BOQ items, LKR amounts, submitted revision",Owner + invited PM,D3,No Owner editing of PM rates
+AgreementConfirmation,P3,Exact quote/scope version and each party consent record,Parties only,D3,Two confirmations needed for activation
+TaskEvidence,P4,"Assigned task, progress, evidence IDs, submitted revision",SS+PM; published to Owner,D4/F1,PM publication gate
+OwnerTaskInspection,P4,"Accept/Flag Issue, reason and task/milestone status",Owner+PM,D4,Task acceptance separate from milestone sign-off
+DailySiteReport,P5,"Work day, crew, summary, photos, review, publication",SS+PM; published to Owner,D5/F1,Drafts internal until published
+MaterialNeed,P6,"Material item, units, quantity, required date",SS+PM,D6,Not an order
+PurchaseOrderLine,P6,"External vendor contact, expected quantity, PM price",PM only; SS redacted,D6,No vendor authenticated transaction
+GoodsReceiptAttestation,P6,"Actual, accepted, damaged/rejected qty, reporter, evidence",SS write; PM review,D6/F1,Stock from accepted physical qty
+FinancialClaim,P7,"Draft/submitted claim, version, LKR minor units, attachments",Owner + PM limited,D7/F1,Draft and submission distinct
+ExternalPaymentSent,P7,"Owner-entered bank reference, transfer proof",Owner + relevant PM,D7/F1,Not verified settlement
+BankCreditVerification,P7,"PM-side actual receipt, bank reference, allocations",PM authoritative on receipt,D7,Partial allocations supported
+ProjectDocumentRevision,P8,"File version ID, classification, review, publication",Role + published only Owner,D8/F1,Upload != publish
+ProjectConversationMessage,P8,"Thread/channel, author, message, attachment ID",Role scoped,D8,Chat not a legal decision
+VariationAssessment,P8,"Exact revision, scope/time/cost proposed impact",Owner+PM,D7,AI may only draft
+OwnerDecision,P8,"Exact revision approved/rejected, actor, reason",Owner authoritative,D7,Only approved revision may adjust baseline once
+HandoverRevision,P9,"PM package, warranty assets, version + published state",Owner+PM,D8/F1,Return/accept explicit
+AuditEntry,P10/P12,"Actor, role, action, entity, time, correlation, outcome",Admin-safe projection,D9,No unbounded privileged export
+NotificationEnvelope,P12,"Recipient scoped event type, opaque link, delivery status",Recipient only,D9,Deep link reauthorization
+AIJobRequest,P11,"Actor/org/project, feature, input IDs, prompt/model version",Tenant restricted,D10,Server minimises context
+VaultKnowledgeChunk,P11,"Company-owned document chunk, embedding, provenance",PM/company only,D10/F1,Filter by org before retrieval
+AIReviewableOutput,P11,"Validated draft/suggestion, source refs, quality/feedback",Role scoped,D10,Not auto-accepted contractual action
+AIForecastSnapshot,P11,"Cost/schedule risk estimate, assumptions, model version",PM private,D10,Gated until UI and validation approved

@@ -1,0 +1,37 @@
+{
+  "design_status": "FINAL DESIGN REFERENCE - Not implemented or production tested",
+  "source_versions": {
+    "BRD": "v2.2",
+    "Contractor_URS": "v2.2",
+    "Contractor_UI": "v2.1 corrected",
+    "Backend": "v1.0",
+    "API": "v2.4",
+    "DB": "v3.2"
+  },
+  "document_pages_pdf": 25,
+  "docx_tables": 3,
+  "diagrams_embedded": 7,
+  "canonical_screens": 31,
+  "canonical_use_cases": 58,
+  "direct_scoped_api_operations": 117,
+  "direct_pm": 97,
+  "direct_supervisor": 20,
+  "e2e_workflows": 15,
+  "api_gaps": 21,
+  "tests_designed": 58,
+  "tests_executed": 0,
+  "adrs": 18,
+  "api_systemwide_registered": 271,
+  "api_fully_typed": 10,
+  "database_tables_proposed": 98,
+  "open_development_dependencies": [
+    "261 provisional system-wide DTOs",
+    "Google provider integration",
+    "money/tax/rounding signoff",
+    "Engineer permission approval",
+    "private project Owner-link UX",
+    "AI provider and 3 extra alert UX",
+    "hosting/privacy/deployment targets"
+  ],
+  "source_static_inspection_only": true
+}

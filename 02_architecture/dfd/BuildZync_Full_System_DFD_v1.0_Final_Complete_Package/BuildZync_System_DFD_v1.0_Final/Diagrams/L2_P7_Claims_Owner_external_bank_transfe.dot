@@ -1,0 +1,27 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P7  Claims, Owner external bank transfer evidence, PM credit and allocations";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D7" [label="D7 Claims / Payments / Decisions",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p7a" [label="7.1 Draft and submit claim",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p7d" [label="7.4 PM verify bank credit & allocate",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p7c" [label="7.3 Record externally sent payment",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p7b" [label="7.2 Owner claim review",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_C" -> "p7a" [label="Claim category /\nmilestones / LKR minor-\nunits"];
+"p7a" -> "D7" [label="Draft → Submitted claim\nwith version"];
+"D7" -> "p7b" [label="Submitted claim /\nentitlement /\nattachments"];
+"E_O" -> "p7b" [label="Approve / dispute /\nreject with reason"];
+"p7b" -> "D7" [label="Owner claim decision\nevent"];
+"E_O" -> "p7c" [label="Bank transfer reference\nand payment proof"];
+"p7c" -> "F1" [label="Private bank slip object"];
+"p7c" -> "D7" [label="Owner payment-sent event\n(not settlement)"];
+"D7" -> "p7d" [label="Claims / payment-sent /\nexisting allocation"];
+"E_C" -> "p7d" [label="Actual bank credit\nverified / partial\nallocation"];
+"p7d" -> "D7" [label="Received/verified event\n+ idempotent allocations"];
+"p7d" -> "E_O" [label="Reconciled balance /\noutstanding claim"];
+"p7d" -> "E_C" [label="Updated receivable and\npaid status"];
+}

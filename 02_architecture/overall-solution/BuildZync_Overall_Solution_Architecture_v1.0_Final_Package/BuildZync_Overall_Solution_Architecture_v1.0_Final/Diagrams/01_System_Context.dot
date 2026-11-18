@@ -1,0 +1,40 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="transparent", pad="0.3", nodesep="0.37", ranksep="0.58", splines=polyline, outputorder=edgesfirst];
+node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#FFFFFF", fontcolor="#11213D", margin="0.14,0.10", penwidth=1.1];
+edge [fontname="DejaVu Sans", fontsize=8.5, color="#45638C", arrowsize=0.75, fontcolor="#53657F", penwidth=1.25];
+
+rankdir=LR;
+subgraph cluster_people {label="ACTORS"; fontname="DejaVu Sans"; fontsize=13; fontcolor="#27345D"; color="#DAE5F1"; style="rounded,filled"; fillcolor="#F6F8FE";
+owner [label="Project Owner", fillcolor="#E5EAFE"];
+pm [label="Contractor / PM", fillcolor="#FFE6D6"];
+supervisor [label="Assigned Site Supervisor", fillcolor="#E6F7ED"];
+admin [label="Platform Admin", fillcolor="#EFE9FD"];
+}
+subgraph cluster_clients {label="THREE CLIENT APPLICATIONS"; fontname="DejaVu Sans"; fontsize=13; fontcolor="#27345D"; color="#D7E2F3"; style="rounded,filled"; fillcolor="#F5F8FE";
+flutter [label="OWNER MOBILE\nFlutter · Android / iOS", fillcolor="#DCEAFE", color="#8DB2E7"];
+contractor [label="CONTRACTOR WEB\nAngular · PM + restricted supervisor", fillcolor="#FFEDD9", color="#EDC49C"];
+adminapp [label="ADMIN WEB\nSeparate Angular deployment", fillcolor="#EAE0FC", color="#BAA7EA"];
+}
+edgegate [label="HTTPS / REST API\nJWT · OIDC / MFA · RBAC", shape=box, fillcolor="#ECF3FE", color="#91B9E9"];
+backend [label="SHARED ASP.NET CORE BACKEND\nC# · Modular Monolith / Clean Architecture\nBusiness rules · auditing · AI gateway", fillcolor="#E9E3FC", color="#8A72D8", penwidth=2.1, fontsize=13, margin="0.26,0.25"];
+subgraph cluster_core {label="SERVER-SIDE SYSTEMS"; fontname="DejaVu Sans"; fontsize=13; color="#D7EEE4"; style="rounded,filled"; fillcolor="#F6FCF8";
+postgres [label="PostgreSQL 16+\nEF Core · pgvector", fillcolor="#E3F4EC", color="#A0D3B7"];
+files [label="Private Object Storage\nPhotos · drawings · audio", fillcolor="#E3F4EC"];
+worker [label=".NET Worker / Outbox\nAsync delivery · AI/media jobs", fillcolor="#E3F4EC"];
+}
+subgraph cluster_external {label="EXTERNAL PROVIDERS"; fontsize=13; fontname="DejaVu Sans"; color="#F4DFCC"; style="rounded,filled"; fillcolor="#FFF9F1";
+google [label="Google OIDC\nOwner + PM authentication", fillcolor="#FFF0DE"];
+llm [label="AI model providers\nLLM · speech · vision · embeddings", fillcolor="#FFF0DE"];
+notify [label="Email / SMS / Push\nProvider OPEN", fillcolor="#FFF0DE"];
+}
+owner -> flutter;pm -> contractor;supervisor -> contractor;admin -> adminapp;
+flutter -> edgegate; contractor -> edgegate; adminapp -> edgegate;
+edgegate -> backend [label="role-scoped DTOs"];
+backend -> postgres [dir=both, label="transactional data"];
+backend -> files [dir=both, label="authorized assets"];
+backend -> worker [dir=both, label="outbox / jobs"];
+backend -> google [dir=both, label="identity proof"];
+backend -> llm [dir=both, label="AI request / result"];
+worker -> notify [dir=both, label="delivery / receipt"];
+
+}

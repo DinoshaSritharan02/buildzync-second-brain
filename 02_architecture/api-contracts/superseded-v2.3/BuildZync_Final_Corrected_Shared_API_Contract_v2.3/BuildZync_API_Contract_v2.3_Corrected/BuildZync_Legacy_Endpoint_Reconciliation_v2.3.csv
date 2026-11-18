@@ -1,0 +1,180 @@
+﻿source_method,source_path,classification,canonical_target,reason,source_module
+GET,/v1/public/contractors,Retained,/v1/public/contractors,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+GET,/v1/public/contractors/{organisationId},Retained,/v1/public/contractors/{organisationId},Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+POST,/v1/auth/owner/register,Retained,/v1/auth/owner/register,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/contractor/register,Retained,/v1/auth/contractor/register,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/sign-in,Retained,/v1/auth/sign-in,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/mfa/verify,Retained,/v1/auth/mfa/verify,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/recovery/start,Retained,/v1/auth/recovery/start,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/recovery/complete,Retained,/v1/auth/recovery/complete,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/supervisor-invitations/accept,Retained,/v1/auth/supervisor-invitations/accept,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/session/refresh,Retained,/v1/auth/session/refresh,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/auth/sign-out,Retained,/v1/auth/sign-out,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+GET,/v1/me,Retained,/v1/me,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+PATCH,/v1/me,Retained,/v1/me,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+GET,/v1/owner/saved-contractors,Retained,/v1/owner/saved-contractors,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+POST,/v1/owner/saved-contractors,Retained,/v1/owner/saved-contractors,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+DELETE,/v1/owner/saved-contractors/{organisationId},Retained,/v1/owner/saved-contractors/{organisationId},Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+GET,/v1/contractor/company,Retained,/v1/contractor/company,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+PATCH,/v1/contractor/company,Retained,/v1/contractor/company,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+GET,/v1/contractor/company/verification-submissions,Retained,/v1/contractor/company/verification-submissions,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+POST,/v1/contractor/company/verification-submissions,Replaced,/v1/contractor/company/verification-submissions,Use current submission model.,02 Organisations & Verification
+POST,/v1/contractor/company/verification-submissions/{submissionId}/corrections,Retained,/v1/contractor/company/verification-submissions/{submissionId}/corrections,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+GET,/v1/owner/projects,Retained,/v1/owner/projects,Canonical method/route exists after path-variable normalization.,03 Projects
+POST,/v1/owner/projects,Retained,/v1/owner/projects,Canonical method/route exists after path-variable normalization.,03 Projects
+GET,/v1/owner/projects/{projectId},Retained,/v1/owner/projects/{projectId},Canonical method/route exists after path-variable normalization.,03 Projects
+PATCH,/v1/owner/projects/{projectId},Retained,/v1/owner/projects/{projectId},Canonical method/route exists after path-variable normalization.,03 Projects
+POST,/v1/owner/projects/{projectId}/mark-tender-ready,Retained,/v1/owner/projects/{projectId}/mark-tender-ready,Canonical method/route exists after path-variable normalization.,03 Projects
+GET,/v1/contractor/projects,Retained,/v1/contractor/projects,Canonical method/route exists after path-variable normalization.,03 Projects
+GET,/v1/contractor/projects/{projectId},Retained,/v1/contractor/projects/{projectId},Canonical method/route exists after path-variable normalization.,03 Projects
+GET,/v1/supervisor/projects,Retained,/v1/supervisor/projects,Canonical method/route exists after path-variable normalization.,03 Projects
+GET,/v1/supervisor/projects/{projectId},Retained,/v1/supervisor/projects/{projectId},Canonical method/route exists after path-variable normalization.,03 Projects
+GET,/v1/owner/projects/{projectId}/invitations,Replaced,/v1/owner/projects/{projectId}/tenders,Tender round handles direct 1 or competitive 2-3; track via GET tender rounds.,04 Tender & Agreements
+POST,/v1/owner/projects/{projectId}/invitations/{invitationId}/withdraw,Replaced,/v1/owner/projects/{projectId}/tenders,Tender round handles direct 1 or competitive 2-3; track via GET tender rounds.,04 Tender & Agreements
+POST,/v1/owner/projects/{projectId}/invitations,Replaced,/v1/owner/projects/{projectId}/tenders,Tender round handles direct 1 or competitive 2-3; track via GET tender rounds.,04 Tender & Agreements
+GET,/v1/contractor/invitations,Replaced,/v1/contractor/tenders/{tenderId},Tender invitations are scoped via tender operations.,04 Tender & Agreements
+GET,/v1/contractor/invitations/{invitationId},Replaced,/v1/contractor/tenders/{tenderId},Tender invitations are scoped via tender operations.,04 Tender & Agreements
+POST,/v1/contractor/invitations/{invitationId}/respond,Replaced,/v1/contractor/tenders/{tenderId},Tender invitations are scoped via tender operations.,04 Tender & Agreements
+GET,/v1/contractor/invitations/{invitationId}/quotations,Replaced,/v1/contractor/tenders/{tenderId},Tender invitations are scoped via tender operations.,04 Tender & Agreements
+POST,/v1/contractor/invitations/{invitationId}/quotations,Replaced,/v1/contractor/tenders/{tenderId},Tender invitations are scoped via tender operations.,04 Tender & Agreements
+PATCH,/v1/contractor/quotations/{quotationId},Retained,/v1/contractor/quotations/{quotationId},Canonical method/route exists after path-variable normalization.,04 Tender & Agreements
+POST,/v1/contractor/quotations/{quotationId}/submit,Retained,/v1/contractor/quotations/{quotationId}/submit,Canonical method/route exists after path-variable normalization.,04 Tender & Agreements
+POST,/v1/contractor/quotations/{quotationId}/revisions,Retained,/v1/contractor/quotations/{quotationId}/revisions,Canonical method/route exists after path-variable normalization.,04 Tender & Agreements
+GET,/v1/owner/projects/{projectId}/quotations,Mapped to canonical query,/v1/owner/projects/{projectId}/tenders/{tenderId}/quotes,Use scope-filtered query of canonical quotation/agreement records; no additional independent data domain.,04 Tender & Agreements
+GET,/v1/owner/quotations/{quotationId},Retained,/v1/owner/quotations/{quotationId},Canonical method/route exists after path-variable normalization.,04 Tender & Agreements
+POST,/v1/owner/projects/{projectId}/contractor-selection,Replaced,/v1/owner/projects/{projectId}/tenders/{tenderId}/quotes/{quotationId}/award,Award exact immutable submitted quotation version.,04 Tender & Agreements
+GET,/v1/owner/projects/{projectId}/agreement,Mapped to canonical query,/v1/agreements/{agreementId},Use scope-filtered query of canonical quotation/agreement records; no additional independent data domain.,04 Tender & Agreements
+GET,/v1/contractor/projects/{projectId}/agreement,Mapped to canonical query,/v1/agreements/{agreementId},Use scope-filtered query of canonical quotation/agreement records; no additional independent data domain.,04 Tender & Agreements
+POST,/v1/owner/projects/{projectId}/agreement/confirm,Replaced,/v1/owner/agreements/{agreementId}/sign,Explicit immutable agreement version dual signing preferred over project-level confirm.,04 Tender & Agreements
+POST,/v1/contractor/projects/{projectId}/agreement/confirm,Replaced,/v1/contractor/agreements/{agreementId}/sign,Explicit immutable agreement version dual signing preferred over project-level confirm.,04 Tender & Agreements
+GET,/v1/contractor/projects/{projectId}/milestones,Replaced,/v1/projects/{projectId}/milestones,Shared project collection endpoint with PM-only or Owner-only field projection as appropriate.,05 Planning & Tasks
+POST,/v1/contractor/projects/{projectId}/milestones,Retained,/v1/contractor/projects/{projectId}/milestones,Canonical method/route exists after path-variable normalization.,05 Planning & Tasks
+GET,/v1/contractor/projects/{projectId}/tasks,Replaced,/v1/projects/{projectId}/tasks,Shared project collection endpoint with PM-only or Owner-only field projection as appropriate.,05 Planning & Tasks
+POST,/v1/contractor/projects/{projectId}/tasks,Retained,/v1/contractor/projects/{projectId}/tasks,Canonical method/route exists after path-variable normalization.,05 Planning & Tasks
+PATCH,/v1/contractor/projects/{projectId}/tasks/{taskId},Retained,/v1/contractor/projects/{projectId}/tasks/{taskId},Canonical method/route exists after path-variable normalization.,05 Planning & Tasks
+GET,/v1/supervisor/projects/{projectId}/tasks,Replaced,/v1/projects/{projectId}/milestones/{milestoneId}/tasks,"Assigned site task list comes from per-milestone tasks, and actor scope filters returned rows.",05 Planning & Tasks
+POST,/v1/supervisor/projects/{projectId}/tasks/{taskId}/progress,Replaced,/v1/supervisor/projects/{projectId}/tasks/{taskId},PATCH progress on assigned task replaces POST progress.,05 Planning & Tasks
+GET,/v1/owner/projects/{projectId}/published-milestones,Replaced,/v1/projects/{projectId}/milestones,Use shared project collection with role-scoped published data filter.,05 Planning & Tasks
+POST,/v1/contractor/supervisors/invitations,Replaced,/v1/contractor/company/staff/invitations,One staff invitation mechanism with role-scoped capabilities.,01 Identity & Access
+GET,/v1/contractor/supervisors/invitations,Replaced,/v1/contractor/company/staff/invitations,One staff invitation mechanism with role-scoped capabilities.,01 Identity & Access
+GET,/v1/contractor/projects/{projectId}/supervisor-assignments,Replaced,/v1/contractor/projects/{projectId}/staff-assignments,Assigned Supervisor and optional Engineer share scoped staff assignment model.,03 Projects
+POST,/v1/contractor/projects/{projectId}/supervisor-assignments,Replaced,/v1/contractor/projects/{projectId}/staff-assignments,Assigned Supervisor and optional Engineer share scoped staff assignment model.,03 Projects
+POST,/v1/contractor/projects/{projectId}/supervisor-assignments/{assignmentId}/revoke,Replaced,/v1/contractor/projects/{projectId}/staff-assignments/{assignmentId}/revoke,Assigned Supervisor and optional Engineer share scoped staff assignment model.,03 Projects
+GET,/v1/supervisor/projects/{projectId}/workers,Replaced,/v1/supervisor/projects/{projectId}/attendance/today,Supervisor can only view assigned roster; workforce creation and private wages remain PM-only.,06 Site Operations
+POST,/v1/supervisor/projects/{projectId}/workers,Replaced,/v1/contractor/workforce,Supervisor can only view assigned roster; workforce creation and private wages remain PM-only.,06 Site Operations
+GET,/v1/supervisor/projects/{projectId}/attendance,Replaced,/v1/supervisor/projects/{projectId}/attendance/check-in,Attendance normalized to check-in and muster workflows.,06 Site Operations
+POST,/v1/supervisor/projects/{projectId}/attendance,Replaced,/v1/supervisor/projects/{projectId}/attendance/check-in,Attendance normalized to check-in and muster workflows.,06 Site Operations
+GET,/v1/supervisor/projects/{projectId}/reports,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+POST,/v1/supervisor/projects/{projectId}/reports,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+PATCH,/v1/supervisor/projects/{projectId}/reports/{reportId},Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+POST,/v1/supervisor/projects/{projectId}/reports/{reportId}/submit,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+GET,/v1/contractor/projects/{projectId}/reports,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+POST,/v1/contractor/projects/{projectId}/reports/{reportId}/review,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+POST,/v1/contractor/projects/{projectId}/reports/{reportId}/publish,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+GET,/v1/owner/projects/{projectId}/published-reports,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+GET,/v1/owner/projects/{projectId}/published-reports/{reportId},Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+POST,/v1/owner/projects/{projectId}/published-reports/{reportId}/mark-viewed,Replaced,/v1/projects/{projectId}/daily-reports,Use draft→PM review→publish report route family.,06 Site Operations
+GET,/v1/supervisor/projects/{projectId}/material-requests,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+POST,/v1/supervisor/projects/{projectId}/material-requests,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+GET,/v1/contractor/projects/{projectId}/material-requests,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+GET,/v1/contractor/projects/{projectId}/procurement-records,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+POST,/v1/contractor/projects/{projectId}/procurement-records,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+GET,/v1/supervisor/projects/{projectId}/receipts,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+POST,/v1/supervisor/projects/{projectId}/receipts,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+GET,/v1/contractor/projects/{projectId}/receipts,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+POST,/v1/contractor/projects/{projectId}/receipts/{receiptId}/review-exception,Replaced,/v1/projects/{projectId}/materials/requests,Normalize to purchase order/GRN line-level route family.,07 Procurement & Receipts
+GET,/v1/contractor/projects/{projectId}/documents,Replaced,/v1/projects/{projectId}/documents,Use controlled document revision/publication model.,08 Documents & Publication
+POST,/v1/contractor/projects/{projectId}/documents,Retained,/v1/contractor/projects/{projectId}/documents,Canonical method/route exists after path-variable normalization.,08 Documents & Publication
+POST,/v1/contractor/projects/{projectId}/documents/{documentId}/revisions,Retained,/v1/contractor/projects/{projectId}/documents/{documentId}/revisions,Canonical method/route exists after path-variable normalization.,08 Documents & Publication
+POST,/v1/contractor/projects/{projectId}/documents/{documentId}/publish,Retained,/v1/contractor/projects/{projectId}/documents/{documentId}/publish,Canonical method/route exists after path-variable normalization.,08 Documents & Publication
+GET,/v1/owner/projects/{projectId}/documents,Replaced,/v1/projects/{projectId}/documents,Use controlled document revision/publication model.,08 Documents & Publication
+GET,/v1/owner/projects/{projectId}/documents/{documentId},Replaced,/v1/projects/{projectId}/documents,Use controlled document revision/publication model.,08 Documents & Publication
+GET,/v1/supervisor/projects/{projectId}/documents,Replaced,/v1/projects/{projectId}/documents,Use controlled document revision/publication model.,08 Documents & Publication
+POST,/v1/files/upload-intents,Replaced,/v1/files/upload-sessions,Private short-lived scoped upload grant.,08 Documents & Publication
+POST,/v1/files/{fileId}/complete,Retained,/v1/files/{assetId}/complete,Canonical method/route exists after path-variable normalization.,08 Documents & Publication
+GET,/v1/files/{fileId}/access,Retained,/v1/files/{assetId}/access,Canonical method/route exists after path-variable normalization.,08 Documents & Publication
+GET,/v1/contractor/projects/{projectId}/finance/overview,Replaced,/v1/owner/projects/{projectId}/finance/summary,Contractor PM financial view uses same authoritative ledger aggregates plus private cost plan.,09 Finance & Claims
+GET,/v1/contractor/projects/{projectId}/claims,Replaced,/v1/projects/{projectId}/claims,Shared project collection endpoint with PM-only or Owner-only field projection as appropriate.,09 Finance & Claims
+POST,/v1/contractor/projects/{projectId}/claims,Retained,/v1/contractor/projects/{projectId}/claims,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+POST,/v1/contractor/projects/{projectId}/claims/{claimId}/submit,Retained,/v1/contractor/projects/{projectId}/claims/{claimId}/submit,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+GET,/v1/owner/projects/{projectId}/claims,Replaced,/v1/projects/{projectId}/claims,Use shared project collection with role-scoped published data filter.,09 Finance & Claims
+POST,/v1/owner/projects/{projectId}/claims/{claimId}/decision,Retained,/v1/owner/projects/{projectId}/claims/{claimId}/decision,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+GET,/v1/owner/projects/{projectId}/payment-events,Retained,/v1/owner/projects/{projectId}/payment-events,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+POST,/v1/owner/projects/{projectId}/payment-events/sent,Retained,/v1/owner/projects/{projectId}/payment-events/sent,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+GET,/v1/contractor/projects/{projectId}/payment-events,Retained,/v1/contractor/projects/{projectId}/payment-events,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+POST,/v1/contractor/projects/{projectId}/payment-events/received,Retained,/v1/contractor/projects/{projectId}/payment-events/received,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+GET,/v1/contractor/projects/{projectId}/expenses,Retained,/v1/contractor/projects/{projectId}/expenses,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+POST,/v1/contractor/projects/{projectId}/expenses,Retained,/v1/contractor/projects/{projectId}/expenses,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+GET,/v1/owner/projects/{projectId}/decisions,Replaced,/v1/projects/{projectId}/decisions,Use shared project collection with role-scoped published data filter.,"10 Decisions, Changes & Quality"
+POST,/v1/owner/projects/{projectId}/decisions/{decisionId}/respond,Replaced,/v1/owner/projects/{projectId}/decisions/{decisionId}/select-option,Choose one of PM-published curated 2–4 options; non-option decisions use separate audited variation/claim workflow.,"10 Decisions, Changes & Quality"
+GET,/v1/contractor/projects/{projectId}/decisions,Replaced,/v1/projects/{projectId}/decisions,Shared project collection endpoint with PM-only or Owner-only field projection as appropriate.,"10 Decisions, Changes & Quality"
+POST,/v1/contractor/projects/{projectId}/decisions,Retained,/v1/contractor/projects/{projectId}/decisions,Canonical method/route exists after path-variable normalization.,"10 Decisions, Changes & Quality"
+GET,/v1/owner/projects/{projectId}/variations,Replaced,/v1/projects/{projectId}/variations,Use shared project collection with role-scoped published data filter.,"10 Decisions, Changes & Quality"
+POST,/v1/owner/projects/{projectId}/variations,Retained,/v1/owner/projects/{projectId}/variations,Canonical method/route exists after path-variable normalization.,"10 Decisions, Changes & Quality"
+GET,/v1/contractor/projects/{projectId}/variations,Replaced,/v1/projects/{projectId}/variations,Shared project collection endpoint with PM-only or Owner-only field projection as appropriate.,"10 Decisions, Changes & Quality"
+POST,/v1/contractor/projects/{projectId}/variations,Retained,/v1/contractor/projects/{projectId}/variations,Canonical method/route exists after path-variable normalization.,"10 Decisions, Changes & Quality"
+POST,/v1/contractor/projects/{projectId}/variations/{variationId}/assess-impact,Replaced,/v1/contractor/projects/{projectId}/variations/{variationId}/estimate,Versioned cost and schedule assessment.,"10 Decisions, Changes & Quality"
+POST,/v1/owner/projects/{projectId}/variations/{variationId}/decide,Replaced,/v1/owner/projects/{projectId}/variations/{variationId}/approve,Owner approval or reject action with explicit version identity.,"10 Decisions, Changes & Quality"
+POST,/v1/contractor/projects/{projectId}/variations/{variationId}/record-implementation,Retained,/v1/contractor/projects/{projectId}/variations/{variationId}/record-implementation,Canonical method/route exists after path-variable normalization.,"10 Decisions, Changes & Quality"
+GET,/v1/owner/projects/{projectId}/issues,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+POST,/v1/owner/projects/{projectId}/issues,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+GET,/v1/contractor/projects/{projectId}/issues,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+POST,/v1/contractor/projects/{projectId}/issues/{issueId}/respond,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+GET,/v1/supervisor/projects/{projectId}/issues,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+POST,/v1/supervisor/projects/{projectId}/issues,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+GET,/v1/owner/projects/{projectId}/quality,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+POST,/v1/owner/projects/{projectId}/quality/{qualityItemId}/decide,Deprecated - design conflict,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Standalone issue/quality endpoints conflict with final task-linked defects and handover returns.,"10 Decisions, Changes & Quality"
+GET,/v1/contractor/projects/{projectId}/handover,Replaced,/v1/projects/{projectId}/handover,Final handover state machine with Owner acknowledgement/return.,11 Handover
+POST,/v1/contractor/projects/{projectId}/handover,Retained,/v1/contractor/projects/{projectId}/handover,Canonical method/route exists after path-variable normalization.,11 Handover
+POST,/v1/contractor/projects/{projectId}/handover/{handoverId}/publish,Retained,/v1/contractor/projects/{projectId}/handover/{handoverId}/publish,Canonical method/route exists after path-variable normalization.,11 Handover
+GET,/v1/owner/projects/{projectId}/handover,Replaced,/v1/projects/{projectId}/handover,Final handover state machine with Owner acknowledgement/return.,11 Handover
+POST,/v1/owner/projects/{projectId}/handover/{handoverId}/respond,Retained,/v1/owner/projects/{projectId}/handover/{handoverId}/respond,Canonical method/route exists after path-variable normalization.,11 Handover
+GET,/v1/owner/projects/{projectId}/messages,Replaced,/v1/projects/{projectId}/chat/threads,"Scoped Owner-PM vs internal team channel, no cross-channel leakage.",12 Communication & Notifications
+POST,/v1/owner/projects/{projectId}/messages,Replaced,/v1/projects/{projectId}/chat/threads,"Scoped Owner-PM vs internal team channel, no cross-channel leakage.",12 Communication & Notifications
+GET,/v1/contractor/projects/{projectId}/messages,Replaced,/v1/projects/{projectId}/chat/threads,"Scoped Owner-PM vs internal team channel, no cross-channel leakage.",12 Communication & Notifications
+POST,/v1/contractor/projects/{projectId}/messages,Replaced,/v1/projects/{projectId}/chat/threads,"Scoped Owner-PM vs internal team channel, no cross-channel leakage.",12 Communication & Notifications
+GET,/v1/supervisor/projects/{projectId}/team-messages,Replaced,/v1/projects/{projectId}/chat/threads,"Scoped Owner-PM vs internal team channel, no cross-channel leakage.",12 Communication & Notifications
+POST,/v1/supervisor/projects/{projectId}/team-messages,Replaced,/v1/projects/{projectId}/chat/threads,"Scoped Owner-PM vs internal team channel, no cross-channel leakage.",12 Communication & Notifications
+GET,/v1/me/notifications,Replaced,/v1/notifications,Notification inbox unified under authenticated user.,12 Communication & Notifications
+POST,/v1/me/notifications/{notificationId}/mark-read,Replaced,/v1/notifications,Notification inbox unified under authenticated user.,12 Communication & Notifications
+GET,/v1/admin/dashboard,Retained,/v1/admin/dashboard,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+GET,/v1/admin/users,Retained,/v1/admin/users,Canonical method/route exists after path-variable normalization.,01 Identity & Access
+GET,/v1/admin/users/{userId},Retained,/v1/admin/users/{userId},Canonical method/route exists after path-variable normalization.,01 Identity & Access
+POST,/v1/admin/users/{userId}/account-actions,Replaced,/v1/admin/users/{userId}/restrict,"Separate restrict/reactivate actions, audit rationale.",01 Identity & Access
+GET,/v1/admin/organisations,Retained,/v1/admin/organisations,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+GET,/v1/admin/organisations/{organisationId},Retained,/v1/admin/organisations/{organisationId},Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+GET,/v1/admin/verification-submissions,Retained,/v1/admin/verification-submissions,Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+GET,/v1/admin/verification-submissions/{submissionId},Retained,/v1/admin/verification-submissions/{submissionId},Canonical method/route exists after path-variable normalization.,02 Organisations & Verification
+POST,/v1/admin/verification-submissions/{submissionId}/decisions,Replaced,/v1/admin/verification-submissions/{submissionId}/decision,Standardise singular formal review decision.,02 Organisations & Verification
+GET,/v1/admin/projects,Retained,/v1/admin/projects,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+GET,/v1/admin/projects/{projectId},Retained,/v1/admin/projects/{projectId},Canonical method/route exists after path-variable normalization.,13 Platform Governance
+GET,/v1/admin/announcements,Retained,/v1/admin/announcements,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+POST,/v1/admin/announcements,Retained,/v1/admin/announcements,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+POST,/v1/admin/announcements/{announcementId}/publish,Retained,/v1/admin/announcements/{announcementId}/publish,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+GET,/v1/admin/announcements/{announcementId}/delivery,Retained,/v1/admin/announcements/{announcementId}/delivery,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+GET,/v1/admin/audit-events,Replaced,/v1/admin/audit-logs,Canonical audit log route naming.,13 Platform Governance
+GET,/v1/admin/audit-events/{eventId},Replaced,/v1/admin/audit-logs,Canonical audit log route naming.,13 Platform Governance
+GET,/v1/admin/settings,Retained,/v1/admin/settings,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+PATCH,/v1/admin/settings/{settingKey},Retained,/v1/admin/settings/{settingKey},Canonical method/route exists after path-variable normalization.,13 Platform Governance
+POST,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Retained,/v1/owner/projects/{projectId}/milestones/{milestoneId}/tasks/{taskId}/flag-defect,Canonical method/route exists after path-variable normalization.,05 Planning & Tasks
+POST,/v1/supervisor/projects/{projectId}/tasks/{taskId}/rectify,Retained,/v1/supervisor/projects/{projectId}/tasks/{taskId}/rectify,Canonical method/route exists after path-variable normalization.,06 Site Operations
+GET,/v1/projects/{projectId}/tasks/{taskId}/messages,Retained,/v1/projects/{projectId}/tasks/{taskId}/messages,Canonical method/route exists after path-variable normalization.,12 Communication & Notifications
+POST,/v1/projects/{projectId}/tasks/{taskId}/messages,Retained,/v1/projects/{projectId}/tasks/{taskId}/messages,Canonical method/route exists after path-variable normalization.,12 Communication & Notifications
+POST,/v1/supervisor/projects/{projectId}/attendance/muster,Retained,/v1/supervisor/projects/{projectId}/attendance/muster,Canonical method/route exists after path-variable normalization.,06 Site Operations
+POST,/v1/contractor/projects/{projectId}/attendance/muster/verify,Retained,/v1/contractor/projects/{projectId}/attendance/muster/verify,Canonical method/route exists after path-variable normalization.,06 Site Operations
+POST,/v1/owner/projects/{projectId}/claims/{claimId}/bank-remittance,Retained,/v1/owner/projects/{projectId}/claims/{claimId}/bank-remittance,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+POST,/v1/contractor/projects/{projectId}/claims/{claimId}/verify-remittance,Retained,/v1/contractor/projects/{projectId}/claims/{claimId}/verify-remittance,Canonical method/route exists after path-variable normalization.,09 Finance & Claims
+GET,/v1/contractor/projects/{projectId}/claims/{claimId}/external-payment-records,Replaced,/v1/contractor/projects/{projectId}/claims/{claimId}/remittance,Current payment evidence and credit matching available through PM-only remittance endpoint.,09 Finance & Claims
+CONTRACTOR,POST,Malformed source row - NOT AN ENDPOINT,,Method field is not HTTP verb; source row does not contain valid path; excluded from endpoint counts.,10 Decisions
+OWNER,POST,Malformed source row - NOT AN ENDPOINT,,Method field is not HTTP verb; source row does not contain valid path; excluded from endpoint counts.,10 Decisions
+POST,/v1/owner/projects/{projectId}/handover/return,Retained,/v1/owner/projects/{projectId}/handover/return,Canonical method/route exists after path-variable normalization.,11 Handover
+GET,/v1/contractor/company/ai-vault,Retained,/v1/contractor/company/ai-vault,Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+GET,/v1/contractor/company/ai-vault/documents,Retained,/v1/contractor/company/ai-vault/documents,Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+POST,/v1/contractor/company/ai-vault/documents,Retained,/v1/contractor/company/ai-vault/documents,Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+DELETE,/v1/contractor/company/ai-vault/documents/{documentId},Retained,/v1/contractor/company/ai-vault/documents/{documentId},Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+POST,/v1/contractor/company/ai-vault/query,Retained,/v1/contractor/company/ai-vault/query,Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+POST,/v1/contractor/projects/{projectId}/ai-estimator/generate-boq,Retained,/v1/contractor/projects/{projectId}/ai-estimator/generate-boq,Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+POST,/v1/contractor/projects/{projectId}/ai-assistant/site-insights,Retained,/v1/contractor/projects/{projectId}/ai-assistant/site-insights,Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+GET,/v1/admin/ai-governance/vaults,Retained,/v1/admin/ai-governance/vaults,Canonical method/route exists after path-variable normalization.,14 Company AI Suite
+POST,/v1/admin/users/{userId}/restrict,Retained,/v1/admin/users/{userId}/restrict,Canonical method/route exists after path-variable normalization.,13 Platform Governance
+GET,/v1/admin/audit-logs,Retained,/v1/admin/audit-logs,Canonical method/route exists after path-variable normalization.,13 Platform Governance

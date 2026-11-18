@@ -1,0 +1,1 @@
+﻿defect_id,title,severity,priority,component,environment,repro_steps,expected,actual,related_test,api_correlation_id,owner,status,fix_commit,retest_evidence

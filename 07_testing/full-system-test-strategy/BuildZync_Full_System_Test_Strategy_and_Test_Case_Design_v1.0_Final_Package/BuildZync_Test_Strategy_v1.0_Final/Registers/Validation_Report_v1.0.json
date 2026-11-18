@@ -1,0 +1,27 @@
+{
+  "release": "v1.0 Final Design Reference",
+  "date": "2026-11-17",
+  "execution_status": "NOT EXECUTED",
+  "main_pdf_pages": 11,
+  "casebook_pdf_pages": 96,
+  "diagram_atlas_pages": 5,
+  "source_test_rows": 355,
+  "curated_detailed_cases": 233,
+  "new_cross_app_cases": 20,
+  "registered_api_operations": 271,
+  "ui_uc_mappings": 141,
+  "nfr_test_designs": 98,
+  "open_slo_targets": 15,
+  "gap_entries": 58,
+  "register_rows": {
+    "02_API_271_Operation_Contract_Coverage.csv": 271,
+    "01_Unified_Source_Test_Register_355.csv": 355,
+    "04_NFR_98_Quality_Acceptance_Tests.csv": 98,
+    "03_UI_141_UseCase_to_API_Test_Traceability.csv": 141,
+    "05_SLO_15_Approval_Worksheet.csv": 15,
+    "08_Coverage_Baseline_and_Evidence.csv": 11,
+    "07_Detailed_Executable_Style_Test_Cases.csv": 233,
+    "06_Known_58_Architecture_API_Policy_Gaps.csv": 58
+  },
+  "validation": "CSV headers/counts/unique detail IDs checked; PDF page count and nonempty pages checked; DOCX render inspected; ZIP integrity to be checked"
+}

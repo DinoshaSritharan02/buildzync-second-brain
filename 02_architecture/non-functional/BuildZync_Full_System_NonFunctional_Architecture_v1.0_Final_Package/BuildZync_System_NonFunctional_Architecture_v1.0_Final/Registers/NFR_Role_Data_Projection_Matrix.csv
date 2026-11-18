@@ -1,0 +1,9 @@
+﻿Record category,Owner Flutter,Contractor PM,Assigned Supervisor,Platform Admin
+Published project milestone and photos,Published subset of Owner project,Full owning organisation project,Assigned task + approved operational subset,Metadata only
+Internal PM cost/rates/company vault,Never,Own firm only,Never,Never
+"Worker attendance, muster images",Never,Permitted PM review subset,Assigned site creates/corrects,Never
+Submitted/unpublished site report,Never,"Review, correct/publish",Own assigned reports,Never
+Private GRN purchase price,Never,Full PM-only commercial lines,"Quantities/condition, prices redacted",Never
+Bank slip/payment evidence,Own transaction counterpart view,Authorised own payment confirmation,Never,Never by default
+Admin verification evidence,Public verified status only,Own firm evidence,Never,Review/decide assigned case
+Platform audit events,Own relevant actions,Own relevant actions,Own relevant actions,Privileged redacted view

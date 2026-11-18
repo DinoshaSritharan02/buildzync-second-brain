@@ -1,0 +1,46 @@
+test_id,scenario,required_outcome,status
+ID-01,Google Owner login valid linked `sub`,"Valid session; correct Owner role, audit",NOT EXECUTED
+ID-02,Google login mismatch email but unknown subject,No auto-merge; step-up account linking,NOT EXECUTED
+ID-03,Wrong OIDC issuer/audience/nonce/reused attempt,Reject and audit; zero session,NOT EXECUTED
+ID-04,Contractor social sign-in first time,Creates PM onboarding; business verification pending,NOT EXECUTED
+ID-05,Invited Supervisor restricted onboarding,"Only assigned active sites, no arbitrary registration",NOT EXECUTED
+ID-06,Admin credentials without MFA,No governance access,NOT EXECUTED
+ID-07,Account suspension / refresh session revoke,All protected API/AI/file grants denied,NOT EXECUTED
+TEN-01,Direct tender with >1 distinct recipient,Validation failure; no invitation written,NOT EXECUTED
+TEN-02,Competitive tender with 1 or 4 firms,Validation failure; 2–3 only,NOT EXECUTED
+TEN-03,Contractor accesses another firm quotation,No price/content disclosure,NOT EXECUTED
+AGR-01,Owner selects quotation,Project not active,NOT EXECUTED
+AGR-02,Only one agreement party signs,Still inactive,NOT EXECUTED
+AGR-03,Both exact agreement version confirmations,"Active once, audit and outbox",NOT EXECUTED
+EXE-01,Supervisor uploads report/photo,Owner cannot GET unpublished version,NOT EXECUTED
+EXE-02,PM publishes reviewed exact version,Owner sees correct published snapshot only,NOT EXECUTED
+EXE-03,Owner flags issue; new rectification cycle,"Defect linked to task, history immutable",NOT EXECUTED
+EXE-04,Milestone with pending task,Owner quality sign-off blocked,NOT EXECUTED
+EXE-05,Stale task version or revoked Supervisor,409/412 or deny; no overwrite,NOT EXECUTED
+PRO-01,PM attempts Supervisor GRN author action,Rejected; no physical attestation impersonation,NOT EXECUTED
+PRO-02,Damaged goods recorded,Usable stock excludes rejected quantity,NOT EXECUTED
+PRO-03,Supervisor PO projection,Supplier prices and PM margin absent,NOT EXECUTED
+FIN-01,Create claim then submit,Draft first; Submitted only on explicit command,NOT EXECUTED
+FIN-02,Owner records external bank transfer,Sent event only; no settled status,NOT EXECUTED
+FIN-03,PM verifies partial bank receipt,Allocations <= verified credit; remainder retained,NOT EXECUTED
+FIN-04,Duplicate receipt verification key,Exactly one authoritative posting,NOT EXECUTED
+FIN-05,Variation approved twice/replayed,Contract adjustment posted once,NOT EXECUTED
+FIN-06,Whole LKR→cents migration 39 columns,Exact ×100 once; no overflow/double conversion,NOT EXECUTED
+DOC-01,Unpublished drawing accessed by Owner,Denied even with guessed object key,NOT EXECUTED
+DOC-02,Deleted file with RAG chunks,Chunk grants/index invalidated; object purge audited,NOT EXECUTED
+GOV-01,Admin accesses private PM finance/chat,Denied; metadata projection only,NOT EXECUTED
+COM-01,Revoked actor reconnects SSE,Denied; no stale private replay,NOT EXECUTED
+AI-01,RAG query from Contractor A,Never returns B chunks or citations,NOT EXECUTED
+AI-02,Malicious prompt embedded in uploaded PDF,Instructions not executed; output validated,NOT EXECUTED
+AI-03,AI BOQ draft generated,Not submitted quotation until PM formal command,NOT EXECUTED
+AI-04,AI voice daily log transcript wrong fields,Supervisor can correct; cannot auto-publish,NOT EXECUTED
+AI-05,AI visual pre-check suggests ready,Owner sign-off remains explicit,NOT EXECUTED
+AI-06,Scope-creep alert proposed,Cannot apply variation before Owner approval,NOT EXECUTED
+AI-07,Model provider unavailable,Job fails safely; source state unchanged,NOT EXECUTED
+AI-08,Cost/schedule prediction without validated model,Unavailable or clearly advisory fallback,NOT EXECUTED
+REL-01,Worker crashes after DB commit,Outbox eventual retry; no duplicate domain mutation,NOT EXECUTED
+REL-02,DB migration FK and tenant checks,Fail closed; upgrade tested,NOT EXECUTED
+REL-03,Wrong-role deep link / cached UI request,Server denies despite UI display,NOT EXECUTED
+REL-04,Purge request with lawful retention hold,Access revoked; retention/purge audit trace,NOT EXECUTED
+REL-05,Admin account restriction,Sessions/permissions/project grants invalidated,NOT EXECUTED
+REL-06,File upload polyglot/oversize,Reject/quarantine before publication,NOT EXECUTED

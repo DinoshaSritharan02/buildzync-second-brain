@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-17",
+  "nfr_count": 98,
+  "test_design_count": 98,
+  "slo_worksheet_items": 15,
+  "open_decisions": 14,
+  "diagram_count": 6,
+  "nfr_unique": true,
+  "tests_executed": 0,
+  "source_status": "Design reference; live testing pending"
+}

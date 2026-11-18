@@ -1,0 +1,42 @@
+{
+  "status": "FINAL DESIGN REFERENCE, NOT IMPLEMENTED",
+  "date": "2026-11-17",
+  "source_baseline": {
+    "BRD": "v2.2",
+    "Owner_URS": "v2.2",
+    "Owner_UI": "v2.1 corrected",
+    "Backend": "v1.0",
+    "API": "v2.4",
+    "Database": "v3.2",
+    "historical_Flutter": "v1.4.0 code-free"
+  },
+  "pdf_pages": 21,
+  "docx_tables_rendered_as_labelled_records": true,
+  "diagrams": 7,
+  "screens": 33,
+  "use_cases": 48,
+  "owner_ui_ai_capability_groups": 8,
+  "platform_ai_capabilities": 14,
+  "api_registered_systemwide": 271,
+  "api_key_fully_typed_systemwide": 10,
+  "api_shared_owner_public_candidates": 123,
+  "database_tables_proposed": 98,
+  "gap_entries": 24,
+  "adrs": 20,
+  "tests_specified": 56,
+  "tests_executed": 0,
+  "source_prototype_flutter_binary_compiled": false,
+  "google_real_provider_called": false,
+  "ai_provider_called": false,
+  "db_migrations_executed": false,
+  "explicit_remaining_gates": [
+    "261 non-fully-typed systemwide DTO operations",
+    "money/tax/rounding signoff",
+    "real Google OAuth + email challenge back-end",
+    "cross-tenant publication/file grants",
+    "legal agreement/handover confirmation",
+    "private-project Owner linking new UX gate",
+    "AI provider/consent/localization",
+    "Android/iOS physical device tests"
+  ]
+}

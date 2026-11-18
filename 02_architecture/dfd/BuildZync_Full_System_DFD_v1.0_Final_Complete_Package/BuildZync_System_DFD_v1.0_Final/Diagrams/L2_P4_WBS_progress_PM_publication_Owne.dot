@@ -1,0 +1,28 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P4  WBS, progress, PM publication, Owner quality decisions, task-linked defects";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"p4c" [label="4.3 Publish Owner-safe version",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p4a" [label="4.1 Manage WBS / task assignments",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"D4" [label="D4 Planning / Tasks / Quality",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p4b" [label="4.2 Collect and review task evidence",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p4d" [label="4.4 Record Owner acceptance / issue",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" -> "p4a" [label="Milestone schedule, task\nand assignment"];
+"p4a" -> "D4" [label="Work packages /\ndependencies /\ninstructions"];
+"E_S" -> "p4b" [label="Task completion + photos\n/ progress"];
+"p4b" -> "D4" [label="Evidence, completion\nawaiting PM review"];
+"p4b" -> "F1" [label="Private task site photos"];
+"E_C" -> "p4c" [label="PM review / return /\npublish command"];
+"D4" -> "p4c" [label="Submitted evidence\nrevision"];
+"p4c" -> "D4" [label="Published snapshot and\nactor/time"];
+"p4c" -> "p4d" [label="Published-only task\nevidence"];
+"p4d" -> "E_O" [label="Reported vs accepted\nprogress view"];
+"E_O" -> "p4d" [label="Task accept / Flag Issue\n/ milestone sign-off"];
+"p4d" -> "D4" [label="Owner decision, defect,\nrectification event"];
+"p4d" -> "E_C" [label="Correction request /\nreinspection result"];
+}

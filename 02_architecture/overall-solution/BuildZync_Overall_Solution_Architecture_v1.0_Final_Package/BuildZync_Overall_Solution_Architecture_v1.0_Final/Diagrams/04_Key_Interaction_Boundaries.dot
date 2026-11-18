@@ -1,0 +1,24 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="transparent", pad="0.3", nodesep="0.37", ranksep="0.58", splines=polyline, outputorder=edgesfirst];
+node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#FFFFFF", fontcolor="#11213D", margin="0.14,0.10", penwidth=1.1];
+edge [fontname="DejaVu Sans", fontsize=8.5, color="#45638C", arrowsize=0.75, fontcolor="#53657F", penwidth=1.25];
+
+rankdir=TB;
+subgraph cluster_contract {label="CONTRACT + ACTIVATION"; fontname="DejaVu Sans"; fontsize=13; color="#ECD1B7"; style="rounded,filled"; fillcolor="#FFF8EF";
+{rank=same; owner [label="Owner creates\nproject / invites", fillcolor="#DDEBFF"]; pm [label="PM submits\nversioned BOQ / quote", fillcolor="#FFE7D3"];agreement [label="Dual agreement\nconfirmation", fillcolor="#EEE2FA"];activated [label="ACTIVE project\nserver-owned transition", fillcolor="#DAF2E6"]}
+owner -> pm [label="direct 1 / tender 2-3"];pm -> agreement [label="selected revision"];agreement -> activated [label="both confirm"];
+}
+subgraph cluster_progress {label="EVIDENCE / PROGRESS VISIBILITY";fontname="DejaVu Sans";fontsize=13;color="#BCD9E6";style="rounded,filled";fillcolor="#F3FAFC";
+{rank=same;supervisor [label="Supervisor submits\nsite evidence", fillcolor="#E1F5ED"];pmpublish [label="PM reviews\nand publishes", fillcolor="#FFF1DD"];ownerview [label="Owner inspects\npublished tasks", fillcolor="#DDEBFF"];fix [label="Flag issue /\nrectify / reinspect", fillcolor="#FFE6E5"]}
+supervisor -> pmpublish [label="private draft"];
+pmpublish -> ownerview [label="published snapshot only"];
+ownerview -> fix [label="issue event"];
+fix -> pmpublish [label="new evidence", style=dashed, constraint=false];
+}
+subgraph cluster_money {label="EXTERNAL BANK FUNDS — RECORDS ONLY";fontname="DejaVu Sans";fontsize=13;color="#D5C6EA";style="rounded,filled";fillcolor="#FAF7FF";
+{rank=same;claim [label="PM submits\nclaim",fillcolor="#FFF0D9"];ownerpaid [label="Owner records\nexternal transfer proof",fillcolor="#E2EDFF"];verified [label="PM verifies\nbank credit",fillcolor="#E2F4E6"];ledger [label="Reconciled\npartial allocations",fillcolor="#EAE4FA"]}
+claim -> ownerpaid -> verified -> ledger;
+}
+activated -> supervisor [label="assigned project",style=dotted, minlen=1];ownerview -> claim [style=invis];
+
+}

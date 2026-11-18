@@ -1,0 +1,13 @@
+{
+  "onboardingTicket": "short_lived_signed_ticket_example",
+  "userCategory": "CONTRACTOR_PM",
+  "profile": {
+    "name": "Example PM"
+  },
+  "consentVersion": "v1",
+  "firmRegistration": {
+    "legalName": "Example Construction Pvt Ltd",
+    "brn": "EXAMPLE-BRN",
+    "cidaGrade": "C-example"
+  }
+}

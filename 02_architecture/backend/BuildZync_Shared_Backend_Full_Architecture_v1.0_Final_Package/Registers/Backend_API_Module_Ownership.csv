@@ -1,0 +1,15 @@
+module,name,operations,backend_module_owner,dto_maturity_status,source_version
+01,"Identity, Authentication & Session Security",23,"Identity, Authentication & Session Security",10 typed across all modules; review row-level dto_maturity,API v2.4
+02,"Organisations, Contractor Discovery & Verification",18,"Organisations, Contractor Discovery & Verification",10 typed across all modules; review row-level dto_maturity,API v2.4
+03,"Projects, Attachments, Status History & Private Invitations",19,"Projects, Attachments, Status History & Private Invitations",10 typed across all modules; review row-level dto_maturity,API v2.4
+04,"Tendering, Structured Quotations (BOQ) & Dual Agreements",25,"Tendering, Structured Quotations (BOQ) & Dual Agreements",10 typed across all modules; review row-level dto_maturity,API v2.4
+05,"WBS Planning, Milestones, Site Tasks & Normalized Defect Triage",19,"WBS Planning, Milestones, Site Tasks & Normalized Defect Triage",10 typed across all modules; review row-level dto_maturity,API v2.4
+06,"Field Workforce, Daily Muster Verification & Site Logs",21,"Field Workforce, Daily Muster Verification & Site Logs",10 typed across all modules; review row-level dto_maturity,API v2.4
+07,"Materials Requisitions, Vendor POs & Gate Receipts",14,"Materials Requisitions, Vendor POs & Gate Receipts",10 typed across all modules; review row-level dto_maturity,API v2.4
+08,Project Engineering Documents & Revision Control,13,Project Engineering Documents & Revision Control,10 typed across all modules; review row-level dto_maturity,API v2.4
+09,"Milestone Claims, Bank Remittance & PM Financial Clearance",22,"Milestone Claims, Bank Remittance & PM Financial Clearance",10 typed across all modules; review row-level dto_maturity,API v2.4
+10,"Owner Decisions, Curated Finish Options & Variations",22,"Owner Decisions, Curated Finish Options & Variations",10 typed across all modules; review row-level dto_maturity,API v2.4
+11,"Digital Handover, Key Release & Verified Reviews",9,"Digital Handover, Key Release & Verified Reviews",10 typed across all modules; review row-level dto_maturity,API v2.4
+12,"Communication, Task Clarifications & Notifications",14,"Communication, Task Clarifications & Notifications",10 typed across all modules; review row-level dto_maturity,API v2.4
+13,"Platform Administration, Compliance & Forensic Audit",26,"Platform Administration, Compliance & Forensic Audit",10 typed across all modules; review row-level dto_maturity,API v2.4
+14,Contractor Company AI Suite & RAG Services,26,Contractor Company AI Suite & RAG Services,10 typed across all modules; review row-level dto_maturity,API v2.4

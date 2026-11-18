@@ -1,0 +1,31 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P8  Revisioned documents, project chat, Owner selections and variation approvals";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D7" [label="D7 Claims / Payments / Decisions",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"P4" [label="4.0 Planning, Tasks\nProgress & Quality",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p8c" [label="8.3 Owner options and variation decisions",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p8b" [label="8.2 Scope messages and clarification",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p8d" [label="8.4 Apply approved change exactly once",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p8a" [label="8.1 Upload / review / publish file revisions",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"D8" [label="D8 Documents / Chat / Handover",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_C" -> "p8a" [label="Document revision /\npublish command"];
+"p8a" -> "F1" [label="Private drawing /\nattachment bytes"];
+"p8a" -> "D8" [label="Version metadata / PM\npublication event"];
+"p8a" -> "E_O" [label="Published-only drawing\nrevision"];
+"E_O" -> "p8b" [label="Owner-PM message /\ncontext"];
+"E_C" -> "p8b" [label="PM reply / internal PM-\nSupervisor message"];
+"E_S" -> "p8b" [label="Internal assigned-\nproject message"];
+"p8b" -> "D8" [label="Channel-scoped messages\n+ attachment links"];
+"E_C" -> "p8c" [label="Finish options / cost-\ntime assessment"];
+"E_O" -> "p8c" [label="Exact-version selection\n/ approve / reject"];
+"p8c" -> "D7" [label="Owner decision &\nvariation status"];
+"D7" -> "p8d" [label="Approved variation\nrevision"];
+"p8d" -> "D7" [label="Unique contract\nadjustment ledger entry"];
+"p8d" -> "P4" [label="Authorised scope/time\nbaseline update"];
+}

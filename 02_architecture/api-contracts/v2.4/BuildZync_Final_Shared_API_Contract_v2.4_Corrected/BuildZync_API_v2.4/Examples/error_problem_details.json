@@ -1,0 +1,14 @@
+{
+  "type": "https://buildzync.example/problems/business-rule",
+  "title": "Business rule violated",
+  "status": 422,
+  "detail": "Milestone requires all tasks to be Owner accepted.",
+  "errorCode": "MILESTONE_TASK_ACCEPTANCE_REQUIRED",
+  "traceId": "trace_example",
+  "fieldErrors": [
+    {
+      "field": "milestoneId",
+      "code": "TASKS_PENDING"
+    }
+  ]
+}

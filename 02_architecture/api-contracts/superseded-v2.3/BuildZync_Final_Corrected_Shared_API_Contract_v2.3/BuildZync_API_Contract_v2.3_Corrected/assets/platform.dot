@@ -1,0 +1,21 @@
+digraph G {
+ graph [bgcolor="white", fontname="DejaVu Sans", pad="0.18", nodesep="0.34", ranksep="0.44", dpi=160];
+ node [shape=box,style="rounded,filled",penwidth=1.2,color="#283c51",fillcolor="#f4f8fb",fontname="DejaVu Sans",fontsize=11,margin="0.18,0.12"];
+ edge [color="#6689a4",penwidth=1.5,arrowsize=0.7];
+ owner [label="Owner Mobile\nFlutter",fillcolor="#ffe9db",color="#dc783b"];
+ pm [label="Contractor & Site\nAngular role-scoped",fillcolor="#ffe9db",color="#dc783b"];
+ admin [label="Platform Admin\nAngular",fillcolor="#ffe9db",color="#dc783b"];
+ api [label="ASP.NET Core Shared API\nAuth / RBAC / tenant + project scope",fillcolor="#dcecfb",color="#507898"];
+ {rank=same;owner;pm;admin};
+ owner->api;pm->api;admin->api;
+ tend [label="Tender & Agreements"];
+ ex [label="Task Review & Publication"];
+ finance [label="Claims & Payment Events"];
+ ai [label="AI Gateway & Jobs",fillcolor="#f9f0dc"];
+ {rank=same;tend;ex;finance;ai};
+ api->tend;api->ex;api->finance;api->ai;
+ pg [label="PostgreSQL 16+ · EF Core\n94-table proposed v3.1 data contract",fillcolor="#deeee8",color="#3b9470"];
+ files [label="Private File Storage\nDeletion Outbox",fillcolor="#deeee8",color="#3b9470"];
+ {rank=same;pg;files};
+ tend->pg;ex->pg;finance->pg;ai->pg;ex->files;ai->files;
+}

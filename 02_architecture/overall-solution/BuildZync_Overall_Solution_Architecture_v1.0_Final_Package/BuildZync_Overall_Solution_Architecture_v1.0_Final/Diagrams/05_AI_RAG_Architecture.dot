@@ -1,0 +1,25 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="transparent", pad="0.3", nodesep="0.37", ranksep="0.58", splines=polyline, outputorder=edgesfirst];
+node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#FFFFFF", fontcolor="#11213D", margin="0.14,0.10", penwidth=1.1];
+edge [fontname="DejaVu Sans", fontsize=8.5, color="#45638C", arrowsize=0.75, fontcolor="#53657F", penwidth=1.25];
+
+rankdir=LR;
+client [label="Owner / PM / Supervisor\nAI-enabled UI", fillcolor="#DCEBFF"];
+auth [label="Backend access checks\nrole + project + org", fillcolor="#FFF2D8"];
+orch [label="C# AI GATEWAY\nFeature handler + job orchestration\nPrompt/context builder", fillcolor="#EAE0FC", color="#9A82CF", penwidth=2];
+subgraph cluster_sources {label="AUTHORISED SOURCES";fontname="DejaVu Sans";fontsize=13;style="rounded,filled";fillcolor="#F4FAF7";color="#B4D8C4";
+{rank=same;db [label="PostgreSQL\nproject/finance data", fillcolor="#DFF3E7"];vault [label="Private Company Vault\nfiles / text chunks", fillcolor="#DFF3E7"];vectors [label="pgvector\ntenant-filtered retrieval", fillcolor="#DFF3E7"]}
+}
+provider [label="External models\nLLM · speech · vision · embedding\nVendor OPEN", fillcolor="#FFF0DF"];
+validation [label="C# schema + provenance\nvalidation and safety gate", fillcolor="#E0F1FF"];
+human [label="Human review +\nexplicit business action", fillcolor="#E6F5E6"];
+audit [label="AI outputs / jobs / feedback\ntraceable in PostgreSQL", fillcolor="#EEE8F8"];
+client -> auth -> orch;
+orch -> db [dir=both,label="limited fields"];
+orch -> vault [dir=both,label="read / ingest"];
+orch -> vectors [dir=both,label="search"];
+orch -> provider [dir=both,label="minimal context"];
+provider -> validation -> human -> client;
+validation -> audit; human -> audit [style=dashed];
+
+}

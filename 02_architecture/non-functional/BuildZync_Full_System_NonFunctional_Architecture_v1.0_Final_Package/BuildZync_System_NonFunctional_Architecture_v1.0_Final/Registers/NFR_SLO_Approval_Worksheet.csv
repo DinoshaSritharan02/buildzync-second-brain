@@ -1,0 +1,16 @@
+﻿id,measure,method,target,status,notes
+CORE-AVAIL,Authenticated core API success availability,% successful eligible requests / total eligible,99.9% / calendar month,OPEN - illustrative proposal,Core writes excluding approved maintenance; confirm method and exclusions
+API-READ,Normal read response time,p95 server processing excluding transfer,<= 800 ms,OPEN - illustrative proposal,Tier by route complexity and first-cache/miss
+API-WRITE,Normal synchronous write response time,p95 confirmed server request,<= 1500 ms,OPEN - illustrative proposal,Not for uploads/AI and not permission to fake success
+APP-OWNER,Owner key screen time-to-useful-content,p75 on agreed midrange test device/network,<= 4 s,OPEN - illustrative proposal,Separate cold/warm and media content
+APP-WEB,Angular key page time-to-interactive,p75 on agreed baseline browser/network,<= 3 s,OPEN - illustrative proposal,Measure actual authenticated route navigation
+ERROR-RATE,Unhandled 5xx error rate,5xx / eligible API requests,< 0.5%,OPEN - illustrative proposal,Exclude expected 401/403/409 business errors
+ASYNC-JOB,Normal outbox dispatch lag,p95 committed event to dispatch attempt,<= 60 s,OPEN - illustrative proposal,"Different classes for delete, email, AI transcription"
+UPLOAD,Accepted image/document upload maximum,"MB per file, concurrent clients",TBD,OPEN,Sizing driven by field devices and evidence needs
+RPO,PostgreSQL recoverable loss,Minutes between last recoverable state and incident,<= 15 min,OPEN - illustrative proposal,"Requires WAL/PITR and provider support, business sign-off"
+RTO,Recovery time for critical records,Hours to restored verified core journeys,<= 4 h,OPEN - illustrative proposal,"Include staff, API, Postgres, objects and keys"
+BACKUP-TEST,Backup restore drill,Frequency of full recovery validation,Quarterly,OPEN - illustrative proposal,Include publish/payment integrity and object hashes
+A11Y,Web accessibility,WCAG 2.2 conformance target,AA,PROPOSED standard,Mobile equivalent via platform screen-reader tests
+LOAD,Concurrent active sessions,PM/Owner/Supervisor/Admin concurrent sessions,TBD,OPEN,"Field observation, expected project count and pilot rollout"
+LOG-RET,Security/operational/audit log retention,Days per data classification,TBD,OPEN,Privacy and evidentiary policy approval
+INC-P0,P0 incident acknowledgment,Time from critical alert to assigned owner,<= 15 min,OPEN - illustrative proposal,Only if staffed and funded response process

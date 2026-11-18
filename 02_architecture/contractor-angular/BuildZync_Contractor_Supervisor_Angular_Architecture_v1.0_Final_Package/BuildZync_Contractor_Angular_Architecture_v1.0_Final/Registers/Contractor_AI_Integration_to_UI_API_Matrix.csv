@@ -1,0 +1,9 @@
+﻿id,feature,screen,actor,registered_v2_4_api_reference,maturity,human_and_privacy_gate
+CON-AI-01,Company AI Pricing & Knowledge Vault,CON-SCR-031,PM,GET /v1/contractor/company/ai-vault; POST /v1/contractor/company/ai-vault/documents,Registered; profile write GAP-CON-14,"Private org Vault, RAG chunk & firm-private rates; no auto commercial decision"
+CON-AI-02,Personalized BOQ Drafter,CON-SCR-012,PM,POST /v1/contractor/projects/{projectId}/ai-estimator/generate-boq,Registered; DTO pending,Editable BOQ draft; PM submits quotation
+CON-AI-03,Trilingual Voice-to-Daily-Log,CON-SCR-030,Supervisor,POST /v1/supervisor/projects/{projectId}/ai/daily-log-transcribe,Registered; DTO pending,Supervisor confirms draft; no money/worker private values
+CON-AI-04,Chat Translation & Formalization,"CON-SCR-017, CON-SCR-030",PM + Supervisor scoped,POST /v1/projects/{projectId}/chat/threads/{threadId}/ai/translate,Registered; DTO pending,Explicit Send after human edit; channel scope enforced
+CON-AI-05,Visual Milestone Pre-Check,CON-SCR-018,PM,POST /v1/owner/projects/{projectId}/milestones/{milestoneId}/ai/visual-precheck,Owner-only registered route; Contractor invocation GAP-CON-15,"Advisory only, no certification or publish"
+CON-AI-06,Silent Scope-Creep to Variation Draft,PM chat/variations; UI OPEN,PM,POST /v1/contractor/projects/{projectId}/ai/scope-creep/detect,Registered; alert UI GAP-CON-20,PM reviews candidate; Owner approves final variation
+CON-AI-07,Cost Overrun Forecast,CON-SCR-021; UI alert OPEN,PM,POST /v1/contractor/projects/{projectId}/ai/cost-overrun/forecast,Registered; alert UI GAP-CON-20,"Private PM forecast only, no expense or claim mutation"
+CON-AI-08,Schedule Slippage Forecast,CON-SCR-018; UI alert OPEN,PM,POST /v1/contractor/projects/{projectId}/ai/schedule-slippage/forecast,Registered; alert UI GAP-CON-20,"Advisory alert, no plan/baseline auto-mutation"

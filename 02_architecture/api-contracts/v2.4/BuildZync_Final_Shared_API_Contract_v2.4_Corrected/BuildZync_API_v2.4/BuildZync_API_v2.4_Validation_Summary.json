@@ -1,0 +1,21 @@
+{
+  "version": "2.4.0",
+  "date": "2026-11-17",
+  "original_v2_3_methods": 264,
+  "new_oidc_methods": 7,
+  "total_unique_operations": 271,
+  "module_count": 14,
+  "core_baseline": 264,
+  "feature_gated_private_link": 4,
+  "feature_gated_ai_extension": 3,
+  "money_contract_fields_changed_rows": 15,
+  "openapi_operation_count": 271,
+  "openapi_typed_key_operations": 10,
+  "test_cases_specified_not_executed": 47,
+  "database_reference": "BuildZync Database v3.2 (98 proposed tables)",
+  "code_tests_executed": false,
+  "full_DTO_coverage": false,
+  "Google_OIDC_real_integration_executed": false,
+  "migration_executed": false,
+  "tax_rounding_approved": false
+}

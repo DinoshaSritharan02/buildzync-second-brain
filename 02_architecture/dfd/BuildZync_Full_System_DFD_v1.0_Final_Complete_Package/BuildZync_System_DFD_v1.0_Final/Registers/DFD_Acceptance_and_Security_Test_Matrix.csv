@@ -1,0 +1,17 @@
+test_id,case,expected_result
+SEC-01,Google OIDC wrong issuer/audience/nonce/replay,Reject; no BuildZync session or account link
+SEC-02,Provider email equals existing user but subject differs,Never auto-merge; require proof of ownership
+SEC-03,Contractor A accesses Company B Vault or project,Zero cross-tenant retrieval or responses
+SEC-04,"Supervisor tries PM PO price, wage or receipt impersonation",403/absent sensitive fields; attributable physical receipt
+SEC-05,Admin opens finance/bank slip/private chat via guessed URL,No data in API response or object grant
+WF-01,Direct/competitive tender wrong party count,Reject invalid cardinality
+WF-02,Agreement only one party confirmed,Project not ACTIVE
+WF-03,Submitted but unpublished field photo,Owner query returns no private evidence
+WF-04,Owner flags task issue,"Rectification revision, PM republish, Owner reinspect"
+WF-05,Order not received / damaged quantity,Stock does not count unaccepted quantity
+WF-06,Owner logs payment slip without PM receipt,No settlement or verified financial progress
+WF-07,Duplicate approved variation apply,Exactly one contract-adjustment ledger entry
+WF-08,Owner reads handover without acceptance,No closeout until explicit Owner event
+AI-01,Malformed LLM structured output,Reject/draft retry; no state change
+AI-02,Prompt injection in uploaded company document,No override of system prompt or access scope
+OPS-01,Notification outbox retry,No lost commit; deep-link requires authorization

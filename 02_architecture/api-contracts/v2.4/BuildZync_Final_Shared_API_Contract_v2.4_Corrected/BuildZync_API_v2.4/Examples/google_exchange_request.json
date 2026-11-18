@@ -1,0 +1,11 @@
+{
+  "attemptId": "attempt_example_123",
+  "state": "state_from_google_callback_example",
+  "clientPlatform": "AngularContractor",
+  "proof": {
+    "proofType": "AuthorizationCode",
+    "code": "short_lived_google_code_example",
+    "codeVerifier": "one_time_pkce_verifier_example",
+    "redirectUri": "https://contractor.example/auth/callback"
+  }
+}

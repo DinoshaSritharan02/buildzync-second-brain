@@ -1,0 +1,5 @@
+﻿test_case_id,execution_date_utc,build_sha,environment,tester,result,expected,observed,evidence_link,defect_id,severity,retest_status,remarks
+BZ-TC-001,,,,,NOT RUN,,,,,,,
+BZ-TC-002,,,,,NOT RUN,,,,,,,
+BZ-TC-003,,,,,NOT RUN,,,,,,,
+BZ-TC-004,,,,,NOT RUN,,,,,,,

@@ -1,0 +1,35 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P12  Transactional event outbox, scoped notifications and external delivery";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D1" [label="D1 Identity & Sessions",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"P4" [label="4.0 Planning, Tasks\nProgress & Quality",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p12a" [label="12.1 Persist authorised business event",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"P9" [label="9.0 Digital Handover\n& Closeout",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p12c" [label="12.3 Deliver / retry / audit status",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_N" [label="Email / SMS / Push\nDelivery Provider",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"D9" [label="D9 Governance / Audit / Notifications",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p12b" [label="12.2 Resolve recipient and visibility",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"P3" [label="3.0 Projects, Private Tender\nBOQ & Agreements",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_A" [label="Platform Admin\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"P7" [label="7.0 Claims, External Payments\n& Reconciliation",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"P3" -> "p12a" [label="Tender and agreement\nevents"];
+"P4" -> "p12a" [label="Published work / Flag\nIssue events"];
+"P7" -> "p12a" [label="Claim / payment\nreconciliation events"];
+"P9" -> "p12a" [label="Handover event"];
+"p12a" -> "D9" [label="Transactional\nnotification / outbox\nrecord"];
+"D9" -> "p12b" [label="Pending event +\nrecipient policy"];
+"D1" -> "p12b" [label="Current\naccount/assignment\npermissions"];
+"p12b" -> "p12c" [label="Permitted audience +\nopaque deep link"];
+"p12c" -> "E_N" [label="Email/SMS/push scoped\npayload"];
+"E_N" -> "p12c" [label="Provider delivery result"];
+"p12c" -> "D9" [label="Delivery attempts /\nretry / dead letter"];
+"p12c" -> "E_O" [label="Scoped notice (no\nprivate document leak)"];
+"p12c" -> "E_C" [label="PM work alert"];
+"p12c" -> "E_S" [label="Assignment alert"];
+"p12c" -> "E_A" [label="Governance notice"];
+}

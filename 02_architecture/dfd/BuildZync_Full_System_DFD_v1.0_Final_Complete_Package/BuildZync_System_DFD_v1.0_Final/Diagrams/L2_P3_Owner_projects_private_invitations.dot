@@ -1,0 +1,31 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P3  Owner projects, private invitations, BOQ quotation and mutual contract";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"p3b" [label="3.2 Validate private invite limits",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p3a" [label="3.1 Create Owner project draft",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p3d" [label="3.4 Record independent confirmations",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"P4" [label="4.0 Planning, Tasks\nProgress & Quality",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"D2" [label="D2 Firms & Verification",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"D3" [label="D3 Projects / Tenders / Agreements",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p3c" [label="3.3 Receive immutable quotation revision",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_O" -> "p3a" [label="Owner project brief /\nbudget / drawing refs"];
+"p3a" -> "D3" [label="Draft project / scope"];
+"E_O" -> "p3b" [label="Direct 1 OR competitive\n2–3 firm IDs"];
+"D2" -> "p3b" [label="Eligible verified firm\nidentities"];
+"p3b" -> "D3" [label="Private tender invites /\naudit"];
+"p3b" -> "E_C" [label="Invited scope / expiry"];
+"E_C" -> "p3c" [label="Response, BOQ line\nitems, revisions"];
+"p3c" -> "D3" [label="Frozen submitted\nquotation version"];
+"D3" -> "p3c" [label="Tender state / prior\nversions"];
+"p3c" -> "E_O" [label="Read-only quote\ncomparison"];
+"E_O" -> "p3d" [label="Owner selection / exact-\nversion confirmation"];
+"E_C" -> "p3d" [label="Contractor own-side\nconfirmation"];
+"D3" -> "p3d" [label="Selected version +\nother-side state"];
+"p3d" -> "D3" [label="Two-party agreement\nconfirmation"];
+"p3d" -> "E_O" [label="Selected vs active\nproject state"];
+"p3d" -> "P4" [label="Active baseline only\nafter both parties"];
+}

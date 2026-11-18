@@ -1,0 +1,27 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P6  Site material requests, external supplier records and Supervisor physical GRN";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D6" [label="D6 Procurement / Receipts",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p6b" [label="6.2 PM record external vendor & PO",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p6c" [label="6.3 Supervisor attest physical receipt",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p6d" [label="6.4 Review shortage / damage",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p6a" [label="6.1 Request materials",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_S" -> "p6a" [label="Needed quantities and\nrequired date"];
+"p6a" -> "D6" [label="Material requisition"];
+"E_C" -> "p6b" [label="Supplier selection and\npurchase data"];
+"D6" -> "p6b" [label="Approved requisition /\nstock view"];
+"p6b" -> "D6" [label="External PO lines and\nexpected delivery"];
+"p6b" -> "E_S" [label="Price-redacted PO\ndelivery lines"];
+"E_S" -> "p6c" [label="Actual, accepted,\ndamaged\nquantities/photos"];
+"p6c" -> "F1" [label="Delivery evidence"];
+"p6c" -> "D6" [label="Attributed receipt\nattestation / stock\ndelta"];
+"D6" -> "p6d" [label="Shortfall / rejected\nquantities"];
+"E_C" -> "p6d" [label="PM discrepancy review /\nvendor follow-up"];
+"p6d" -> "D6" [label="Correction / discrepancy\nhistory"];
+"p6d" -> "E_C" [label="Exception outcome"];
+}

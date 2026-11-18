@@ -1,0 +1,26 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="transparent", pad="0.3", nodesep="0.37", ranksep="0.58", splines=polyline, outputorder=edgesfirst];
+node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#FFFFFF", fontcolor="#11213D", margin="0.14,0.10", penwidth=1.1];
+edge [fontname="DejaVu Sans", fontsize=8.5, color="#45638C", arrowsize=0.75, fontcolor="#53657F", penwidth=1.25];
+
+rankdir=TB;
+subgraph cluster_public {label="PUBLIC / CLIENT TRUST ZONE"; fontname="DejaVu Sans"; fontsize=14; style="rounded,filled"; fillcolor="#EAF2FF"; color="#B4CDF4";
+{rank=same; flutter [label="Flutter Owner App\nMobile installation", fillcolor="#DDEBFF"]; contractor [label="Angular Contractor\nPM + Supervisor deployment", fillcolor="#FFE9D9"]; admin [label="Angular Admin\nSeparate secure deployment", fillcolor="#EFE2FF"]}
+}
+edgegw [label="HTTPS Edge\nTLS · API routing · request controls", fillcolor="#D6E8FE", color="#82ABE2"];
+subgraph cluster_service {label="PRIVATE APPLICATION / SERVICE ZONE"; fontname="DejaVu Sans"; fontsize=14; style="rounded,filled"; fillcolor="#F5F0FF"; color="#C8B7EF";
+api [label="ASP.NET Core API Host\nREST /v1 · Policy evaluation\nBusiness transactions / queries", fillcolor="#E5DCFA", color="#8B78CA", penwidth=2];
+worker [label=".NET Worker Host\nDurable outbox · AI/media processing\nNotification attempts", fillcolor="#E9E0F9"];
+}
+subgraph cluster_data {label="PRIVATE DATA ZONE"; fontname="DejaVu Sans"; fontsize=14; style="rounded,filled"; fillcolor="#EFFBF4"; color="#B2DAC1";
+{rank=same; db [label="PostgreSQL cluster\nBusiness tables + audit + vector extension", fillcolor="#D9F2E5"];storage [label="Private object storage\nFile versions / signed access", fillcolor="#D9F2E5"]}
+}
+subgraph cluster_providers {label="CONTROLLED EXTERNAL SERVICES"; fontname="DejaVu Sans"; fontsize=14; style="rounded,filled"; fillcolor="#FFF7EB"; color="#ECD5B6";
+{rank=same; google [label="Google Identity\nOIDC", fillcolor="#FFEED9"];ai [label="AI / Embedding\nProvider APIs", fillcolor="#FFEED9"];msg [label="Email · SMS · Push\nProvider adapters", fillcolor="#FFEED9"]}
+}
+flutter -> edgegw; contractor -> edgegw; admin -> edgegw; edgegw -> api;
+api -> db [dir=both]; api -> storage [dir=both];api -> worker [label="jobs / event notification"];
+worker -> db [dir=both];worker -> storage [dir=both];
+api -> google [dir=both];api -> ai [dir=both];worker -> ai [dir=both];worker -> msg [dir=both];
+
+}
