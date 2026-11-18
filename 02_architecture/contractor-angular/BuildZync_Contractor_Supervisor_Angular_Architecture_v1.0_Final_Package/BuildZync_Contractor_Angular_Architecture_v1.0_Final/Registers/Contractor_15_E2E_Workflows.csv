@@ -1,0 +1,16 @@
+﻿workflow_id,source_workflow_title,source
+WF-01,Registration & Business Verification,Contractor URS v2.2 §4
+WF-02,Tender Invitation & Response,Contractor URS v2.2 §4
+WF-03,Quotation Preparation & Submission,Contractor URS v2.2 §4
+WF-04,Agreement Confirmation,Contractor URS v2.2 §4
+WF-05,Private Project Creation & Owner Invitation,Contractor URS v2.2 §4
+WF-06,Project Planning & Task Assignment,Contractor URS v2.2 §4
+WF-07,Worker Attendance & Daily Reports,Contractor URS v2.2 §4
+WF-08,Material Requests & Procurement,Contractor URS v2.2 §4
+WF-09,Delivery & Goods Receipt (GRN),Contractor URS v2.2 §4
+WF-10,Progress Reporting & Publication,Contractor URS v2.2 §4
+WF-11,Claims & Payment Reconciliation,Contractor URS v2.2 §4
+WF-12,Variation & Owner Approval,Contractor URS v2.2 §4
+WF-13,Document Revision & Publication,Contractor URS v2.2 §4
+WF-14,Quality Inspection & Issue Resolution,Contractor URS v2.2 §4
+WF-15,Project Completion & Handover,Contractor URS v2.2 §4

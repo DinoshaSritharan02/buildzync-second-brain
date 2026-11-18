@@ -1,0 +1,21 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="transparent", pad="0.3", nodesep="0.37", ranksep="0.58", splines=polyline, outputorder=edgesfirst];
+node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#FFFFFF", fontcolor="#11213D", margin="0.14,0.10", penwidth=1.1];
+edge [fontname="DejaVu Sans", fontsize=8.5, color="#45638C", arrowsize=0.75, fontcolor="#53657F", penwidth=1.25];
+
+rankdir=LR;
+subgraph cluster_clients {label="UNTRUSTED CLIENTS";fontname="DejaVu Sans";fontsize=12;style="rounded,filled";color="#B3CDEF";fillcolor="#EFF5FF";
+{rank=same;owner [label="Owner Flutter",fillcolor="#DDEAFE"];pm [label="PM Angular",fillcolor="#FCE7D9"];supervisor [label="Supervisor shell",fillcolor="#E0F3E8"];admin [label="Admin Angular",fillcolor="#EBE2F8"]}
+}
+server [label="AUTHENTICATED API\nserver-validated actor + session", fillcolor="#EEE5FE",color="#A58CE6",penwidth=2];
+policy [label="RESOURCE POLICY\norganisation · project · role · record state", fillcolor="#FFF0D8"];
+subgraph cluster_projections {label="ROLE-SPECIFIC SERVER RESPONSES";fontname="DejaVu Sans";fontsize=12;style="rounded,filled";color="#C9E4D4";fillcolor="#F3FBF6";
+{rank=same;ownerproj [label="Owner projection\npublished evidence / decisions", fillcolor="#E3F0FD"];pmproj [label="PM projection\ncommercial + internal", fillcolor="#FDE9DA"];superproj [label="Supervisor projection\nassigned tasks / redacted prices", fillcolor="#E1F5E7"];adminproj [label="Admin projection\ngovernance-only metadata", fillcolor="#EAE2F9"]}
+}
+store [label="PRIVATE DB + FILES + VECTORS\nNo direct client connectivity",fillcolor="#DDEDE5",penwidth=1.8,color="#9DCAB4"];
+owner -> server;pm -> server;supervisor -> server;admin -> server;
+server -> policy;
+policy -> ownerproj;policy -> pmproj;policy -> superproj;policy -> adminproj;
+ownerproj -> store [dir=both];pmproj -> store [dir=both];superproj -> store [dir=both];adminproj -> store [dir=both];
+
+}

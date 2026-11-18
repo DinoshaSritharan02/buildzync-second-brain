@@ -1,0 +1,12 @@
+{
+  "claimCategory": "MilestoneStage",
+  "milestoneId": "ms_example_1",
+  "baseAmountMinorUnits": "32000000",
+  "variationAmountMinorUnits": "2000000",
+  "unforeseenAmountMinorUnits": "0",
+  "totalAmountMinorUnits": "34000000",
+  "sourceIds": [
+    "accepted_milestone_example",
+    "approved_variation_example"
+  ]
+}

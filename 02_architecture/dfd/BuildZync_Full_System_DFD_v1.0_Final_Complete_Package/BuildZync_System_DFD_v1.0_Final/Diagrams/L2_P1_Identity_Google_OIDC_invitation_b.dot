@@ -1,0 +1,33 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P1  Identity, Google OIDC, invitation-bound access and Admin MFA";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D1" [label="D1 Identity & Sessions",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p1a" [label="1.1 Validate credential / OIDC proof",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p1d" [label="1.4 Enforce MFA and staff assignment",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_G" [label="Google\nOIDC Identity Provider",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p1b" [label="1.2 Resolve user and external identity",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_A" [label="Platform Admin\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p1c" [label="1.3 Issue / rotate / revoke session",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_O" -> "p1a" [label="Owner password / Google\nproof"];
+"E_C" -> "p1a" [label="PM password / Google\nproof"];
+"p1a" -> "E_G" [label="OIDC code / token\nverification"];
+"E_G" -> "p1a" [label="Verified issuer,\nsubject, audience"];
+"p1a" -> "p1b" [label="Verified identity, no\nautomatic email merge"];
+"p1b" -> "D1" [label="User and provider-\nsubject mapping"];
+"D1" -> "p1b" [label="Existing identity/link\nstatus"];
+"E_S" -> "p1d" [label="Invitation token +\ncredentials"];
+"E_A" -> "p1d" [label="Admin MFA challenge\nresponse"];
+"p1d" -> "D1" [label="Staff assignment / MFA\nevidence"];
+"p1b" -> "p1c" [label="Authorized account\ncontext"];
+"p1d" -> "p1c" [label="Role and additional-\nfactor outcome"];
+"p1c" -> "D1" [label="Hashed refresh\nsession/revocation"];
+"p1c" -> "E_O" [label="BuildZync session or\nerror"];
+"p1c" -> "E_C" [label="BuildZync session or\nerror"];
+"p1c" -> "E_S" [label="Assigned project session\nor denial"];
+"p1c" -> "E_A" [label="Admin MFA-gated session"];
+}

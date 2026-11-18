@@ -1,0 +1,17 @@
+{
+  "design_version": "1.0",
+  "date": "2026-11-17",
+  "db_tables_source": 98,
+  "api_operations_source": 271,
+  "db_money_migration_occurrences": 39,
+  "typed_openapi_key_operations": 10,
+  "provisional_openapi_operations": 261,
+  "current_UI_screens": 73,
+  "current_UI_use_cases": 141,
+  "planned_AI_capabilities": 14,
+  "source_status": "design baseline, no runtime integration tests executed",
+  "generated_architecture_diagrams": 6,
+  "architecture_acceptance_test_scenarios": 45,
+  "open_decisions_count": 12,
+  "markdown_words": 14432
+}

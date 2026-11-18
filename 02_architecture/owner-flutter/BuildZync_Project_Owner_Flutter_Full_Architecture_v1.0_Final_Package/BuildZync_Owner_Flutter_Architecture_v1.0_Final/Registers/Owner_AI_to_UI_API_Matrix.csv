@@ -1,0 +1,9 @@
+﻿id,name,screen,use_case,registered_api,safety_and_human_gate
+OWN-AI-01,AI Contractor Matchmaker,OWN-SCR-006,OWN-UC-045,POST /v1/owner/ai/match-contractors,Owner chooses; relevance advisory and public contractor list only
+OWN-AI-02,AI Scope Writer + voice,"OWN-SCR-008,010",OWN-UC-043,POST /v1/owner/ai/scope-draft,Owner edits and saves; voice consent + no autonomous tender
+OWN-AI-03,AI Budget Sanity,"OWN-SCR-008,011",OWN-UC-044,POST /v1/owner/ai/budget-sanity,Uncertain ranges LKR; Owner chooses budget
+OWN-AI-04,AI Quotation Comparator,OWN-SCR-015,OWN-UC-046,POST /v1/owner/projects/{projectId}/ai/compare-quotations,Only invited/scope-authorised bids; price truth from DB
+OWN-AI-05,AI BOQ Risks,OWN-SCR-016,OWN-UC-046,POST /v1/owner/quotations/{quotationId}/ai/boq-risks,Read-only quote analysis; cannot mutate quotation
+OWN-AI-06,AI Agreement Explainer,OWN-SCR-017,OWN-UC-046,POST /v1/owner/agreements/{agreementId}/ai/explain,No legal certification/signature; exact revision
+OWN-AI-07,AI Chat Translation & Formalization,OWN-SCR-030,OWN-UC-047,POST /v1/projects/{projectId}/chat/threads/{threadId}/ai/translate,Draft preview only; manual Send
+OWN-AI-08,AI Visual Milestone Precheck,"OWN-SCR-019,020",OWN-UC-048,POST /v1/owner/projects/{projectId}/milestones/{milestoneId}/ai/visual-precheck,Published images; 4-check advisory; no auto acceptance

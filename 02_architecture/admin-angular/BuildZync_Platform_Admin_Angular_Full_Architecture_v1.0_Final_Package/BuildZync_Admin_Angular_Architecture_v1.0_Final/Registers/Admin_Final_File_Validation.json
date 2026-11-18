@@ -1,0 +1,16 @@
+{
+  "version": "1.0 Final Design",
+  "pdf_pages": 22,
+  "docx_tables": 11,
+  "docx_figures": 6,
+  "api_total": 271,
+  "admin_scoped_api_operations": 31,
+  "db_tables": 98,
+  "admin_screen_ids": 9,
+  "admin_use_case_ids": 35,
+  "api_policy_gaps": 13,
+  "source_tests": 36,
+  "extra_security_tests": 15,
+  "validated_pdf_content": true,
+  "implementation_not_performed": true
+}

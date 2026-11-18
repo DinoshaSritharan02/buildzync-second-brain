@@ -1,0 +1,48 @@
+﻿Test ID,Scenario,Expected Result,Execution Status
+OIDC-01,Owner first-time Google identity,Valid verified Google OIDC subject creates pending Owner onboarding; no account inferred from email,NOT_EXECUTED - Specification
+OIDC-02,Contractor first-time Google identity,Contractor onboarding and company verification remain mandatory,NOT_EXECUTED - Specification
+OIDC-03,Existing linked Google identity,Successful login creates BuildZync session for already-linked user,NOT_EXECUTED - Specification
+OIDC-04,Email collision different Google subject,Reject automatic account linking; require verified account recovery/step-up,NOT_EXECUTED - Specification
+OIDC-05,OIDC token invalid issuer/audience/expiry,"Deny; no session, no external identity record",NOT_EXECUTED - Specification
+OIDC-06,Replay Google authorization attempt,One-time state/nonce/ticket consumed; replay rejected,NOT_EXECUTED - Specification
+OIDC-07,Code-flow wrong PKCE verifier/redirectUri,Reject and audit,NOT_EXECUTED - Specification
+OIDC-08,Login type mismatch,Owner cannot self-select PM or Supervisor role through client payload,NOT_EXECUTED - Specification
+OIDC-09,Supervisor uninvited Google login,No account creation or site-role escalation,NOT_EXECUTED - Specification
+OIDC-10,Suspended user Google login,OIDC success does not bypass BuildZync suspension,NOT_EXECUTED - Specification
+OIDC-11,Link identity already on another account,Uniqueness violation mapped to safe 409 and no ownership disclosure,NOT_EXECUTED - Specification
+OIDC-12,Unlink last usable authentication method,Reject; prevent account lockout,NOT_EXECUTED - Specification
+OIDC-13,OIDC login over untrusted transport,"Require HTTPS, verified redirect URI, safe cookies/CSRF",NOT_EXECUTED - Specification
+OIDC-14,Admin login via Google request,"Denied: Admin mandatory MFA credentials, no Google social sign-in",NOT_EXECUTED - Specification
+MNY-01,Money signed string in JSON,"Validate integer-only decimal string, require LKR and enforce domain nonnegative",NOT_EXECUTED - Specification
+MNY-02,Legacy amountLkr field sent to v2.4,Reject 422 or explicit migration bridge with audited deprecation; never silently multiply twice,NOT_EXECUTED - Specification
+MNY-03,LKR 340000.00 example,34000000 minor units; exact integers and no JS float conversion,NOT_EXECUTED - Specification
+MNY-04,Unpriced BOQ field,Null remains null; never treat as zero,NOT_EXECUTED - Specification
+MNY-05,Claim value overflow,Reject outside DB BIGINT safe range; C# checked conversion,NOT_EXECUTED - Specification
+MNY-06,Partial external payment,Claim approved != sent != verified credited != allocated; prevent over-allocation,NOT_EXECUTED - Specification
+MNY-07,Duplicate payment request,Idempotency ensures no double ledger allocation,NOT_EXECUTED - Specification
+MNY-08,Tax/rounding policy missing,Block production financial settlement until approved rounding policy,NOT_EXECUTED - Specification
+ACL-01,Owner reads Supervisor unpublished report,403/404; no draft leak,NOT_EXECUTED - Specification
+ACL-02,Supervisor calls PM private finance,403/404; response contains no wages/margins,NOT_EXECUTED - Specification
+ACL-03,Firm A RAG queries Firm B docs,Zero result and no vector/chunk access outside server-verified org,NOT_EXECUTED - Specification
+ACL-04,Admin reads Owner-PM private chat,403/404; governance metadata only,NOT_EXECUTED - Specification
+ACL-05,Revoked staff session uses cached deep link,Backend rejects; frontend clears restricted data,NOT_EXECUTED - Specification
+ACL-06,Private project claim endpoint disabled,Feature gate denies until Owner consent policy approved,NOT_EXECUTED - Specification
+WF-01,Direct vs competitive tender,"Direct exactly 1, Competitive 2-3 verified eligible firms",NOT_EXECUTED - Specification
+WF-02,Contractor invitation accepted,Does not activate project without quote selection and mutual agreement,NOT_EXECUTED - Specification
+WF-03,Supervisor submits photo evidence,PM review and publication required before Owner can inspect,NOT_EXECUTED - Specification
+WF-04,Milestone quality acceptance,All accepted task prerequisites or 422,NOT_EXECUTED - Specification
+WF-05,Variation not approved,Do not apply contract adjustment or mutate baseline,NOT_EXECUTED - Specification
+WF-06,External payment proof uploaded,No automatic mark as bank credited/cleared,NOT_EXECUTED - Specification
+WF-07,Supervisor physical receipt,PM cannot impersonate receipt attester,NOT_EXECUTED - Specification
+WF-08,File uploaded but unpublished,Owner download request denied by file access policy,NOT_EXECUTED - Specification
+AI-01,AI output responds with malformed JSON,Reject as output validation failure and preserve audit,NOT_EXECUTED - Specification
+AI-02,AI scope draft generated,No automatic project or contract creation,NOT_EXECUTED - Specification
+AI-03,AI scope creep detection,Produces candidate only; never auto-approve variation,NOT_EXECUTED - Specification
+AI-04,AI cost/schedule forecast gated,Disabled until approved and no unauthorized data used,NOT_EXECUTED - Specification
+AI-05,RAG citations source missing or revoked,Drop unauthorized or stale citations; do not invent source references,NOT_EXECUTED - Specification
+AI-06,Voice log speech recognized,Supervisor must edit/confirm and submit; PM publication separate,NOT_EXECUTED - Specification
+AI-07,Visual milestone analysis,"Advisory only, not formal engineering quality certification",NOT_EXECUTED - Specification
+OPS-01,File upload access URL,"Short-lived private grant, server validates mime/size/hash/object owner",NOT_EXECUTED - Specification
+OPS-02,HTTP 409/412 stale row version,No silent overwrite; clients reload from server,NOT_EXECUTED - Specification
+OPS-03,Notifications from outbox,Do not send notification for rolled back event,NOT_EXECUTED - Specification
+OPS-04,Failed delete of site muster object,Deletion remains pending; do not claim erased,NOT_EXECUTED - Specification

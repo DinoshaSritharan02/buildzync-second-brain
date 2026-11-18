@@ -1,0 +1,21 @@
+﻿id,decision,implementation,status
+ADR-01,Modular Flutter client,"Owner-only Flutter, Android/iOS, shared C# API; no direct DB/AI provider calls",ACCEPTED DESIGN
+ADR-02,Feature-first Clean Architecture,Presentation => domain/application ports <= data adapters; no reverse UI imports,ACCEPTED DESIGN
+ADR-03,Riverpod migration,Migrate documented ChangeNotifier prototype to Riverpod 2.x Notifier/AsyncNotifier; do not keep two competing business stores,PROPOSED IMPLEMENTATION
+ADR-04,GoRouter 14 baseline,"Single router, stable route IDs, auth redirect, safe deep-link continuation",PROPOSED IMPLEMENTATION
+ADR-05,Dio 5 network,"Typed auth vs public request metadata, refresh single-flight, idempotent retries, error contract",PROPOSED IMPLEMENTATION
+ADR-06,Money,"Use backend v3.2 minor-unit LKR with decimal-string JSON, BigInt immutable value object, policy sign-off",OPEN MONEY POLICY
+ADR-07,Real Google OIDC,Owner Google sign-in/up mandatory; OIDC verified in .NET; no client-side impersonation,CONFIRMED SCOPE
+ADR-08,Secure token storage,Store refresh secrets in OS protected store; avoid browser-style LocalStorage credentials,PROPOSED IMPLEMENTATION
+ADR-09,Evidence projection,Owner fetches only explicitly PM-published source revisions and authorised links,CONFIRMED BUSINESS INVARIANT
+ADR-10,Tender modes,Direct one invited firm vs competitive two/three; server verifies exact mode,CONFIRMED BUSINESS INVARIANT
+ADR-11,Task level defects,No standalone snag route; task flag -> correction -> republication -> Owner acceptance,CONFIRMED BUSINESS INVARIANT
+ADR-12,Dual agreement,Owner selection != project activation; two exact-version confirmations required,CONFIRMED BUSINESS INVARIANT
+ADR-13,External-only payments,No funds transfer; sent/verified/payment ledger distinct,CONFIRMED BUSINESS INVARIANT
+ADR-14,AI human control,Advisory AI drafts; manual send/approval; tenant isolation; no automatic certification,CONFIRMED BUSINESS INVARIANT
+ADR-15,Remote files,Private object storage grants + antivirus/type validation; exact revision acknowledgement,PROPOSED IMPLEMENTATION
+ADR-16,No unsupported offline acceptance,Display offline; optional encrypted form draft; no formal pending-success state,PROPOSED IMPLEMENTATION
+ADR-17,Notifications,Push + in-app + backend SSE if supported; reauthorise every deep link,PROPOSED IMPLEMENTATION
+ADR-18,Testing,"Arch tests, provider tests, Golden/widget, API consumer contract, E2E physical device",REQUIRED ENGINEERING GATE
+ADR-19,Owner-link private project,Explicit Owner acceptance route missing; keep feature gated until UX/policy complete,FEATURE-GATED
+ADR-20,Versioning,Current BRD/URS 2.2 + UI handover corrected 2.1 + API 2.4 + DB 3.2 + Backend 1.0,SOURCE AUTHORITY

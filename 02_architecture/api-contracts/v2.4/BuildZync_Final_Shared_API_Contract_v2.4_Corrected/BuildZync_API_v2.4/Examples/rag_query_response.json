@@ -1,0 +1,12 @@
+{
+  "answer": "Illustrative draft: source record shows a price. Verify the citation before use.",
+  "citations": [
+    {
+      "sourceDocumentId": "doc_example",
+      "chunkId": "chunk_example",
+      "excerpt": "Illustrative text only"
+    }
+  ],
+  "tokensUsed": 127,
+  "outputId": "aiout_example"
+}

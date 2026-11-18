@@ -1,0 +1,21 @@
+digraph G {
+graph [fontname="DejaVu Sans", bgcolor="transparent", pad="0.3", nodesep="0.37", ranksep="0.58", splines=polyline, outputorder=edgesfirst];
+node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", color="#CBD5E1", fillcolor="#FFFFFF", fontcolor="#11213D", margin="0.14,0.10", penwidth=1.1];
+edge [fontname="DejaVu Sans", fontsize=8.5, color="#45638C", arrowsize=0.75, fontcolor="#53657F", penwidth=1.25];
+
+rankdir=TB;
+request [label="Flutter / Angular requests\nREST /v1", fillcolor="#DDE9FC", color="#8AB1E8"];
+api [label="API ADAPTER\nEndpoints · request validation · identity resolution · DTO projection", fillcolor="#EAE3FB", color="#AD96DE"];
+policy [label="CENTRAL POLICY ENGINE\nUser · organisation · project · role · record state · version", fillcolor="#FFF0D9", color="#E3B878"];
+subgraph cluster_business {label="MODULAR DOMAIN + APPLICATION CORE";fontname="DejaVu Sans";fontsize=13;style="rounded,filled";color="#CBBCE7";fillcolor="#F8F5FD";
+{rank=same; preactive [label="PRE-ACTIVE\nIdentity · Companies · Discovery\nTender · BOQ · Quote · Agreement", fillcolor="#EEE4FD"]; active [label="ACTIVE DELIVERY\nWBS · SiteOps · Procurement\nProgress · Quality · Finance · Handover", fillcolor="#DFF2FF"]; governance [label="GOVERNANCE\nVerification · Restrictions\nAnnouncements · Audit", fillcolor="#FFF0E7"]}
+shared [label="SHARED DOMAIN FACILITIES\nFiles · Chat · Notifications · Audit · Money · Outbox", fillcolor="#E9EDF5"];
+ai [label="AI / RAG APPLICATION MODULES\nMatching · drafting · analysis · speech · vision · forecasting", fillcolor="#E0F8F3"];
+}
+persistence [label="INFRASTRUCTURE ADAPTERS\nEF Core / Npgsql · Storage · AI · OIDC · Delivery providers", fillcolor="#E4F5E9", color="#A4D6B3"];
+stores [label="PostgreSQL + pgvector   |   Private Files   |   Worker / Outbox", fillcolor="#F0F6F4"];
+request -> api -> policy;policy -> preactive; policy -> active;policy -> governance;preactive -> shared;active -> shared;governance -> shared;preactive -> ai;active -> ai;
+shared -> persistence;ai -> persistence; persistence -> stores;
+preactive -> active [label="approved activation contract",color="#D47C27",penwidth=1.9,constraint=false];
+
+}

@@ -1,0 +1,25 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P5  Worker registry, daily attendance, trilingual site report and PM publication";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"p5c" [label="5.3 PM review, return and publish",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"D5" [label="D5 Workforce / Site Reports",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p5b" [label="5.2 Submit site report and evidence",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p5a" [label="5.1 Record worker and attendance facts",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_S" -> "p5a" [label="Crew allocation,\nattendance, photo muster"];
+"p5a" -> "D5" [label="Worker records /\nattendance corrections"];
+"p5a" -> "F1" [label="Private muster/site\nevidence"];
+"E_S" -> "p5b" [label="Daily report, voice-\nconfirmed text, photos"];
+"p5b" -> "D5" [label="Internal submitted\nreport revision"];
+"p5b" -> "F1" [label="Report evidence\nphotos/audio"];
+"E_C" -> "p5c" [label="Review / return reason /\npublish command"];
+"D5" -> "p5c" [label="Unpublished revision /\nsubmitted facts"];
+"p5c" -> "D5" [label="PM review event and\npublication snapshot"];
+"p5c" -> "E_S" [label="Correction feedback or\nstatus"];
+"p5c" -> "E_O" [label="Published-only report\nsummary / files"];
+}

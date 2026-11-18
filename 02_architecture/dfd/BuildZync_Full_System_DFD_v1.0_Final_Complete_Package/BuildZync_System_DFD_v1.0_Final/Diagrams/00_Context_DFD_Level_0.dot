@@ -1,0 +1,28 @@
+digraph DFD {
+graph [rankdir=LR, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 0  |  SYSTEM CONTEXT  •  External bank transfer is off-system";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"E_AI" [label="External AI\nModel / Speech / Vision",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_N" [label="Email / SMS / Push\nDelivery Provider",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"SYS" [label="0.0  BUILDZYNC SYSTEM\nShared C# / ASP.NET Core Backend",shape=ellipse,style="filled",fillcolor="#FFF2E1",color="#DA7926"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_A" [label="Platform Admin\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_G" [label="Google\nOIDC Identity Provider",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_O" -> "SYS" [label="Project briefs,\ninvitations, decisions,\ntransfer proof, AI\nrequests"];
+"SYS" -> "E_O" [label="Eligible firms, quotes,\npublished progress,\nclaims, outcomes"];
+"E_C" -> "SYS" [label="Firm records,\nquotations, plans,\nreview/publication, POs,\nclaims"];
+"SYS" -> "E_C" [label="Invitations, authorised\nproject/finance views,\nOwner decisions"];
+"E_S" -> "SYS" [label="Attendance, field\nreports, task evidence,\nmaterial receipts"];
+"SYS" -> "E_S" [label="Assigned tasks, price-\nredacted PO lines,\nreview feedback"];
+"E_A" -> "SYS" [label="Verification decisions,\naccount controls,\nannouncements"];
+"SYS" -> "E_A" [label="Governance metadata,\ncase queue, redacted\naudit views"];
+"SYS" -> "E_G" [label="OIDC\nauthorization/token-\nvalidation exchange"];
+"E_G" -> "SYS" [label="Signed provider identity\nclaims / validation\nresponse"];
+"SYS" -> "E_AI" [label="Minimised authorised AI\ncontext / model request"];
+"E_AI" -> "SYS" [label="Untrusted model output /\ntranscript / embeddings"];
+"SYS" -> "E_N" [label="Scoped delivery request"];
+"E_N" -> "SYS" [label="Delivery receipt /\nfailure status"];
+}

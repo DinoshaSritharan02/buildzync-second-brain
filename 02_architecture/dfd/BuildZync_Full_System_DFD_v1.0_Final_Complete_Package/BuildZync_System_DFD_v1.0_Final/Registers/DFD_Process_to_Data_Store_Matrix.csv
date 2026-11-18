@@ -1,0 +1,13 @@
+process_id,logical_process,primary_data_stores,functions,nonnegotiable_rule
+P1,Sessions and identity linking,D1,"Google OIDC, owner/PM login, staff invitation, Admin MFA",No user role granted solely from Google proof
+P2,Firm discovery and verification,D2 / F1,"Company onboarding, verification decision, public directory","Owner sees eligible public firm projection; Admin verifies, not bids"
+P3,"Projects, tender and contract",D2 / D3,Direct 1 or competitive 2–3; quotation versions; mutual confirmation,Invitation acceptance is not award; selection is not activation
+P4,"Schedule, progress and inspection",D4 / F1,"WBS, task evidence, PM publish, Owner accept/flag",Submitted/reviewed/published/accepted are distinct
+P5,Workforce and daily site facts,D5 / F1,"Worker registry, muster, supervisor reports and PM review",Unpublished reports never enter Owner projection
+P6,Material request and GRN,D6 / F1,"PM external POs, assigned Supervisor physical attestation",Ordered is not received; PM cannot impersonate Supervisor
+P7,Finance and record-only settlement,D7 / F1,"Claims, Owner sent proof, PM verified credit, allocations",BuildZync never initiates an external bank transfer
+P8,"Documents, communications and changes",D7 / D8 / F1,"Revisioned files, chat, finish decisions, variations",Chat is not approval; contract ledger changes once after approval
+P9,Handover,D8 / F1,"PM versioned package, Owner acknowledge/return, closeout",Published is not accepted; preserve prior versions
+P10,Governance,D1 / D2 / D9,"Verification, suspensions, redacted oversight, announcements",No general Admin access to private chat or money
+P11,"AI, RAG and predictions",D10 / F1,"AI requests, vault retrieval, voice/vision, validation, model registry",Human review only; tenant isolation; 3 workflows gated
+P12,Outbox and delivery,D9,"Pending event, role-filtered recipient, retry/audit",Notifications not formal acceptance; re-authorise deep links

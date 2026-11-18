@@ -1,0 +1,15 @@
+{
+  "generated_date": "2026-11-17",
+  "diagram_count": 20,
+  "db_tables": 98,
+  "api_operations": 271,
+  "registered_flows": 317,
+  "levels": {
+    "level0": 1,
+    "level1_complete": 1,
+    "level1_focus": 2,
+    "level2": 12,
+    "level3": 4
+  },
+  "status": "Design files generated, not runtime-tested"
+}

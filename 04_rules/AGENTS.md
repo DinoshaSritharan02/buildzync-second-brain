@@ -1,7 +1,7 @@
-﻿# BuildZync Development Rules
+# BuildZync Development Rules
 
 ## Source of Truth
-Follow the BuildZync v2.1 canonical product baseline.
+Follow SOURCE_OF_TRUTH.md for the authoritative documents and maturity levels of each BuildZync component. A document version alone is not evidence of approval or implementation.
 Older documents are references only where they do not conflict.
 
 ## Applications

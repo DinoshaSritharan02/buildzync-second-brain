@@ -1,0 +1,59 @@
+﻿test_id,scenario,expected_result,evidence_classification,execution_status
+CON-AT-01,Contractor Google sign-in,Genuine Google account completes OIDC; a BuildZync session belongs to matching account and correct org only.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-02,Contractor Google first-time sign-up,Firm onboarding and Admin verification remain necessary; Google sign-in cannot create a verified business.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-03,Account collision/linking,Matching email with unlinked identity does not hijack existing org; secure verification or recovery required.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-04,Google cancellation/offline,Cancelled consent/timeout displays recoverable error; no false active session or duplicate company.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-05,Field staff Google privilege,Google sign-in cannot create uninvited Supervisor/Engineer accounts or add project assignments.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-06,OTP and demo access,"Fixed 123456 and one-click demo credentials fail in production; OTP expiry, rate limits and session revocation work.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-07,Company verification/suspension,Verified status and account suspension are independent; Admin decision audited; suspended session cannot use protected APIs.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-08,Direct vs competitive invitation,"Direct one firm, competitive 2–3, no fourth bidder, no open marketplace.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-09,Tender bidder isolation,"Firm A cannot access Firm B draft/quote/Vault through search, URL or API.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-10,Quotation immutable version,Submitted v1 retained; permitted change produces v2; stale old award blocked; unpriced line is not 0.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-11,Agreement dual confirmation,Owner only or PM only does not activate; exact-version mutual confirmations required.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-12,Private Project Owner link,No simulate-Owner-accept; wrong-recipient/expired link denied; project locked until approved real Owner workflow.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-13,Supervisor invitation/revocation,"Valid token creates assignment; revoked staff loses API, file and bookmarked route permissions.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-14,Site Engineer gated permission,"Engineer cannot invite themselves, order, view finance or record GRN without an approved capability model.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-15,WBS task dependency,Reject cross-project and cyclic dependencies; assignment and updated due dates audited.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-16,Supervisor completion photo,Supervisor completes task with required site evidence; Owner cannot access before PM publish.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-17,PM return/publish,PM review/return and publish are separate events; only published snapshot reaches Owner.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-18,Owner Flag Issue,Task-linked defect creates rectification subtask; Supervisor resubmits evidence; PM republishes; Owner reinspects.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-19,Milestone acceptance,"Milestone remains locked if any applicable task is not complete, PM-published and Owner accepted.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-20,Muster and wage privacy,"Supervisor enters attendance, PM verifies; wage/rates not exposed to Supervisor/Owner/Admin; photo purge backend verifiable.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-21,Daily log/voice AI,EN/Tamil/Sinhala audio populates editable log; human correction saved; AI does not certify or publish automatically.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-22,Material price redaction,Supervisor can request/read expected delivery but not vendor PO unit price or company supplier costs.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-23,GRN actor attestation,Only assigned Supervisor creates original actual quantity/condition receipt; damaged/rejected do not add usable stock.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-24,PO vs usable inventory,PO Issued and supplier ETA do not change accepted stock until attested receipt.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-25,Finish selection and advance,"Owner selection links to correct decision, and credit/advance branch does not silently change contract or move funds.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-26,Bank proof and partial payment,Owner proof leaves PaidByOwner pending; PM verifies actual bank credit and supports multiple remittances.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-27,Recorded external disbursement,"Crew, supplier and machinery payment UI saves ledger record only, never executes bank or gateway transfer.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-28,Variation version and duplicate,Only approved exact variation version applies once to contract and dates; stale/repeated commands fail.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-29,Document publication/privacy,"Owner sees published revision only; withdrawn/superseded, draft files and private QS rates remain inaccessible.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-30,Chat authority,Internal site chat cannot access Owner channel; translated draft not sent or approved without human action.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-31,Company AI Vault tenant isolation,Firm A generated BOQ cannot retrieve Firm B rates; no Owner/Supervisor/ordinary Admin access.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-32,Visual AI advisory,Readiness score displays source/confidence/disclaimer; does not auto-PM-publish or Owner-accept.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-33,Handover Owner decision,Owner Acknowledged and Returned responses tied to exact package; completion occurs only after valid acknowledgement.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-34,Audit/idempotency,"Repeated publication, GRN or payment verification request yields one authoritative event; conflicts explain stale state.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-35,Notifications / route security,Deep links and email notifications do not bypass revoked project access or leak private data.,SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+CON-AT-36,AI gated candidates,"Scope-creep, cost and schedule AI remain non-authoritative with approved private alert UX and human draft review before enablement.",SOURCE: Contractor URS v2.2,NOT EXECUTED - specification
+SEC-CON-01,Expired Google attempt,No BuildZync session; no account link.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-02,Google email collision different subject,No auto-link; explicit verified linking only.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-03,Revoked staff invite,Reject activation and hidden route.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-04,Supervisor probes PM finance route,"403/404, no payload or notification leak.",PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-05,Supervisor uses other projectId,Denied regardless of URL/API id.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-06,PM attempts Supervisor GRN attestation,Server denies original attestation.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-07,Engineer disabled feature flag,Any Engineer protected route/command denied.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-08,PM sees rival bid,Bidding company isolation; no rival prices.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-09,Owner accesses unpublished daily report,Projection excludes all unpublished data/attachments.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-10,Task published without reviewed version,Reject until source evidence/version eligible.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-11,Owner acceptance without all tasks,Milestone quality sign-off locked.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-12,Repeated variation application,Change applied exactly once.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-13,Duplicate claim submit idempotency key,One claim Submitted event.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-14,Owner bank proof before PM verified,Financial progress unchanged.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-15,Zero vs null BOQ money,"Unpriced line remains null, zero-priced line zero.",PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-16,Currency minor unit overflow,No JS number precision loss.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-17,SSE notification after staff revocation,No sensitive payload; authorize resume.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-18,Stale Google login after logout,No cross-session request replay.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-19,RAG wrong orgId in query,"No retrieval, prompt, answer leakage.",PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-20,AI visual falsely high readiness,No automated publication/Owner approval.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-21,Muster photo purge race,Verify lifecycle and deletion evidence.,PROPOSED: Architecture negative test,NOT EXECUTED - specification
+SEC-CON-22,Broken Internet during GRN submit,No client claim of received before server acknowledgement.,PROPOSED: Architecture negative test,NOT EXECUTED - specification

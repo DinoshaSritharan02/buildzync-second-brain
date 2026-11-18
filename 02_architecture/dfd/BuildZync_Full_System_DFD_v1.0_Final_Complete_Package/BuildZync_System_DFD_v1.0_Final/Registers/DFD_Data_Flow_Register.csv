@@ -1,0 +1,318 @@
+flow_id,diagram_id,dfd_level,source_node,target_node,data_payload,maturity,authorization_rule
+F-0001,00_Context,L0,E_O,SYS,"Project briefs, invitations, decisions, transfer proof, AI requests","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0002,00_Context,L0,SYS,E_O,"Eligible firms, quotes, published progress, claims, outcomes","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0003,00_Context,L0,E_C,SYS,"Firm records, quotations, plans, review/publication, POs, claims","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0004,00_Context,L0,SYS,E_C,"Invitations, authorised project/finance views, Owner decisions","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0005,00_Context,L0,E_S,SYS,"Attendance, field reports, task evidence, material receipts","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0006,00_Context,L0,SYS,E_S,"Assigned tasks, price-redacted PO lines, review feedback","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0007,00_Context,L0,E_A,SYS,"Verification decisions, account controls, announcements","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0008,00_Context,L0,SYS,E_A,"Governance metadata, case queue, redacted audit views","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0009,00_Context,L0,SYS,E_G,OIDC authorization/token-validation exchange,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0010,00_Context,L0,E_G,SYS,Signed provider identity claims / validation response,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0011,00_Context,L0,SYS,E_AI,Minimised authorised AI context / model request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0012,00_Context,L0,E_AI,SYS,Untrusted model output / transcript / embeddings,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0013,00_Context,L0,SYS,E_N,Scoped delivery request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0014,00_Context,L0,E_N,SYS,Delivery receipt / failure status,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0015,01_Level_1,L1,E_O,P1,Sign-in / Google identity proof,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0016,01_Level_1,L1,E_C,P1,Sign-in / Google identity proof,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0017,01_Level_1,L1,E_S,P1,Staff invitation / credentials,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0018,01_Level_1,L1,E_A,P1,Admin credentials + MFA,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0019,01_Level_1,L1,P1,E_G,OIDC verification,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0020,01_Level_1,L1,E_G,P1,Validated issuer/subject,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0021,01_Level_1,L1,P1,D1,"Sessions, identities, assignments","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0022,01_Level_1,L1,D1,P1,Current session/revocation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0023,01_Level_1,L1,E_C,P2,Company profile / verification evidence,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0024,01_Level_1,L1,E_O,P2,Directory search,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0025,01_Level_1,L1,E_A,P2,Verification review,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0026,01_Level_1,L1,P2,D2,Firm profile / verification events,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0027,01_Level_1,L1,D2,P2,Eligibility / public fields,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0028,01_Level_1,L1,P2,E_O,Verified directory projection,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0029,01_Level_1,L1,P2,P3,Eligible contractor data,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0030,01_Level_1,L1,E_O,P3,Draft project / private invite / selection,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0031,01_Level_1,L1,E_C,P3,Invitation response / BOQ / signatures,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0032,01_Level_1,L1,P3,D3,Versioned project/tender/agreement records,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0033,01_Level_1,L1,D3,P3,Quote versions / agreement state,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0034,01_Level_1,L1,P3,P4,Active project baseline,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0035,01_Level_1,L1,P3,P12,Invitation / selection event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0036,01_Level_1,L1,E_C,P4,WBS / task plan / PM publication,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0037,01_Level_1,L1,E_S,P4,Task progress / evidence refs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0038,01_Level_1,L1,E_O,P4,Published task accept / Flag Issue,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0039,01_Level_1,L1,P4,D4,"Task, evidence, inspection, review states","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0040,01_Level_1,L1,D4,P4,Published snapshots / accepted progress,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0041,01_Level_1,L1,P4,E_O,Published-only progress and inspection,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0042,01_Level_1,L1,P4,P12,Task/issue decision event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0043,01_Level_1,L1,E_S,P5,Attendance / daily report / photos,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0044,01_Level_1,L1,E_C,P5,PM report review / publish,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0045,01_Level_1,L1,P5,D5,Muster / daily report / review event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0046,01_Level_1,L1,D5,P5,Internal drafts and reviewed snapshots,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0047,01_Level_1,L1,P5,E_O,PM-published site report only,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0048,01_Level_1,L1,P5,P4,Published evidence reference,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0049,01_Level_1,L1,E_S,P6,Material request / physical GRN attestation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0050,01_Level_1,L1,E_C,P6,PO / vendor records / discrepancy review,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0051,01_Level_1,L1,P6,D6,"Request, PO, receipt and stock event","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0052,01_Level_1,L1,D6,P6,Expected vs received quantities,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0053,01_Level_1,L1,P6,E_S,Price-redacted expected delivery,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0054,01_Level_1,L1,P6,P12,Receipt exception event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0055,01_Level_1,L1,E_C,P7,Claim / verified bank credit / allocation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0056,01_Level_1,L1,E_O,P7,Claim decision / external bank-slip proof,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0057,01_Level_1,L1,P7,D7,"Claims, sent/received events, allocations","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0058,01_Level_1,L1,D7,P7,Claim/ledger state,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0059,01_Level_1,L1,P7,E_O,Authorised claim and settlement history,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0060,01_Level_1,L1,P7,P12,Claim/payment status event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0061,01_Level_1,L1,E_O,P8,Chat / decision / variation response,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0062,01_Level_1,L1,E_C,P8,Document version / decision / variation assessment,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0063,01_Level_1,L1,E_S,P8,Internal PM chat / assigned drawing view,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0064,01_Level_1,L1,P8,D8,Documents / messages / publication / handover refs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0065,01_Level_1,L1,P8,D7,Owner decision / approved variation ledger,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0066,01_Level_1,L1,P8,F1,Private files / versioned evidence,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0067,01_Level_1,L1,F1,P8,Authorised object bytes / metadata,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0068,01_Level_1,L1,P8,E_O,Published drawings / PM-authorised chat,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0069,01_Level_1,L1,P8,P4,Approved scope change / corrective instruction,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0070,01_Level_1,L1,E_C,P9,Handover package / warranty docs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0071,01_Level_1,L1,E_O,P9,Handover acknowledge / return,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0072,01_Level_1,L1,P9,D8,Handover version / response history,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0073,01_Level_1,L1,D8,P9,Exact package revision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0074,01_Level_1,L1,P9,E_O,Published handover / digital record,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0075,01_Level_1,L1,P9,P12,Handover response event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0076,01_Level_1,L1,E_A,P10,Verification / account control / announcement,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0077,01_Level_1,L1,P10,D9,Governance action / redacted audit / announcements,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0078,01_Level_1,L1,D9,P10,Admin-safe metadata / security events,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0079,01_Level_1,L1,P10,D2,Contractor verification outcome,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0080,01_Level_1,L1,P10,D1,Account restriction / session revocation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0081,01_Level_1,L1,P10,E_A,"Case/audit result, metadata-only project view","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0082,01_Level_1,L1,E_O,P11,Owner AI request / published evidence,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0083,01_Level_1,L1,E_C,P11,Company vault / BOQ / forecast requests,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0084,01_Level_1,L1,E_S,P11,Voice daily-log draft request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0085,01_Level_1,L1,P11,D10,Scoped AI jobs / vectors / output / feedback,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0086,01_Level_1,L1,D10,P11,Tenant-filtered chunks / model config,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0087,01_Level_1,L1,P11,E_AI,Minimised provider request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0088,01_Level_1,L1,E_AI,P11,Untrusted result / embeddings,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0089,01_Level_1,L1,P11,F1,Private AI input file / output attachment,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0090,01_Level_1,L1,P11,E_O,Advisory answer / draft,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0091,01_Level_1,L1,P11,E_C,PM-only recommendation / draft,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0092,01_Level_1,L1,P11,E_S,Reviewable transcription draft,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0093,01_Level_1,L1,P12,D9,Outbox notification / attempts,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0094,01_Level_1,L1,D9,P12,Pending events / subscriptions,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0095,01_Level_1,L1,P12,E_N,Recipient-scoped send request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0096,01_Level_1,L1,E_N,P12,Send/failure receipt,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0097,01_Level_1,L1,P12,E_O,Notification / deep-link hint,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0098,01_Level_1,L1,P12,E_C,Notification / deep-link hint,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0099,01_Level_1,L1,P12,E_S,Assigned-task notice,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0100,01_Level_1,L1,P12,E_A,Governance notice,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0101,L2_P1,L2,E_O,p1a,Owner password / Google proof,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0102,L2_P1,L2,E_C,p1a,PM password / Google proof,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0103,L2_P1,L2,p1a,E_G,OIDC code / token verification,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0104,L2_P1,L2,E_G,p1a,"Verified issuer, subject, audience","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0105,L2_P1,L2,p1a,p1b,"Verified identity, no automatic email merge","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0106,L2_P1,L2,p1b,D1,User and provider-subject mapping,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0107,L2_P1,L2,D1,p1b,Existing identity/link status,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0108,L2_P1,L2,E_S,p1d,Invitation token + credentials,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0109,L2_P1,L2,E_A,p1d,Admin MFA challenge response,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0110,L2_P1,L2,p1d,D1,Staff assignment / MFA evidence,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0111,L2_P1,L2,p1b,p1c,Authorized account context,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0112,L2_P1,L2,p1d,p1c,Role and additional-factor outcome,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0113,L2_P1,L2,p1c,D1,Hashed refresh session/revocation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0114,L2_P1,L2,p1c,E_O,BuildZync session or error,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0115,L2_P1,L2,p1c,E_C,BuildZync session or error,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0116,L2_P1,L2,p1c,E_S,Assigned project session or denial,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0117,L2_P1,L2,p1c,E_A,Admin MFA-gated session,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0118,L2_P2,L2,E_C,p2a,"BRN/CIDA profile, uploads","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0119,L2_P2,L2,p2a,D2,"Firm profile, portfolio, evidence metadata","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0120,L2_P2,L2,p2a,F1,Private verification attachments,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0121,L2_P2,L2,E_A,p2b,Approve / reject / request info,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0122,L2_P2,L2,D2,p2b,Verification case and evidence refs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0123,L2_P2,L2,p2b,D2,Versioned verification decision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0124,L2_P2,L2,p2b,p2c,Approved eligibility and public fields,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0125,L2_P2,L2,E_O,p2c,Search/filter criteria,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0126,L2_P2,L2,D2,p2c,Verified discovery data,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0127,L2_P2,L2,p2c,E_O,Directory / matching-safe projection,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0128,L2_P2,L2,p2b,E_C,Decision outcome / correction request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0129,L2_P3,L2,E_O,p3a,Owner project brief / budget / drawing refs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0130,L2_P3,L2,p3a,D3,Draft project / scope,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0131,L2_P3,L2,E_O,p3b,Direct 1 OR competitive 2–3 firm IDs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0132,L2_P3,L2,D2,p3b,Eligible verified firm identities,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0133,L2_P3,L2,p3b,D3,Private tender invites / audit,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0134,L2_P3,L2,p3b,E_C,Invited scope / expiry,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0135,L2_P3,L2,E_C,p3c,"Response, BOQ line items, revisions","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0136,L2_P3,L2,p3c,D3,Frozen submitted quotation version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0137,L2_P3,L2,D3,p3c,Tender state / prior versions,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0138,L2_P3,L2,p3c,E_O,Read-only quote comparison,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0139,L2_P3,L2,E_O,p3d,Owner selection / exact-version confirmation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0140,L2_P3,L2,E_C,p3d,Contractor own-side confirmation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0141,L2_P3,L2,D3,p3d,Selected version + other-side state,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0142,L2_P3,L2,p3d,D3,Two-party agreement confirmation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0143,L2_P3,L2,p3d,E_O,Selected vs active project state,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0144,L2_P3,L2,p3d,P4,Active baseline only after both parties,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0145,L2_P4,L2,E_C,p4a,"Milestone schedule, task and assignment","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0146,L2_P4,L2,p4a,D4,Work packages / dependencies / instructions,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0147,L2_P4,L2,E_S,p4b,Task completion + photos / progress,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0148,L2_P4,L2,p4b,D4,"Evidence, completion awaiting PM review","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0149,L2_P4,L2,p4b,F1,Private task site photos,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0150,L2_P4,L2,E_C,p4c,PM review / return / publish command,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0151,L2_P4,L2,D4,p4c,Submitted evidence revision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0152,L2_P4,L2,p4c,D4,Published snapshot and actor/time,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0153,L2_P4,L2,p4c,p4d,Published-only task evidence,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0154,L2_P4,L2,p4d,E_O,Reported vs accepted progress view,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0155,L2_P4,L2,E_O,p4d,Task accept / Flag Issue / milestone sign-off,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0156,L2_P4,L2,p4d,D4,"Owner decision, defect, rectification event","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0157,L2_P4,L2,p4d,E_C,Correction request / reinspection result,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0158,L2_P5,L2,E_S,p5a,"Crew allocation, attendance, photo muster","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0159,L2_P5,L2,p5a,D5,Worker records / attendance corrections,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0160,L2_P5,L2,p5a,F1,Private muster/site evidence,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0161,L2_P5,L2,E_S,p5b,"Daily report, voice-confirmed text, photos","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0162,L2_P5,L2,p5b,D5,Internal submitted report revision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0163,L2_P5,L2,p5b,F1,Report evidence photos/audio,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0164,L2_P5,L2,E_C,p5c,Review / return reason / publish command,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0165,L2_P5,L2,D5,p5c,Unpublished revision / submitted facts,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0166,L2_P5,L2,p5c,D5,PM review event and publication snapshot,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0167,L2_P5,L2,p5c,E_S,Correction feedback or status,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0168,L2_P5,L2,p5c,E_O,Published-only report summary / files,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0169,L2_P6,L2,E_S,p6a,Needed quantities and required date,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0170,L2_P6,L2,p6a,D6,Material requisition,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0171,L2_P6,L2,E_C,p6b,Supplier selection and purchase data,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0172,L2_P6,L2,D6,p6b,Approved requisition / stock view,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0173,L2_P6,L2,p6b,D6,External PO lines and expected delivery,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0174,L2_P6,L2,p6b,E_S,Price-redacted PO delivery lines,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0175,L2_P6,L2,E_S,p6c,"Actual, accepted, damaged quantities/photos","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0176,L2_P6,L2,p6c,F1,Delivery evidence,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0177,L2_P6,L2,p6c,D6,Attributed receipt attestation / stock delta,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0178,L2_P6,L2,D6,p6d,Shortfall / rejected quantities,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0179,L2_P6,L2,E_C,p6d,PM discrepancy review / vendor follow-up,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0180,L2_P6,L2,p6d,D6,Correction / discrepancy history,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0181,L2_P6,L2,p6d,E_C,Exception outcome,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0182,L2_P7,L2,E_C,p7a,Claim category / milestones / LKR minor-units,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0183,L2_P7,L2,p7a,D7,Draft → Submitted claim with version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0184,L2_P7,L2,D7,p7b,Submitted claim / entitlement / attachments,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0185,L2_P7,L2,E_O,p7b,Approve / dispute / reject with reason,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0186,L2_P7,L2,p7b,D7,Owner claim decision event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0187,L2_P7,L2,E_O,p7c,Bank transfer reference and payment proof,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0188,L2_P7,L2,p7c,F1,Private bank slip object,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0189,L2_P7,L2,p7c,D7,Owner payment-sent event (not settlement),"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0190,L2_P7,L2,D7,p7d,Claims / payment-sent / existing allocation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0191,L2_P7,L2,E_C,p7d,Actual bank credit verified / partial allocation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0192,L2_P7,L2,p7d,D7,Received/verified event + idempotent allocations,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0193,L2_P7,L2,p7d,E_O,Reconciled balance / outstanding claim,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0194,L2_P7,L2,p7d,E_C,Updated receivable and paid status,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0195,L2_P8,L2,E_C,p8a,Document revision / publish command,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0196,L2_P8,L2,p8a,F1,Private drawing / attachment bytes,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0197,L2_P8,L2,p8a,D8,Version metadata / PM publication event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0198,L2_P8,L2,p8a,E_O,Published-only drawing revision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0199,L2_P8,L2,E_O,p8b,Owner-PM message / context,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0200,L2_P8,L2,E_C,p8b,PM reply / internal PM-Supervisor message,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0201,L2_P8,L2,E_S,p8b,Internal assigned-project message,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0202,L2_P8,L2,p8b,D8,Channel-scoped messages + attachment links,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0203,L2_P8,L2,E_C,p8c,Finish options / cost-time assessment,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0204,L2_P8,L2,E_O,p8c,Exact-version selection / approve / reject,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0205,L2_P8,L2,p8c,D7,Owner decision & variation status,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0206,L2_P8,L2,D7,p8d,Approved variation revision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0207,L2_P8,L2,p8d,D7,Unique contract adjustment ledger entry,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0208,L2_P8,L2,p8d,P4,Authorised scope/time baseline update,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0209,L2_P9,L2,E_C,p9a,Warranties / checklists / as-built docs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0210,L2_P9,L2,p9a,F1,Private handover evidence objects,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0211,L2_P9,L2,p9a,D8,Draft handover content / revision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0212,L2_P9,L2,E_C,p9b,PM publish command,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0213,L2_P9,L2,D8,p9b,Prepared package version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0214,L2_P9,L2,p9b,D8,Published immutable revision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0215,L2_P9,L2,p9b,E_O,Owner-visible published handover,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0216,L2_P9,L2,E_O,p9c,Accept / return reason / rectification,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0217,L2_P9,L2,D8,p9c,Version and previous response history,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0218,L2_P9,L2,p9c,D8,Owner acknowledgement / correction event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0219,L2_P9,L2,p9c,E_C,Closeout status or return request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0220,L2_P10,L2,E_A,p10a,Case checklist / decision / appeal outcome,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0221,L2_P10,L2,D2,p10a,Submitted BRN/CIDA evidence refs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0222,L2_P10,L2,p10a,D2,Verification event / eligibility state,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0223,L2_P10,L2,E_A,p10b,Account suspension / reactivation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0224,L2_P10,L2,p10b,D1,Restriction / session revocation,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0225,L2_P10,L2,p10b,D9,Attributable audit action,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0226,L2_P10,L2,E_A,p10c,Announcement / delivery request / audit filter,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0227,L2_P10,L2,p10c,D9,Announcement and export audit record,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0228,L2_P10,L2,D3,p10d,Project status metadata only,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0229,L2_P10,L2,D9,p10d,Governance audit metadata,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0230,L2_P10,L2,p10d,E_A,Redacted project portfolio / compliance view,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0231,L2_P11,L2,E_O,p11a,Owner AI request / published content only,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0232,L2_P11,L2,E_C,p11a,Contractor AI/RAG input + project scope,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0233,L2_P11,L2,E_S,p11a,Assigned-site voice request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0234,L2_P11,L2,p11a,D10,"AI job, actor, scope / prompt version","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0235,L2_P11,L2,E_C,p11b,Company-private document / rate update,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0236,L2_P11,L2,p11b,F1,Private document original,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0237,L2_P11,L2,p11b,E_AI,Embedding request with minimised chunk,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0238,L2_P11,L2,E_AI,p11b,Embedding vector,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0239,L2_P11,L2,p11b,D10,Company-filtered chunks / embedding refs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0240,L2_P11,L2,p11a,p11c,Authorized user/org/project context,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0241,L2_P11,L2,D10,p11c,Scoped retrieval + validated model config,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0242,L2_P11,L2,p11c,E_AI,Minimum relevant context and inference request,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0243,L2_P11,L2,E_AI,p11d,UNTRUSTED model result / transcript,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0244,L2_P11,L2,p11d,D10,Schema-validated draft / review feedback,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0245,L2_P11,L2,p11d,E_O,Advisory draft only,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0246,L2_P11,L2,p11d,E_C,PM reviewable candidate / cost forecast,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0247,L2_P11,L2,p11d,E_S,Editable transcription draft,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0248,L2_P12,L2,P3,p12a,Tender and agreement events,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0249,L2_P12,L2,P4,p12a,Published work / Flag Issue events,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0250,L2_P12,L2,P7,p12a,Claim / payment reconciliation events,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0251,L2_P12,L2,P9,p12a,Handover event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0252,L2_P12,L2,p12a,D9,Transactional notification / outbox record,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0253,L2_P12,L2,D9,p12b,Pending event + recipient policy,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0254,L2_P12,L2,D1,p12b,Current account/assignment permissions,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0255,L2_P12,L2,p12b,p12c,Permitted audience + opaque deep link,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0256,L2_P12,L2,p12c,E_N,Email/SMS/push scoped payload,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0257,L2_P12,L2,E_N,p12c,Provider delivery result,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0258,L2_P12,L2,p12c,D9,Delivery attempts / retry / dead letter,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0259,L2_P12,L2,p12c,E_O,Scoped notice (no private document leak),"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0260,L2_P12,L2,p12c,E_C,PM work alert,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0261,L2_P12,L2,p12c,E_S,Assignment alert,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0262,L2_P12,L2,p12c,E_A,Governance notice,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0263,L3_3A,L3,E_O,q1,Owner Google login intent,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0264,L3_3A,L3,E_C,q1,PM Google login intent,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0265,L3_3A,L3,q1,D1,Short-lived OAuth attempt state,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0266,L3_3A,L3,q1,E_G,Authorized OIDC challenge,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0267,L3_3A,L3,E_G,q2,Code / signed ID token,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0268,L3_3A,L3,q2,D1,Attempt state / nonce,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0269,L3_3A,L3,q2,q3,"Verified iss, aud, exp, nonce, sub","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0270,L3_3A,L3,q3,D1,Read issuer+subject mapping,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0271,L3_3A,L3,q3,q4,User exists OR needs proof-of-link,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0272,L3_3A,L3,q4,D1,Unique provider identity / BuildZync user,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0273,L3_3A,L3,q4,q5,Role and eligibility context,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0274,L3_3A,L3,q5,D1,BuildZync refresh session,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0275,L3_3A,L3,q5,E_O,Own session / onboarding action,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0276,L3_3A,L3,q5,E_C,PM session / verification pending,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0277,L3_3B,L3,E_S,q1,Photo evidence + task completion,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0278,L3_3B,L3,q1,D4,Submitted private evidence version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0279,L3_3B,L3,D4,q2,Awaiting PM review,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0280,L3_3B,L3,E_C,q2,Approve/return decision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0281,L3_3B,L3,q2,q3,PM-reviewed eligible version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0282,L3_3B,L3,q3,D4,Published immutable owner projection,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0283,L3_3B,L3,q3,E_O,Visible work/photos only,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0284,L3_3B,L3,E_O,q4,Accept task / flag issue reason,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0285,L3_3B,L3,q4,D4,Owner acceptance or task defect event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0286,L3_3B,L3,q4,q5,Correction required,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0287,L3_3B,L3,E_S,q5,Rectification + new photos,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0288,L3_3B,L3,q5,D4,New evidence revision awaiting PM review,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0289,L3_3B,L3,q5,q2,Resubmitted version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0290,L3_3C,L3,E_C,q1,Claim amount (minor_units string),"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0291,L3_3C,L3,q1,D7,Claim Draft → Submitted,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0292,L3_3C,L3,E_O,q2,Approve/contest with reason,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0293,L3_3C,L3,D7,q2,Exact claim version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0294,L3_3C,L3,q2,D7,Owner claim decision,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0295,L3_3C,L3,E_O,q3,Transfer reference / slip,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0296,L3_3C,L3,q3,F1,Private bank-slip attachment,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0297,L3_3C,L3,q3,D7,Sent evidence; NOT settlement,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0298,L3_3C,L3,E_C,q4,Verified bank credit + date,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0299,L3_3C,L3,D7,q4,Unverified sent events,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0300,L3_3C,L3,q4,D7,External receipt verified event,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0301,L3_3C,L3,q4,q5,Cleared amount available,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0302,L3_3C,L3,q5,D7,Partial/full allocation; remaining balance,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0303,L3_3C,L3,q5,E_O,Reconciled financial progress,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0304,L3_3D,L3,E_C,q1,Firm-owned pricing and reference docs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0305,L3_3D,L3,q1,F1,Private company document,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0306,L3_3D,L3,q1,q2,Scan result / source version,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0307,L3_3D,L3,q2,E_AI,Embedding requests,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0308,L3_3D,L3,E_AI,q2,Embedding vectors,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0309,L3_3D,L3,q2,D10,Org-scoped vector chunks + provenance,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0310,L3_3D,L3,E_C,q3,Query + firm and project context,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0311,L3_3D,L3,D1,q3,PM membership / scope,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0312,L3_3D,L3,q3,q4,Server-verified org/project filter,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0313,L3_3D,L3,D10,q4,ONLY same-tenant matching chunks,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0314,L3_3D,L3,q4,E_AI,Minimised retrieved context + prompt,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0315,L3_3D,L3,E_AI,q5,Untrusted generated text,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0316,L3_3D,L3,q5,D10,"Cited answer, status, usage, feedback","Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected
+F-0317,L3_3D,L3,q5,E_C,Advisory answer with source refs,"Logical data packet; illustrative, not DTO",Role+org+project+record version enforcement where protected

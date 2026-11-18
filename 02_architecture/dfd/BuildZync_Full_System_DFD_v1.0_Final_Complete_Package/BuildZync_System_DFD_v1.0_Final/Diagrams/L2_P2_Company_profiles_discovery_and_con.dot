@@ -1,0 +1,25 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P2  Company profiles, discovery and controlled verification";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D2" [label="D2 Firms & Verification",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p2c" [label="2.3 Publish safe directory projection",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p2a" [label="2.1 Capture firm and portfolio",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_A" [label="Platform Admin\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p2b" [label="2.2 Verify company evidence",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" -> "p2a" [label="BRN/CIDA profile,\nuploads"];
+"p2a" -> "D2" [label="Firm profile, portfolio,\nevidence metadata"];
+"p2a" -> "F1" [label="Private verification\nattachments"];
+"E_A" -> "p2b" [label="Approve / reject /\nrequest info"];
+"D2" -> "p2b" [label="Verification case and\nevidence refs"];
+"p2b" -> "D2" [label="Versioned verification\ndecision"];
+"p2b" -> "p2c" [label="Approved eligibility and\npublic fields"];
+"E_O" -> "p2c" [label="Search/filter criteria"];
+"D2" -> "p2c" [label="Verified discovery data"];
+"p2c" -> "E_O" [label="Directory / matching-\nsafe projection"];
+"p2b" -> "E_C" [label="Decision outcome /\ncorrection request"];
+}

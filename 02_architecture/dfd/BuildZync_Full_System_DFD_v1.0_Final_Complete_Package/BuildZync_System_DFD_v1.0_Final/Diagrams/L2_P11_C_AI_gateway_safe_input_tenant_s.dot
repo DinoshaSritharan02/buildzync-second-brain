@@ -1,0 +1,33 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 2  |  P11  C# AI gateway: safe input, tenant-scoped RAG, model call, human-reviewed output";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"p11d" [label="11.4 Validate draft / feedback / model lineage",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"p11b" [label="11.2 Ingest / chunk / embed Vault data",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_AI" [label="External AI\nModel / Speech / Vision",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"p11c" [label="11.3 Retrieve tenant-scoped knowledge",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_S" [label="Site Supervisor\nRestricted Angular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"E_O" [label="Project Owner\nFlutter",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"p11a" [label="11.1 Authorize and minimise AI context",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"D10" [label="D10 AI Vault / Jobs / Models",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_O" -> "p11a" [label="Owner AI request /\npublished content only"];
+"E_C" -> "p11a" [label="Contractor AI/RAG input\n+ project scope"];
+"E_S" -> "p11a" [label="Assigned-site voice\nrequest"];
+"p11a" -> "D10" [label="AI job, actor, scope /\nprompt version"];
+"E_C" -> "p11b" [label="Company-private document\n/ rate update"];
+"p11b" -> "F1" [label="Private document\noriginal"];
+"p11b" -> "E_AI" [label="Embedding request with\nminimised chunk"];
+"E_AI" -> "p11b" [label="Embedding vector"];
+"p11b" -> "D10" [label="Company-filtered chunks\n/ embedding refs"];
+"p11a" -> "p11c" [label="Authorized\nuser/org/project context"];
+"D10" -> "p11c" [label="Scoped retrieval +\nvalidated model config"];
+"p11c" -> "E_AI" [label="Minimum relevant context\nand inference request"];
+"E_AI" -> "p11d" [label="UNTRUSTED model result /\ntranscript"];
+"p11d" -> "D10" [label="Schema-validated draft /\nreview feedback"];
+"p11d" -> "E_O" [label="Advisory draft only"];
+"p11d" -> "E_C" [label="PM reviewable candidate\n/ cost forecast"];
+"p11d" -> "E_S" [label="Editable transcription\ndraft"];
+}

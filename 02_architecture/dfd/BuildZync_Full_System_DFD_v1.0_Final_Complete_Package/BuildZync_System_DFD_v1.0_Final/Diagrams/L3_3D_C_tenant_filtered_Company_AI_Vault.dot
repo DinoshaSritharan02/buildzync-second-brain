@@ -1,0 +1,30 @@
+digraph DFD {
+graph [rankdir=TB, bgcolor="white",pad="0.35",nodesep="0.46",ranksep="0.60",splines=polyline,concentrate=false,outputorder=edgesfirst,fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans",fontsize=13,color="#23344B",penwidth=1.5,margin="0.16,0.11"];
+edge [fontname="DejaVu Sans",fontsize=9.5,fontcolor="#334155",color="#64748B",arrowsize=0.7,penwidth=1.2];
+label="LEVEL 3  |  C# tenant-filtered Company AI Vault RAG (P11 detail)";labelloc=t;labeljust=l;fontname="DejaVu Sans";fontsize=19;fontcolor="#172B45";
+"D1" [label="D1 Identity & Sessions",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"q5" [label="D.5 Grounded answer / validation",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"q3" [label="D.3 Authorize query scope",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_AI" [label="External AI\nModel / Speech / Vision",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"q1" [label="D.1 PM upload knowledge",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"F1" [label="F1 Private Object Storage\n(photos / drawings / audio / evidence)",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"q4" [label="D.4 Tenant-filtered retrieve",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"q2" [label="D.2 Extract/chunk/embed",shape=ellipse,style="filled",fillcolor="#FFF0DD",color="#D97721"];
+"E_C" [label="Contractor PM\nAngular",shape=box,style="rounded,filled",fillcolor="#E7EEF7",color="#3B567A"];
+"D10" [label="D10 AI Vault / Jobs / Models",shape=cylinder,style="filled",fillcolor="#E7F5EC",color="#397D5A"];
+"E_C" -> "q1" [label="Firm-owned pricing and\nreference docs"];
+"q1" -> "F1" [label="Private company document"];
+"q1" -> "q2" [label="Scan result / source\nversion"];
+"q2" -> "E_AI" [label="Embedding requests"];
+"E_AI" -> "q2" [label="Embedding vectors"];
+"q2" -> "D10" [label="Org-scoped vector chunks\n+ provenance"];
+"E_C" -> "q3" [label="Query + firm and project\ncontext"];
+"D1" -> "q3" [label="PM membership / scope"];
+"q3" -> "q4" [label="Server-verified\norg/project filter"];
+"D10" -> "q4" [label="ONLY same-tenant\nmatching chunks"];
+"q4" -> "E_AI" [label="Minimised retrieved\ncontext + prompt"];
+"E_AI" -> "q5" [label="Untrusted generated text"];
+"q5" -> "D10" [label="Cited answer, status,\nusage, feedback"];
+"q5" -> "E_C" [label="Advisory answer with\nsource refs"];
+}

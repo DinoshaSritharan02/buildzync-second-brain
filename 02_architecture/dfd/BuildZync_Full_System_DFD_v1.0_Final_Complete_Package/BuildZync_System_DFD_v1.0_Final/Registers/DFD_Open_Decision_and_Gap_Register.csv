@@ -1,0 +1,13 @@
+decision_id,open_dependency,safe_interim_rule
+DFD-OPEN-01,"Google OIDC approved client IDs, PKCE redirects, identity-link policy and token TTL",Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-02,Tax/discount/rounding and monetary maximum/overflow rules for LKR minor units,Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-03,Exact submitted quotation expiration/amendment rules and agreement signature evidence,Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-04,"Document classification, private download expiry, retention, deletion, evidence minimisation",Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-05,Admin exceptional compliance scope and fields allowed in read/export projection,Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-06,Site Engineer feature-gated assignment/permissions; no inherited Supervisor rights,Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-07,Contractor-created private project / Owner link consent; gated until approved,Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-08,3 additional AI feature UI/review/access contracts; disabled until approved,Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-09,"AI provider, embeddings dimension, audio consent, model evaluations/retention",Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-10,"File upload caps, object storage provider, push/email/SMS delivery and retry SLAs",Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-11,"Outbox transaction schema, long-running AI job capacity and notification dead-letter policy",Explicit OPEN; deny unsafe/privileged execution; no requirement removed
+DFD-OPEN-12,Remaining 261 non-fully-typed API operation DTOs and final role/field projection tests,Explicit OPEN; deny unsafe/privileged execution; no requirement removed

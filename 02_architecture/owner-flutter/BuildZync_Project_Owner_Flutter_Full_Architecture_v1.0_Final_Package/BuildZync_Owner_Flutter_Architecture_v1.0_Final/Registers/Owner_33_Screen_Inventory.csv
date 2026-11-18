@@ -1,0 +1,34 @@
+﻿screen_id,source_screen_title_and_route,source_use_case_refs,source
+OWN-SCR-001,Brand Splash & Start Screen  —  Standalone /start (StartScreen),OWN-UC-001,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-002,Language Selection Screen  —  Standalone /language (LanguageSelectionScreen),OWN-UC-002,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-003,Welcome & Guest Entry Gate  —  Standalone /welcome (WelcomeScreen),"OWN-UC-001, OWN-UC-003",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-004,"Auth Workspace (Sign In, Register, OTP, Recovery)  —  Standalone /auth?mode=login (register, otp, recovery) (AuthWorkspaceScreen)","OWN-UC-003, OWN-UC-004, OWN-UC-005",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-005,Owner Home Dashboard  —  GlobalShellScaffold (Tab 0) → /home (HomeScreen),"OWN-UC-006, OWN-UC-007",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-006,Contractor Directory  —  GlobalShellScaffold (Tab 1) → /explore (ContractorDirectoryScreen),"OWN-UC-008, OWN-UC-009, OWN-UC-045",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-007,Contractor Public Profile  —  Standalone /contractor/:id (ContractorProfileScreen),"OWN-UC-009, OWN-UC-010",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-008,Direct Contractor Quote Request & Draft Resume  —  Standalone /contractor/:id/direct-intake (DirectContractorIntakeScreen),"OWN-UC-011, OWN-UC-012, OWN-UC-043, OWN-UC-044",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-009,My Projects Portfolio  —  GlobalShellScaffold (Tab 2) → /my-projects (alias /projects) (MyProjectsScreen),"OWN-UC-007, OWN-UC-013",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-010,Project Intake — Step 1: Basic Scope & Media  —  Standalone /project/:id/create/basic (CreateProjectBasicScreen),"OWN-UC-013, OWN-UC-014, OWN-UC-043",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-011,Project Intake — Step 2: Budget & Timeline  —  Standalone /project/:id/create/finance (CreateProjectFinanceScreen),"OWN-UC-014, OWN-UC-044",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-012,Project Draft Readiness & Sourcing Gate  —  Standalone /project/:id/draft-readiness (ProjectDraftReadinessScreen),OWN-UC-015,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-013,Tender Composer & Selective Document Sharing  —  Standalone /project/:id/tenders/composer (TenderComposerScreen),OWN-UC-016,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-014,Tender & Direct Request Tracking  —  Standalone /project/:id/tenders & /project/:id/tenders/tracking (TenderTrackingScreen),"OWN-UC-017, OWN-UC-018",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-015,Quotation Inbox & Comparison  —  Standalone /project/:id/tenders/quotes (QuotationInboxScreen),"OWN-UC-019, OWN-UC-046",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-016,"Quotation BOQ Detail, Attachments & Clarification  —  Standalone /project/:id/tenders/quotes/:quoteId & /quotation/:quoteId (QuotationDetailScreen)","OWN-UC-019, OWN-UC-020, OWN-UC-021, OWN-UC-046",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-017,Contract Agreement Review & Dual Confirmation  —  Standalone /project/:id/agreement/select/:quoteId & /project/:id/agreement/direct (AgreementReviewScreen),"OWN-UC-022, OWN-UC-023, OWN-UC-046",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-018,Project Workspace Shell & Tab 0 — Overview  —  Standalone /project/:id/workspace?tab=0..4 (ProjectWorkspaceOverviewScreen),"OWN-UC-024, OWN-UC-025",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-019,Workspace Tab 1 — Construction Progress  —  /project/:id/workspace?tab=1 (ProgressTabView),"OWN-UC-025, OWN-UC-048",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-020,Milestone & Task Photo Verification Screen  —  Standalone /project/:id/progress/:msId & /project/:id/progress/milestone/:msId (MilestoneDetailScreen),"OWN-UC-026, OWN-UC-027, OWN-UC-028, OWN-UC-048",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-021,Workspace Tab 2 — Drawings & Documents  —  /project/:id/workspace?tab=2 (DocumentsTabView),OWN-UC-029,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-022,"Document Detail, Preview & Revision Acknowledgment  —  Standalone /project/:id/documents/:docId (DocumentDetailScreen)","OWN-UC-029, OWN-UC-030",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-023,Workspace Tab 3 — Finance & Claims  —  /project/:id/workspace?tab=3 (FinanceTabView),OWN-UC-031,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-024,Milestone Claim Detail & External Bank Receipt Upload  —  Standalone /project/:id/finance/claim/:claimId (MilestoneClaimDetailScreen),"OWN-UC-032, OWN-UC-033, OWN-UC-034",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-025,Workspace Tab 4 — Actions Hub  —  /project/:id/workspace?tab=4 (ActionsTabView),OWN-UC-035..OWN-UC-041,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-026,Owner Decision Centre (Finishes & Materials)  —  Standalone /project/:id/actions/decisions (OwnerDecisionCentreScreen),"OWN-UC-035, OWN-UC-036",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-027,Finish / Material Decision Detail & Advance Settlement  —  Standalone /project/:id/actions/decisions/:decId (FinishDecisionDetailScreen),"OWN-UC-035, OWN-UC-036",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-028,Scope Variations List  —  Standalone /project/:id/actions/variations (VariationListScreen),OWN-UC-037,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-029,Variation Detail & Contract Impact Decision  —  Standalone /project/:id/actions/variations/:varId (VariationDetailScreen),"OWN-UC-037, OWN-UC-038",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-030,Project Messages (Owner–Contractor Thread)  —  Standalone /project/:id/actions/messages (ProjectMessagesScreen),"OWN-UC-039, OWN-UC-047",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-031,Digital Handover & Contractor Review Portal  —  Standalone /project/:id/actions/handover (DigitalHandoverScreen),"OWN-UC-040, OWN-UC-041",Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-032,Notification Centre  —  Standalone /notifications (NotificationCentreScreen),OWN-UC-042,Owner URS v2.2 §7; corrected Owner UI handover v2.1
+OWN-SCR-033,"Account, Profile & App Settings  —  Standalone /account (AccountSettingsScreen)","OWN-UC-002, OWN-UC-042",Owner URS v2.2 §7; corrected Owner UI handover v2.1

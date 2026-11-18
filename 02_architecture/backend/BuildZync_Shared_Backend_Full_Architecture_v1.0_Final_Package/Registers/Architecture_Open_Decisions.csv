@@ -1,0 +1,13 @@
+decision_id,decision,approver,current_safe_default,status
+OPEN-01,Financial cents/tax/rounding and 39-column conversion,Finance + Product + Backend,Block financial DB migrations and claim production posting until signed off,OPEN
+OPEN-02,Site Engineer invite/membership/write permissions,Product + Security,Keep gated; no inherited Supervisor GRN/attendance authority,OPEN
+OPEN-03,Contractor-originated private project Owner acceptance/decline,Product + Owner UX + Security,Keep gated; require full verified recipient UX and signed authority,OPEN
+OPEN-04,Agreement signatures/legal evidence and tender deadlines,Legal + Product,Retain versioning; block unsupported legal assertion,OPEN
+OPEN-05,Admin metadata allowlist/exceptional compliance access,Privacy + Security,Deny sensitive project detail by default,OPEN
+OPEN-06,Muster/photos/GPS/AI consent and retention/deletion SLA,Legal + Privacy,"Minimise, gate sensitive collection/provider uploads",OPEN
+OPEN-07,"AI model vendor, embedding dimensions, multilingual quality",AI + Engineering,Provider abstractions; validate pgvector(1536) compatibility,OPEN
+OPEN-08,3 conditional AI workflows UX/API approvals,Product + UX + Security + AI,Designed but disabled until human-review screens/consent done,OPEN
+OPEN-09,Hosting/provider/region/SLO/RPO/RTO/peak load,DevOps + Product,No ungrounded quantitative guarantees,OPEN
+OPEN-10,"Google account linking for invited staff, recovery and browser cookie strategy",Security + Product,Never privilege uninvited identities,OPEN
+OPEN-11,Complete typed DTOs for 261 registered API routes,Backend API + all clients,Do not label route starter as production-grade OpenAPI,OPEN
+OPEN-12,"Exact canonical statuses, saga/event retention and inventory stock formula",Product + Domain owners,Approve state dictionaries/test fixtures before implementing irreversible constraints,OPEN

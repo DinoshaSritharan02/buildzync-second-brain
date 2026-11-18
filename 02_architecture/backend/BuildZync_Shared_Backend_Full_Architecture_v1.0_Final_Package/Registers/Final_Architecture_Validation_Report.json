@@ -1,0 +1,33 @@
+{
+  "document_type": "Full ASP.NET Core Backend Technical Architecture \u2014 Design Reference",
+  "version": "1.0",
+  "date": "2026-11-17",
+  "pdf_pages": 36,
+  "docx_tables": 22,
+  "diagrams": 6,
+  "source_db_tables": 98,
+  "source_api_operations": 271,
+  "source_api_typed_key_flows": 10,
+  "source_api_provisional_dtos": 261,
+  "backend_acceptance_catalogue": 45,
+  "design_open_decisions": 12,
+  "qa_passed": [
+    "PDF legible page count",
+    "No blank PDF pages",
+    "No PDF text out of page",
+    "All six diagrams embedded",
+    "All 22 Word tables retained",
+    "271 unique registered route method/path",
+    "98 DB table names",
+    "Required Google/OIDC + AI/RAG/ML.NET design present",
+    "Source and changes clearly labelled"
+  ],
+  "not_executed": [
+    "Backend code build",
+    "EF Core migrations",
+    "Google integration",
+    "Live AI/provider/RAG tests",
+    "Production privacy/security/penetration/load tests"
+  ],
+  "approval_status": "DESIGN HANDOVER COMPLETE \u2014 ENGINEERING IMPLEMENTATION / BUSINESS SIGN-OFF PENDING"
+}
