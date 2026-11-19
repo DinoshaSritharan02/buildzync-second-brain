@@ -6,3 +6,4 @@
 
 | Date | Requested Change | Affected Dev(s) | Reason / Impact | Status / Approval |
 |---|---|---|---|---|
+| **2026-11-19** | Consumed Dev3 ContractorShell and routes without shared root changes | Dev3 | M0-12 feature routes registered cleanly inside `active-projects.routes.ts`. No modifications needed for root `app.routes.ts` or design tokens. | **NO CHANGE NEEDED / APPROVED** |
