@@ -6,4 +6,4 @@
 
 | Date | Completed Task | PR / Commit | Tests | Notes |
 |---|---|---|---|---|
-| 19 Nov 2026 | **M0-14** — Owner Active Project Feature Shell, Repositories & Mock Providers | Commit `5509ce0` (branch `feature/m0-14-owner-active-shell`) | **42/42 Tests Passed (100%)** & Clean Analyze (0 Issues) | Feature-first Clean Architecture, IWorkspaceRepository, MockWorkspaceRepository, Riverpod workspaceProjectProvider (AsyncValue), Missing-data & Error UI fallbacks, 5-Tab Workspace Shell |
+| 19 Nov 2026 | **M0-14** — Owner Active Project Feature Shell, Repositories & Mock Providers | Commit `5ce5315` (branch `feature/m0-14-owner-active-shell`) | **42/42 Tests Passed (100%)** & Clean Analyze (0 Issues) | Feature-first Clean Architecture, IWorkspaceRepository, MockWorkspaceRepository, Riverpod workspaceProjectProvider (AsyncValue), Missing-data & Error UI fallbacks, 5-Tab Workspace Shell |
