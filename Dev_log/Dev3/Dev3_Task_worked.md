@@ -5,8 +5,9 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
-| **M0-11** — Contractor Angular Foundation & Shell | **COMPLETED** | `foundation/m0-dev3-contractor-shell` | None | **38/38 Unit Tests Passed (100%)** & Clean Build | Shell, Tokens, Routing, Reusable Components, MVVM Dashboard |
-| **M0-16** — Shared Frontend Contract Alignment | **DEV3 SLICE READY** | `foundation/m0-dev3-contractor-shell` | Dev1 (Backend), Dev5 (Flutter), Dev7 (Admin) | **Passed** (RFC 7807 ProblemDetails + LKR Fixtures) | Awaiting cross-app integration freeze |
+| **M0-11** — Contractor Angular Foundation & Shell (Audit Corrections) | **COMPLETED & HARDENED** | `dev3` (`a81be00`) → PR targeting `develop` | None | **83/83 Unit Tests Passed (100%)** & Clean Build (0 warnings) | Independent audit corrections, strict TypeScript, localized Inter fonts, auth/role guards, loading interceptor, hardened error interceptor, role-isolated shell, PR conflicts resolved with develop. |
+| **M0-16** — Shared Frontend Contract Alignment | **DEV3 SLICE READY** | `dev3` | Dev1 (Backend), Dev5 (Flutter), Dev7 (Admin) | **Passed** (RFC 9457 ProblemDetails + LKR Fixtures) | Awaiting cross-app integration freeze |
+| **CON-SCR-001** — Contractor Landing Page & Directory | **IN PROGRESS** | `landing-wip-backup` / working copy | None | **Passed (5/5 tests)** | Responsive hero banner, contractor directory filters, touch-friendly CTA buttons, glassmorphic layout. |
 | **M1-05** — Contractor Google Auth & Verification UI | **Next Up / Ready to Start** | `feature/m1-contractor-auth` | Dev1 M1-01 / M1-04 backend endpoints | Not Run | Google OIDC, Login/Register forms, Verification upload |
 
 ---
