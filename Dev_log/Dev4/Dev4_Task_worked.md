@@ -5,9 +5,10 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
-| **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `feature/m0-dev4-active-projects-scaffold` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
-| **M4-02** — PM WBS Milestone & Task Management Full UI | **Next Up / Ready** | `feature/m4-wbs-tasks` | Dev2 Active Project APIs (contracts) | Not Run | Baseline WBS, Child Task Assignment, Photo Evidence, Dependency DAG |
-| **M4-03** — Site Supervisor Task Execution & Blocker View | **Next Up / Ready** | `feature/m4-wbs-tasks` | Dev2 Active Project APIs (contracts) | Not Run | Assigned Task Execution, Field Blocker Flags, Photo Proof Attachments |
+| **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+| **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
+| **M4-06** — Daily Workforce & Morning Muster Roll UI (`CON-SCR-019`) | **Next Up / Ready** | `dev4` | Dev2 Site Ops APIs (contracts) | Ready to implement | Worker check-in, 24h Privacy Auto-Purge Photo, Daily Site Diary |
+| **M4-07** — Materials 4-Stage Pipeline & Physical GRN UI (`CON-SCR-020`) | **Next Up / Ready** | `dev4` | Dev2 Material APIs (contracts) | Ready to implement | Requisitions, Finish curation, Vendor POs, Supervisor Physical GRN Gate |
 
 ---
 
@@ -50,3 +51,26 @@
 ### 4. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
 - **Unit Tests:** `npm test -- --watch=false` → **49/49 Tests Passed (100%)** (13 test files).
 - **Production Build:** `npm run build` → **0 Warnings, 0 Errors**.
+
+---
+
+## 📢 M4-05 முடிவடைந்த பணிகளின் விரிவான விபரம் (WBS Milestone & Task Management UI — CON-SCR-018)
+
+### 1. WBS Baseline & Field Execution Component
+- **Component:** `WbsPlanningTabComponent` (`<app-wbs-planning-tab>`)
+- **Location:** `src/app/features/active-projects/components/wbs-planning-tab/`
+- **அம்சங்கள்:**
+  - **2-Column Split Workspace Layout:**
+    - **இடது நெடுவரிசை (Milestones Explorer):** Baseline Phases, Order Index, Dual Progress Bar (`reported` vs `accepted`), Status Badge, Task count, மற்றும் PM-க்கான "+ Add Milestone" Drawer.
+    - **வலது நெடுவரிசை (Selected Milestone Task Grid):** செயலில் உள்ள milestone-ன் சுருக்கம், PM-க்கான "+ Add Task" Drawer (Assignee, Due Date, Directive text), மற்றும் விரிவான Work Orders Stack.
+  - **Task Review Card & Quality Controls:**
+    - Supervisor Reported % vs Published to Owner % vs Owner Acceptance % ஒப்பீட்டு மேட்ரிக்ஸ்.
+    - Supervisor Directives & Compliance Notes காட்சிப்படுத்தல்.
+    - Supervisor Evidence Photos Thumbnail Grid with Click-to-Inspect **Photo Lightbox Modal**.
+    - **Defect Remediation Flow:** Client Owner குறைபாடுகளைக் கொடியிட்டால் (`ownerIssueNote`), உடனடி எச்சரிக்கை மற்றும் "+ Create Rectification Task" Modal மூலம் Supervisor-க்கு நேரடி Rectification Work Order ஒதுக்கும் வசதி.
+    - **AI Visual Pre-Check Box:** 88% Readiness Score, 4-அம்ச சரிபார்ப்புப் பட்டியல் (Structural Dimensions, Material Mortar, MEP Conduits, Safety), பரிந்துரைக்கப்பட்ட குறிப்புகள், மற்றும் சட்டரீதியான ஆய்வை மாற்றாது என்ற எச்சரிக்கை அறிவிப்பு (Advisory disclaimer).
+    - **PM Quality Gate Approval:** Supervisor சமர்ப்பித்த முன்னேற்றத்தை சரிபார்த்து "Approve & Publish to Owner" அல்லது "Return for Revision" செய்யும் அதிகாரக் கட்டுப்பாடு.
+
+### 2. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Unit Tests:** `npm test -- --watch=false` → **61/61 Tests Passed (100%)** across 14 test files (`wbs-planning-tab.spec.ts` 12 tests passed cleanly).
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Bundle budgets strictly respected).
