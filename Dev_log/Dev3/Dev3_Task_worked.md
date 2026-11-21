@@ -5,9 +5,12 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
-| **M0-11** — Contractor Angular Foundation & Shell | **COMPLETED** | `foundation/m0-dev3-contractor-shell` | None | **38/38 Unit Tests Passed (100%)** & Clean Build | Shell, Tokens, Routing, Reusable Components, MVVM Dashboard |
-| **M0-16** — Shared Frontend Contract Alignment | **DEV3 SLICE READY** | `foundation/m0-dev3-contractor-shell` | Dev1 (Backend), Dev5 (Flutter), Dev7 (Admin) | **Passed** (RFC 7807 ProblemDetails + LKR Fixtures) | Awaiting cross-app integration freeze |
-| **M1-05** — Contractor Google Auth & Verification UI | **Next Up / Ready to Start** | `feature/m1-contractor-auth` | Dev1 M1-01 / M1-04 backend endpoints | Not Run | Google OIDC, Login/Register forms, Verification upload |
+| **Dev4 Supervisor Shell Wiring & PR #9 Conflicts** | **COMPLETED & PUSHED** | `dev3` / PR #9 (`0d9d1d9`) | None | **162/162 Unit Tests Passed (100%)** & Clean Build (0 errors, 0 warnings) | Resolved all 5 conflict files with `origin/develop`. Wired Dev4's `CON-SCR-025` to `CON-SCR-028` into `ContractorShell` sidebar (`/supervisor/dashboard`, `/supervisor/sites`, `/supervisor/tasks`), added 1-click Topbar Dev Switcher, and redirected supervisor login to Dev4's Command Hub. |
+| **M1-05** — Contractor Google Auth, Onboarding & Verification UI | **COMPLETED & VERIFIED** | `dev3` | Dev1 Backend Auth Contracts | **132/132 Unit Tests Passed (100%)** & Clean Build (0 errors, 0 warnings) | Complete implementation of CON-SCR-002 through CON-SCR-007 (Sign-In, Registration, 6-box OTP, Reset, Mandatory Password Change, Staff Invite, Google OIDC modal) and CON-SCR-010 (Company Profile, Hero Preview, CIDA Evidence Upload, Portfolio Showcase, Verified Reviews). Linked to BZSTD-31. |
+| **CON-SCR-001** — Contractor Landing Page & Navigation | **COMPLETED & POLISHED** | `dev3` | None | **Passed (5/5 tests)** | Responsive navbar with 38px dark pill logo, enlarged 40px touch-friendly CTA buttons (Sign In / Sign Up Free), directory filters, glassmorphic layout. |
+| **M0-16** — Shared Frontend Contract Alignment | **DEV3 SLICE READY** | `dev3` | Dev1 (Backend), Dev5 (Flutter), Dev7 (Admin) | **Passed** (RFC 9457 ProblemDetails + LKR Fixtures) | Awaiting cross-app integration freeze (M1-09 shared integration with Dev1 & Dev5). |
+| **M0-11** — Contractor Angular Foundation & Shell (Audit Corrections) | **COMPLETED & HARDENED** | `dev3` (`a81be00`) → PR targeting `develop` | None | **83/83 Unit Tests Passed (100%)** & Clean Build (0 warnings) | Independent audit corrections, strict TypeScript, localized Inter fonts, auth/role guards, loading interceptor, hardened error interceptor, role-isolated shell. |
+| **M1-09** — Shared Auth Integration (Dev1 + Dev3 + Dev5) | **Next Up / Blocked on Backend** | `dev3` | Dev1 OIDC & live session availability | Pending Backend Endpoints | Contract-ready frontend state waiting for live backend token verification. |
 
 ---
 
