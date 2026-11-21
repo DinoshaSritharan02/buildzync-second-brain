@@ -9,6 +9,7 @@
 | **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
 | **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
 | **M5-06** — Supervisor Daily Logs, Photo Uploads, Crew/Attendance UI & Offline/Error Recovery (`CON-SCR-029` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Execution APIs (contracts) | **206/206 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Workforce Roll Call & Morning Muster (`CON-SCR-029`), Daily Site Reports & Diary (`CON-SCR-030`), Reusable Image Upload Dropzone, Trilingual Voice Bridge (தமிழ்/සිංහල/EN), 24h Privacy Auto-Purge, Zero Wage Exposure |
+| **M5-07** — PM Daily-Log Review, Return & Publish UI with Version/Evidence History (`CON-SCR-019`) | **COMPLETED** | `dev4` | Dev2 Review & Publish APIs (contracts) | **268/268 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Daily Report Review Queue, Status Filter Tabs (`ALL`, `Submitted`, `InReview`, `Returned`, `Published`), Photo Lightbox, Return with Mandatory Reason Modal, Explicit Publish to Owner Confirmation Gate, Revision Audit Event Timeline, Remote Morning Muster Verification & Purge, Role-Scoped Wage Visibility |
 | **M4-07** — Materials 4-Stage Pipeline & Physical GRN UI (`CON-SCR-020`) | **Next Up / Ready** | `dev4` | Dev2 Material APIs (contracts) | Ready to implement | Requisitions, Finish curation, Vendor POs, Supervisor Physical GRN Gate |
 
 ---
@@ -186,3 +187,55 @@
 - **Unit Tests:** `npm test -- --watch=false` → **206/206 Tests Passed (100%)** across 28 test files.
 - **TypeScript Check:** `npx tsc --noEmit` → **0 Errors**.
 - **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Bundle budgets strictly respected, all stylesheets < 8 kB).
+
+---
+
+## 📢 M5-07 முடிவடைந்த பணிகளின் விரிவான விபரம் (PM Daily-Log Review/Return/Publish UI & Version/Evidence History)
+
+### 1. Contractor PM Daily Operations & Workforce Review Workspace (`CON-SCR-019`)
+- **Location:** `src/app/features/active-projects/components/site-ops-workforce-tab/` (`site-ops-workforce-tab.ts`, `.html`, `.scss`, `.spec.ts`)
+- **Component:** `SiteOpsWorkforceTabComponent` (`<app-site-ops-workforce-tab [projectId]="projectId()">`)
+- **Integrated Under:** `ProjectWorkspaceComponent` (`CON-SCR-017` / `/contractor/projects/:projectId?tab=siteops`)
+- **அம்சங்கள்:**
+  - **Executive KPI Metrics:**
+    - Awaiting PM Review count (`Submitted`), In-Review count, Returned for Rework count, Published to Owner count.
+    - Site Attendance: Total man-hours, Present workers, Half-day, Absent.
+    - **Commercial Wages Invariant:** PM-க்கு மட்டுமே `Est. Day Wages (LKR)` கணக்கிடப்பட்டு காட்டப்படும்; Site Supervisor பார்வையில் இந்த மதிப்பீடு முற்றிலும் மறைக்கப்பட்டு `0` ஆக மாறும்.
+  - **2-Column Prototype-Aligned Split Workspace:**
+    - **இடது நெடுவரிசை (Site Labour Muster & PM Verification Gate):**
+      - Morning muster photo thumbnail with click-to-zoom Lightbox.
+      - **Remote PM Muster Verification Gate:** "Verify & Lock Muster" (locks attendance & triggers 24h privacy purge) vs "Flag Headcount Discrepancy" (requires mandatory reason and prompts supervisor recount).
+      - Labour Roster list with trade chips, attendance segmented buttons (`P`, `H`, `A`), and non-login worker registration drawer.
+    - **வலது நெடுவரிசை (Submitted Reports Review Feed & Evidence Inspector):**
+      - 5 Status Filter Pills: `ALL`, `Submitted`, `InReview`, `Returned`, `Published` with reactive counts.
+      - Weather conditions, work summary, delay hours, physical quantities completed, safety notes, and blockers.
+      - Field Evidence Photo Gallery with click-to-zoom Lightbox modal and captions.
+      - PM return warning box displaying supervisor rework directions when status is `Returned`.
+      - Published to Owner confirmation banner showing publisher name and timestamp when status is `Published`.
+
+### 2. PM Daily Report Review Actions & Rework Loops
+- **Start PM Review (`InReview`):**
+  - PM சமர்ப்பிக்கப்பட்ட அறிக்கையை மதிப்பாய்வு செய்யத் தொடங்கும் போது நிலையை `InReview` ஆக மாற்றுகிறது.
+  - காலவரிசையில் (History Event Timeline) "InReview" நடவடிக்கை பதிவு செய்யப்படுகிறது.
+  - Role-scoped: Contractor PM மட்டுமே இந்த நடவடிக்கையைத் தூண்ட முடியும்.
+- **Return for Correction Workflow (`Returned`):**
+  - "Return for Correction" பொத்தானை அழுத்தினால் மாடல் திறக்கும்.
+  - **Mandatory Correction Reason:** திருத்தத்திற்கான காரணம் இல்லாமல் அறிக்கையைத் திருப்பியனுப்ப முடியாது (Validation error displayed).
+  - உறுதிப்படுத்தியவுடன் நிலை `Returned` ஆக மாறி, மேற்பார்வையாளருக்கு (`SupervisorDailyReportsComponent`) அறிவிப்பு அனுப்பப்பட்டு, அவர்கள் அறிக்கையைத் திருத்தி புதிய பதிப்பாக (Revision v2) சமர்ப்பிக்க வழிவகுக்கும்.
+- **Explicit Publish to Owner Confirmation Gate (`Published`):**
+  - "Publish to Owner" பொத்தானை அழுத்தினால் சட்டரீதியான உறுதிப்படுத்தல் மாடல் (Modal) தோன்றும்.
+  - **Explicit Warning:** "Only after PM publication does this daily report and verified photos become visible to Client Owner in their mobile app."
+  - உறுதிப்படுத்தியவுடன் நிலை `Published` ஆக மாறி, பதிப்பாளர் பெயர் (`publishedByName`), நேரம் (`publishedAt`), மற்றும் பதிப்பு எண் (`version`) முத்திரையிடப்படும்.
+  - **Owner Visibility Invariant:** PM வெளியிடாத வரை எந்தவொரு வரைவு (Draft), சமர்ப்பிக்கப்பட்ட (Submitted), அல்லது திருப்பி அனுப்பப்பட்ட (Returned) அறிக்கைகளும் Client Owner-க்கு தெரியாது.
+  - **Invariants Enforced:** PM Published $\ne$ Owner Viewed $\ne$ Owner Accepted $\ne$ Milestone Signed Off.
+
+### 3. Version History & Chronological Audit Timeline
+- ஒவ்வொரு அறிக்கையிலும் பதிப்பு வரலாறு அக்கார்டியன் (`toggleHistory(reportId)`).
+- காலவரிசை நிகழ்வுகள் (`DailyReportHistoryEvent`):
+  - `Submitted` (v1) $\rightarrow$ `Returned` (PM reason noted) $\rightarrow$ `Resubmitted` (v2) $\rightarrow$ `InReview` $\rightarrow$ `Published`.
+  - நிகழ்வு ஒவ்வொன்றிலும் நடவடிக்கை, பயனர் பெயர், பங்கு (`Contractor PM` / `Site Supervisor`), நேரம், மற்றும் புகைப்பட எண்ணிக்கை துல்லியமாக ஆவணப்படுத்தப்படும்.
+
+### 4. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Unit Tests:** `npm test -- --watch=false` → **268/268 Tests Passed (100%)** across 32 test files (`site-ops-workforce-tab.spec.ts` 22 tests cleanly passed).
+- **TypeScript Check:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Component SCSS strictly within 8.00 kB budget).
