@@ -5,6 +5,8 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
+| **M6-13** — Contractor Variation Cost/Schedule Preparation, Version Submission & Accepted-Baseline View (`CON-SCR-023`) | **COMPLETED** | `dev4` | Dev2 Variation Lifecycle APIs (contracts) | **542/542 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Scope Variations Workspace (`CON-SCR-023`), 4 Executive Baseline Ribbon Cards, Invariant Safeguard Alert (No auto-apply on proposal), Two-Column Layout (`bz-grid-2`), Propose Variation Form with Cost/Schedule/Engineering Justification, Draft vs Submitted Separation, Formal Submission Confirmation Modal with Acknowledgement, Owner-Initiated Variation Assessment, Returned Variation Revision Flow (v1 -> v2), Variation Register with Status Badges, Accepted-Baseline View (Once-Only Application), Version Audit Timeline Modal, Strict Contractor PM Permissions |
+| **M6-10** — PM Claims, External Incoming Transfer Verification, Payment Status & Exception UI (`CON-SCR-021`) | **COMPLETED** | `dev4` | Dev2 Finance & Claim APIs (contracts) | **499/499 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Finance & Claims Workspace (`CON-SCR-021`), 4 Executive KPI Cards, 4 Accounting Sub-Tabs (`stages`, `claims`, `history`, `expenses`), 3-Category Cost Breakdown (Base, Variation, Unforeseen), Accrued Salary Pool Draw, Active Claims Pipeline, Owner Remittance Inspector, PM-Only Bank Credit Verification Modal, Receipt Generator (`REC-2026-XXX`), Partial Payment & Remaining Balance Tracking, Discrepancy & Dispute Notes Modal, Chronological Owner Receipt Ledger, Site Expenses Logger, In-App Money Transfer Prohibition Safeguard, Zero Commercial Access for Supervisor/Engineer |
 | **M6-06** — Contractor Document Library, Drawing Revisions, Publication Approval & Attachment Errors (`CON-SCR-022`, `CON-SCR-030` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Document Storage & Review APIs (contracts) | **433/433 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor Document Library (`CON-SCR-022`), 4 KPI Cards, Discipline Filter Pills (`ALL`, `Architectural`, `Structural`, `MEP`, `QS / BOQ`, `Contracts`), File Format & 25 MB Size Validation, Immutable Revision Timeline, Technical Check Gate, PM Publication Confirmation Modal, Withdrawal Workflow with Reason, Revision Inspector & Clarification Thread, Supervisor Read-Only Technical Drawings (`CON-SCR-030`), Zero Commercial Data Redaction, Strict Role Controls |
 | **M6-03** — PM Procurement Request/PO/Receiving Exception UI & Supervisor Actual Receipt Screen (`CON-SCR-020` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Material/Procurement APIs (contracts) | **390/390 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Materials & Procurement Tab (`CON-SCR-020`), 4 Pipeline Navigation Pills, 5 KPI Summary Cards, PO Generation Drawer with minor-unit safe money formatting, Supervisor Gate Receipts Workspace (`CON-SCR-030`), Physical GRN Attestation, Mandatory Delivery Note # & Photo Uploads, Discrepancy Flagging & Resolution Modal, Zero Commercial Data omission for supervisor views, Site Engineer write-guarding |
 | **M5-08** — Supervisor Task Evidence/Completion Forms & Published State Indications (`CON-SCR-028` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Task & Execution APIs (contracts) | **291/291 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Task Evidence & Completion Modal, Mandatory 1–4 Photo Uploads (5 MB max), Completion Notes, Resilient Retries, Supervisor Reported Complete vs PM Awaiting Review vs PM Published vs Owner Accepted State Separation, Returned-for-Correction UI with PM rework directives and revision increment (v2), Evidence History Timeline, Zero Commercial Figures, Site Engineer write-guarding |
@@ -13,6 +15,157 @@
 | **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
 | **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
 | **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+
+---
+
+## 📢 M6-13 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor Variation Cost/Schedule Preparation, Version Submission & Accepted-Baseline View — CON-SCR-023)
+
+### 1. Contractor PM Scope Variations Workspace (`CON-SCR-023`)
+- **Route:** `/contractor/projects/:projectId?tab=variations` (via `VariationsDecisionsTabComponent`)
+- **Command Header & 4 Executive Baseline Ribbon Cards:**
+  - `ORIGINAL BASELINE`: `LKR 14,100,000` (180 Days · Target: 15 Dec 2026).
+  - `APPROVED VARIATIONS`: `+LKR 300,000` (`1 Applied Once` badge · +5 Days approved schedule extension).
+  - `REVISED CONTRACT VALUE`: `LKR 14,400,000` (`Live Baseline` badge · 185 Days · Rev Target: 20 Dec 2026).
+  - `PENDING OWNER DECISIONS`: `2 Proposals` (`1 In Draft · Not Visible to Owner`).
+- **Contract & Baseline Governance Invariant Banner:**
+  - Prominent alert stating: *"Submitting a variation creates a formal proposal for Project Owner mobile authorization. Proposals do NOT automatically update the contract value or schedule baseline. A variation adjusts project commercial baselines once and only once upon formal Project Owner sign-off."*
+- **Two-Column Responsive Layout (`bz-grid-2`):**
+  - Left Card: `Propose Contractor Variation` (Composer).
+  - Right Card: `Project Variations & Owner Decisions` (Register).
+
+### 2. Propose Contractor Variation Composer & Draft Workflows
+- **Form Fields matching Prototype:**
+  - `varTitle`: Work Item / Variation Title (required, whitespace-only blocked).
+  - `varCategory`: Scope Reason / Category (`ClientUpgrade`, `SiteCondition`, `DesignOmission`, `RegulatoryCompliance`, `ValueEngineering`).
+  - `varCost`: Cost Impact in LKR (required, supports zero, positive, or approved savings).
+  - `varDays`: Schedule Impact in Days (required, valid integer days).
+  - `varNotes`: Reason & Assessment Note / Engineering Justification & Breakdown.
+  - Related Milestone / Stage selector (`ms-001`, `ms-002`, `ms-general`).
+  - Supporting Document / Drawing reference.
+  - Optional Structured Cost Breakdown toggle (Materials, Labour, Machinery, Preliminaries).
+- **Draft vs Submitted Status Separation (Core Invariant):**
+  - "Save as Draft": Saves proposal as private contractor draft (`status: 'Draft'`).
+  - Drafts NEVER modify contract value or schedule duration and are strictly hidden from Owner.
+  - Supports editing existing drafts (`editingVariationId`) and discarding drafts.
+
+### 3. Formal Versioned Submission & Invariant Confirmation Modal
+- **Primary Submission Trigger:** "Submit Variation for Owner Approval".
+- **Confirmation Modal Safeguard:**
+  - Displays Variation title, exact proposed version (`v1` or `v2`), proposed cost delta (`+LKR X`), proposed schedule impact (`+Y Days`), justification summary.
+  - Explicit Invariant Warning: *"Submitting this variation requests formal Project Owner authorization on the Mobile App. It does NOT automatically approve the variation, modify the contract baseline, or amend project dates."*
+  - Mandatory confirmation checkbox: *"I confirm this variation scope and impact assessment is finalized for Owner authorization."*
+- **Submission Transition:**
+  - Status updates to `Submitted`, stamps `submittedAt`, records `SubmittedForApproval` history event.
+  - **CRITICAL INVARIANT:** `appliedToBaseline` remains `false`. Baseline is untouched upon submission.
+
+### 4. Owner-Initiated Variation Assessment & Returned Rework Flow (v1 -> v2)
+- **Owner-Initiated Requests:**
+  - Displays "Owner Requested" badge with request date and stated scope.
+  - PM assesses cost impact (LKR) and schedule extension (Days) and submits assessment version.
+- **Returned for Rework Flow:**
+  - Displays Owner's return directive / comments.
+  - "Revise Proposal (v2)" opens Rework Modal.
+  - Requires revised engineering justification notes.
+  - Automatically bumps version to `v2` (immutable versioning).
+
+### 5. Project Variations Register & Accepted-Baseline View
+- **Status Filter Pills:** `ALL`, `Draft`, `Awaiting Owner`, `Approved`, `Returned`, `Rejected`, `Applied to Baseline`.
+- **Card Indicators:**
+  - Status badges: `Draft`, `Submitted`, `Approved`, `Returned`, `Rejected`.
+  - Impact strip: Assessed Cost Impact (LKR) and Schedule Impact (Days).
+  - Baseline Applied Badge: `✓ Baseline Applied: Yes (Once)` vs `Baseline Applied: Pending Approval`.
+- **Once-Only Baseline Application:**
+  - Approved variations are recorded as applied once.
+  - Authoritative calculation prevents duplicate addition on reload, refetch, or duplicate events.
+- **Audit History & Timeline Modal:**
+  - Complete chronological timeline of all events (`DraftCreated`, `DraftUpdated`, `SubmittedForApproval`, `OwnerApproved`, `OwnerRejected`, `OwnerReturned`, `BaselineApplied`) with actor names, roles, timestamps, and authorization references.
+
+### 6. Role Governance & Commercial Isolation
+- **Contractor PM:** Exclusive permission to prepare variations, submit proposals, assess owner requests, and revise proposals.
+- **Site Supervisor & Site Engineer:** Strictly forbidden from accessing the Scope Variations tab or commercial cost impact figures (Zero Commercial Data).
+- **Project Owner:** Owns formal approval/rejection on Mobile App; Contractor PM cannot impersonate Owner decisions.
+
+### 7. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Full Unit Test Suite:** `npm test -- --watch=false` → **542/542 Tests Passed (100%)** across 51 test files.
+- **Dedicated M6-13 Tests:** 42 tests passing (25 tests in `variation.service.spec.ts` + 17 tests in `variations-decisions-tab.spec.ts`).
+- **Workspace Navigation Tests:** 7 tests passing in `project-workspace.spec.ts`.
+- **TypeScript Strict Compilation:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Bundle generated cleanly, all styles strictly within 8.00 kB budget; `variations-decisions-tab.scss` = 4.8 kB).
+
+---
+
+## 📢 M6-10 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor PM Claims, External Bank Verification, Payment Status & Exception UI — CON-SCR-021)
+
+### 1. Contractor PM Commercial Finance & Claims Workspace (`CON-SCR-021`)
+- **Route:** `/contractor/projects/:projectId?tab=finance` (via `FinanceClaimsTabComponent`)
+- **Command Header & 4 Executive KPI Cards:**
+  - `REVISED CONTRACT VALUE`: `LKR 14,400,000` (Base: `LKR 14,100,000` · Approved Variations: `+LKR 300,000`).
+  - `OWNER CASH VERIFIED`: `LKR 4,400,000` (`3 To Verify` badge · In-Transit: `LKR 3,300,000` · Balance Due: `LKR 10,000,000`).
+  - `ACTUAL COST + ACCRUED`: `LKR 4,776,100` (`34% of Base` · Spent: `LKR 3,310,000` · Accrued: `LKR 1,466,100`).
+  - `PROJECTED NET MARGIN`: `LKR 9,623,900` (`67%` projected margin · Accrued Salary Pool: `4 shifts`).
+- **Payment Invariant Safeguard Banner:**
+  - Prominent alert stating: *"Payment Invariant: BuildZync records external bank transfer verification and receipts only. No automated wallet or in-app money transfer gateway is executed inside the application. PM Verification Authority"*.
+- **4 Accounting Sub-Tabs:**
+  1. `1. Stage Budget & Cost Control` (`stages`): Agreed stage budget vs actual cost burn, agreed stage caps, burn percentages, and 4 cost-category breakdown tiles (Materials, Worker Salaries, Machinery & Plant Hire, Overheads & Misc).
+  2. `2. Pending Claims & Salary Pool` (`claims`): Accrued workforce salary pool batch drawer, issue new owner claim composer, active claims pipeline with filter pills, and remittance inspection/verification controls.
+  3. `3. Owner Payment History` (`history`): Cumulative collection progress bar (% verified), and chronological owner receipt ledger table with PM verification references.
+  4. `4. Machinery & Site Expenses` (`expenses`): Heavy plant rental logs, engine hours/fuel logging, direct site disbursements, and inline expense logger.
+
+### 2. Issue New Owner Claim & Salary Pool Draw Workflows
+- **Accrued Workforce Salary Pool:**
+  - Displays approved muster shifts awaiting disbursement.
+  - Checkbox selection with "Select All Shifts" and "Request Labour Draw from Owner" button.
+  - Automatically composes a dedicated `LabourDraw` claim pre-filled with worker shifts breakdown.
+- **Issue New Owner Claim Composer:**
+  - Target Milestone / Stage selector (`ms-001`, `ms-002`, `General Project Advance`).
+  - Claim Category selector: `MilestoneProgress`, `LabourDraw`, `MaterialsAdvance`, `VariationExtra`, `MachineryExtra`, `RetentionRelease`.
+  - 3-Category Cost Breakdown inputs:
+    - Planned Base (`plannedBaseLkr`)
+    - Variation Extra (`variationExtraLkr`)
+    - Unforeseen Extra (`unforeseenExtraLkr`)
+    - Computed Gross Claim Amount in real-time.
+  - Mandatory Justification textarea enforced when `variationExtraLkr > 0` or `unforeseenExtraLkr > 0`.
+  - Supporting Evidence title input with validation.
+  - Dual actions: "Save as Draft" vs "Submit Claim to Owner".
+
+### 3. External Remittance Inspection, Verification & Receipt Issuance
+- **Owner-Recorded External Payment Inspector:**
+  - Clear label: *"Owner-Recorded External Payment — Awaiting PM Bank Verification"*.
+  - Displays sending bank, transfer reference number, transfer date, and sent amount.
+  - "View Bank Slip" preview action opening bank deposit slip image modal.
+- **PM-Only Bank Credit Verification Modal:**
+  - Gated strictly to Contractor PM role.
+  - Displays Project, Claim ID, Bank Remittance Details, Verified Amount, and Remaining Claim Balance.
+  - Explicit Invariant Warning: *"By verifying, you confirm actual funds have credited the contractor company bank account. An immutable official receipt reference will be generated and issued to the owner."*
+  - Automatically issues synthetic official receipt number formatted as `REC-2026-XXX`.
+  - Updates verified amount and reduces outstanding balance.
+- **Partial Payments & Multi-Remittance Tracking:**
+  - Accumulates multiple remittances under a single claim.
+  - When verified amount $<$ claim amount, claim status transitions to `PartiallyPaid`.
+  - When verified amount $\ge$ claim amount, claim status transitions to `PaidAcknowledged`.
+- **Payment Exceptions & Short Payment Discrepancies:**
+  - Short payment discrepancy alert displayed when Owner sent amount is less than expected milestone amount.
+  - "Flag Discrepancy" action opens Dispute Notes Modal requiring mandatory dispute reason.
+  - Transitions claim to `Disputed` and records discrepancy details on remittance.
+
+### 4. Owner Payment History & Receipt Ledger
+- **Collection Progress Tracker:**
+  - Visual progress bar showing verified collection vs revised contract total.
+  - Summary stats: Verified Received, Awaiting In-Transit, and Outstanding Balance.
+- **Chronological Owner Receipt Ledger Table:**
+  - Columns: Payment Date, Purpose / Description, Type & Stage, Bank & Ref #, Owner Sent, PM Verified, Status Badge, Receipt Document.
+  - "Official Receipt Sheet" preview modal with company header, receipt #, tax breakdown, and PM sign-off stamp.
+
+### 5. Architectural Invariants & Role Governance
+1. **No In-App Money Transfers:** BuildZync does not operate a payment gateway, escrow wallet, or direct debit integration. All financial transactions occur externally via licensed banking channels, and BuildZync acts solely as the verified commercial ledger and documentary audit system.
+2. **Unverified Slips $\ne$ Verified Cash:** Slips uploaded by the Owner (`contractorAcknowledged: false`) never increase `totalVerifiedReceived` or `paidAmountLkr` in project financial metrics until the Contractor PM explicitly verifies actual credit arrival in the bank account.
+3. **PM-Only Commercial Receipt Authority:** Site Supervisors and Site Engineers are strictly barred from creating claims, verifying bank credits, or accessing commercial financial margins. Supervisor views redact 100% of financial figures.
+
+### 6. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Full Unit Test Suite:** `npm test -- --watch=false` → **499/499 Tests Passed (100%)** across 49 test files.
+- **Dedicated M6-10 Tests:** 39 tests passing (22 tests in `finance.service.spec.ts` + 17 tests in `finance-claims-tab.spec.ts`).
+- **TypeScript Strict Compilation:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Bundle generated cleanly, all styles strictly within 8.00 kB budget; `finance-claims-tab.scss` 4.5 kB).
 
 ---
 
