@@ -5,6 +5,7 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
+| **M6-17** — Contractor PM Project Chat & Role-Scoped Notification Inbox (`CON-SCR-017` & `CON-SCR-015`) | **COMPLETED** | `dev4` | Dev2 Chat/Notification APIs & Dev6 Owner Flutter (contracts) | **590/590 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Slide-over Project Chat Drawer (`CON-SCR-017`), Strict Channel Isolation (OwnerContractor PM-only vs InternalTeam), Trilingual Reading & Inline Translation Preview (Original, EN, தமிழ், සිංහල), Authoritative Original Message Preservation, AI Formalize EN / Translate EN with Human Review (No Auto-Send Invariant), Voice Draft Simulation (`Stop & Capture`), Notifications Center (`CON-SCR-015` at `/contractor/notifications`), Role-Scoped Notification Inbox (Contractor PM vs Site Supervisor), Shell Topbar Drawer Bell Integration, Mark All Read & Individual Read, RBAC Protected Deep Links (Zero Commercial Exposure for Supervisor) |
 | **M6-13** — Contractor Variation Cost/Schedule Preparation, Version Submission & Accepted-Baseline View (`CON-SCR-023`) | **COMPLETED** | `dev4` | Dev2 Variation Lifecycle APIs (contracts) | **542/542 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Scope Variations Workspace (`CON-SCR-023`), 4 Executive Baseline Ribbon Cards, Invariant Safeguard Alert (No auto-apply on proposal), Two-Column Layout (`bz-grid-2`), Propose Variation Form with Cost/Schedule/Engineering Justification, Draft vs Submitted Separation, Formal Submission Confirmation Modal with Acknowledgement, Owner-Initiated Variation Assessment, Returned Variation Revision Flow (v1 -> v2), Variation Register with Status Badges, Accepted-Baseline View (Once-Only Application), Version Audit Timeline Modal, Strict Contractor PM Permissions |
 | **M6-10** — PM Claims, External Incoming Transfer Verification, Payment Status & Exception UI (`CON-SCR-021`) | **COMPLETED** | `dev4` | Dev2 Finance & Claim APIs (contracts) | **499/499 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Finance & Claims Workspace (`CON-SCR-021`), 4 Executive KPI Cards, 4 Accounting Sub-Tabs (`stages`, `claims`, `history`, `expenses`), 3-Category Cost Breakdown (Base, Variation, Unforeseen), Accrued Salary Pool Draw, Active Claims Pipeline, Owner Remittance Inspector, PM-Only Bank Credit Verification Modal, Receipt Generator (`REC-2026-XXX`), Partial Payment & Remaining Balance Tracking, Discrepancy & Dispute Notes Modal, Chronological Owner Receipt Ledger, Site Expenses Logger, In-App Money Transfer Prohibition Safeguard, Zero Commercial Access for Supervisor/Engineer |
 | **M6-06** — Contractor Document Library, Drawing Revisions, Publication Approval & Attachment Errors (`CON-SCR-022`, `CON-SCR-030` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Document Storage & Review APIs (contracts) | **433/433 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor Document Library (`CON-SCR-022`), 4 KPI Cards, Discipline Filter Pills (`ALL`, `Architectural`, `Structural`, `MEP`, `QS / BOQ`, `Contracts`), File Format & 25 MB Size Validation, Immutable Revision Timeline, Technical Check Gate, PM Publication Confirmation Modal, Withdrawal Workflow with Reason, Revision Inspector & Clarification Thread, Supervisor Read-Only Technical Drawings (`CON-SCR-030`), Zero Commercial Data Redaction, Strict Role Controls |
@@ -15,6 +16,68 @@
 | **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
 | **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
 | **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+
+---
+
+## 📢 M6-17 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor PM Project Chat & Role-Scoped Notification Inbox — CON-SCR-017 & CON-SCR-015)
+
+### 1. Slide-over Project Communication Drawer (`CON-SCR-017`)
+- **Location:** Embedded in `ProjectWorkspaceComponent` (`/contractor/projects/:projectId`), accessible via top header "Project Chat" CTA button with unread message pill.
+- **Drawer Architecture & Dimensions:**
+  - 460px width (max 92vw responsive), right fixed slide-over with dark backdrop overlay.
+  - Header with orange-tinted chat icon, "Project Communication" title, project title / ID, and close button.
+  - Keyboard accessible: Enter sends message, Shift+Enter inserts newline, Escape closes drawer.
+- **Strict Channel Isolation (`OwnerContractor` vs `InternalTeam`):**
+  - **`OwnerContractor` Channel:** Restricted exclusively to Contractor PM and Project Owner. Site Supervisors and Engineers are strictly forbidden from viewing or participating (Zero Commercial / Direct Client dialogue boundary).
+  - **`InternalTeam` Channel:** Internal site team coordination channel between Contractor PM, Site Supervisor, and Site Engineer (Project Owner excluded).
+  - Site Supervisor viewing the project workspace only sees the `InternalTeam` channel; `OwnerContractor` tab is completely hidden and guarded.
+
+### 2. Trilingual Reading & Inline Translation Preview (Core Invariant)
+- **Trilingual Language Selector:** "Read in: `Original` / `EN` / `தமிழ்` / `සිංහල`" pill buttons in the channel info bar.
+- **Authoritative Original Message Preservation:**
+  - Changing the reading language dynamically renders an inline translation preview block (`border-left: 2px solid #4338CA`, background `#EEF2FF`, color `#3730A3`).
+  - The sender's original raw text (`Original`) is always preserved as the permanent, authoritative project record.
+  - Translation previews never modify the underlying message record or trigger auto-send.
+
+### 3. AI Formalize EN & Translate EN (Human Review Safeguard)
+- **Controls:**
+  - `OwnerContractor` Channel: "Formalize EN" converts informal notes into professional, contract-safe executive English suitable for the client.
+  - `InternalTeam` Channel: "Translate EN" standardizes Tamil/Sinhala site notes into English.
+- **Human Review Safeguard (Strict Invariant):**
+  - Clicking "Formalize EN" or "Translate EN" ONLY updates the composer draft text for review.
+  - It NEVER sends the message automatically. The user must review, optionally edit, and explicitly click "Send" (or press Enter).
+- **Voice Draft Integration:**
+  - "Voice" / "Stop & Capture" button toggles recording state with visual indicator (`#DC2626`).
+  - Stopping capture converts voice recording into draft text for PM review.
+
+### 4. Contractor Notifications Center (`CON-SCR-015`)
+- **Route:** `/contractor/notifications` (via `ContractorNotificationsComponent`)
+- **Header & Action Bar:**
+  - Title: "Notifications Center" with active unread counter badge.
+  - "Mark All Read" action button (marks all role-scoped notifications as read).
+- **Role Scope Notice Banner:**
+  - Contractor PM: "Contractor PM Commercial & Site Operations Inbox".
+  - Site Supervisor: "Site Supervisor Feed · Zero Commercial / Financial Alerts".
+- **Category Filter Pills:**
+  - Dynamically role-scoped: Supervisor sees `ALL`, `SiteOperations`, `Drawings`, `Chat`, `System`. Commercial categories (`Finance`, `Variations`, `Tenders`) are completely hidden.
+  - PM sees full portfolio: `ALL`, `Finance`, `Variations`, `Tenders`, `SiteOperations`, `Drawings`, `Chat`, `System`.
+- **Notification Feed Cards:**
+  - Category badge, timestamp/relative time, title, message summary, and unread indicator dot.
+  - Unread notifications highlighted with orange left border (`4px solid var(--bz-orange)`).
+  - "Open &rarr;" action button marks individual notification as read and securely routes to the target screen.
+
+### 5. Secure Context-Aware Deep Link Routing & Shell Integration
+- **RBAC-Safe Deep Link Resolution (`resolveNotificationRoute`):**
+  - Prevents unauthorized navigation: if a Site Supervisor clicks a notification originating from a commercial context, they are sanitized and redirected to `/supervisor/sites/:id?tab=tasks` instead of finance/variations.
+  - Contractor PMs route directly to deep target query tabs (`?tab=finance`, `?tab=variations`, etc.).
+- **ContractorShell Synchronization:**
+  - Topbar bell icon dynamically reflects `unreadCount()` from `CommunicationService`.
+  - Slide-over notifications drawer displays real-time role-filtered alerts with quick "Mark All Read" and "Open Related Screen".
+  - Link to "Open Full Notifications Center &rarr;" navigates directly to `/contractor/notifications`.
+
+### 6. Supervisor Directives Compatibility (`CON-SCR-030` & `CON-SCR-027`)
+- Tab 6 ("Site-to-PM Directives") in `SupervisorProjectWorkspaceComponent` is wired directly to `CommunicationService`.
+- Sending a field directive from the site posts directly to `InternalTeam` channel, making it immediately visible to the PM in the Project Chat Drawer.
 
 ---
 
