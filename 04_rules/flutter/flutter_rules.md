@@ -55,4 +55,35 @@ No `ACCEPTED` claim until real UI→API→DB under authenticated Owner role, neg
 
 Dev5 owns `pubspec.yaml`/lockfile changes, root `GoRouter` definitions, application theme, DI composition and auth/session providers. Dev6 contributes feature folders and proposes shared changes via a small reviewable request. No duplicate Owner auth implementations, project entity models or conflicting route IDs. Pull latest feature branch baseline before adding Active modules; run focused widget tests, then app-wide regression on merged route changes.
 
+## 8. Global Typography and Text Readability Standards (`BZ-RULE-FLUTTER-TYPO-001`)
+
+To ensure optimal readability across both standard Android mobile devices (360dp–430dp) and screen-mirrored viva/projector presentations, all Flutter screens (M1 to M8) must strictly adhere to the centralized `AppTypography` and `AppTokens` typography system:
+
+1. **Font Family & Fallback:**
+   - Primary: `Inter` (weights 400..800 configured in `pubspec.yaml`).
+   - Fallbacks: `['Roboto', 'Noto Sans Tamil', 'Noto Sans Sinhala', 'sans-serif']` (automatic trilingual fallback for Sinhala and Tamil characters).
+
+2. **Mandatory Semantic Typography Hierarchy:**
+   | Role | Token (`AppTypography`) | Token (`AppTokens`) | Size (sp) | Typical Usage |
+   |---|---|---|---|---|
+   | Display Hero | `displayHero` | `fontSizeDisplay` | 32.0 sp | Splash tagline, hero presentation |
+   | Main Heading | `mainScreenHeading` | `fontSizeMainHeading` | 25.0 sp | Screen titles (OWN-SCR-001..004) |
+   | Section Heading | `sectionHeading` | `fontSizeSectionHeading` | 20.0 sp | AppBars, card section dividers |
+   | Card Title | `cardTitle` | `fontSizeCardTitle` | 17.5 sp | Project cards, milestone headers |
+   | Primary Body | `primaryBody` | `fontSizePrimaryBody` | 15.5 sp | Form inputs, prominent details |
+   | Secondary Body | `secondaryBody` | `fontSizeSecondaryBody` | 14.5 sp | Explanatory text, subtitles |
+   | Button Label | `buttonLabel` | `fontSizeButton` | 15.5 sp | Primary & secondary action buttons |
+   | Input Text | `inputText` | `fontSizeInput` | 15.5 sp | TextFormField input contents |
+   | Form Label | `formLabel` | `fontSizeFormLabel` | 14.5 sp | Input field labels, chip titles |
+   | Navigation Label | `navigationLabel` | `fontSizeNavigation` | 13.5 sp | Tab bar text, step indicators |
+   | Caption | `caption` | `fontSizeCaption` | 13.0 sp | Timestamps, metadata, legends |
+   | Badge / Tag | `badge` | `fontSizeBadge` | 12.5 sp | Status pills, role chips |
+   | Micro | `micro` | `fontSizeMicro` | 12.0 sp | Security notices, versioning, SSL |
+
+3. **Rules for Future Milestone Implementation (M2–M8):**
+   - **No Hardcoded `fontSize`:** Developers (Dev5 and Dev6) must NEVER hardcode raw arbitrary `fontSize: 10`, `11`, `13.5` in UI widgets. Always use `AppTypography.<style>` or `Theme.of(context).textTheme.<role>`.
+   - **Android Text-Scaling Compatibility:** Never hardcode fixed text-scale factor limits that disable Android accessibility. Keep layouts responsive with `SingleChildScrollView` or `Wrap` where content height may expand.
+   - **Touch Target & Button Padding:** Action buttons must maintain a minimum height of 48–50dp (via `BuildZyncButton` or `BzButton`) to ensure comfortable touch targets and prevent text clipping when displayed on small or high-density displays.
+   - **Dev6 Workspace Alignment:** When implementing M4–M8 Active Project features, consume `AppTypography` and `AppTokens` for milestone headers, quality inspection sheets, document vault tables, and financial claims.
+
 **Related:** [`../global/global_rules.md`](../global/global_rules.md), [`../../03_contracts/authentication/authentication_contract.md`](../../03_contracts/authentication/authentication_contract.md), [`../../03_contracts/shared_statuses/status_transition_contract.md`](../../03_contracts/shared_statuses/status_transition_contract.md), [`../git_workflow/git_workflow_rules.md`](../git_workflow/git_workflow_rules.md).
