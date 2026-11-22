@@ -5,6 +5,7 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
+| **M8-02** — Contractor Handover Package Assembly, Completion Evidence, Owner Return/Correction & Publication UI (`CON-SCR-024`) | **COMPLETED** | `dev4` | Dev2 M8-01 Package Backend & Dev6 M8-03 Owner Review (contracts) | **630/630 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Digital Handover & Closeout Workspace (`CON-SCR-024`), 4 Executive KPI Cards (Version, Checklist Progress, Warranties, As-Built Drawings), Prototype-Exact Returned Reason Danger Banner (`ho.returnReason`), "Start Package Correction" CTA (v1.0 -> v2.0 Draft), Missing Required Items Blocking Alerts, Categorized Closeout Checklist (`Drawings`, `Statutory`, `Warranties`, `Manuals`, `Signoffs`), Stamped As-Built Drawings Register with Discipline Badges, Manufacturer Warranty Certificates Register with Coverage Durations, Construction Completion Evidence & Rectification Sign-offs, Exact-Version Publish to Owner Modal with Mandatory Confirmation Checkbox, Immutable Version History Timeline (v1.0 -> v2.0), Role-Scoped Security (Site Supervisor Read-Only with Zero Commercial Data), Project Completion Invariant (Frontend NEVER directly mutates Project to COMPLETED; Dev2 M8-04 gate) |
 | **M6-17** — Contractor PM Project Chat & Role-Scoped Notification Inbox (`CON-SCR-017` & `CON-SCR-015`) | **COMPLETED** | `dev4` | Dev2 Chat/Notification APIs & Dev6 Owner Flutter (contracts) | **590/590 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Slide-over Project Chat Drawer (`CON-SCR-017`), Strict Channel Isolation (OwnerContractor PM-only vs InternalTeam), Trilingual Reading & Inline Translation Preview (Original, EN, தமிழ், සිංහල), Authoritative Original Message Preservation, AI Formalize EN / Translate EN with Human Review (No Auto-Send Invariant), Voice Draft Simulation (`Stop & Capture`), Notifications Center (`CON-SCR-015` at `/contractor/notifications`), Role-Scoped Notification Inbox (Contractor PM vs Site Supervisor), Shell Topbar Drawer Bell Integration, Mark All Read & Individual Read, RBAC Protected Deep Links (Zero Commercial Exposure for Supervisor) |
 | **M6-13** — Contractor Variation Cost/Schedule Preparation, Version Submission & Accepted-Baseline View (`CON-SCR-023`) | **COMPLETED** | `dev4` | Dev2 Variation Lifecycle APIs (contracts) | **542/542 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Scope Variations Workspace (`CON-SCR-023`), 4 Executive Baseline Ribbon Cards, Invariant Safeguard Alert (No auto-apply on proposal), Two-Column Layout (`bz-grid-2`), Propose Variation Form with Cost/Schedule/Engineering Justification, Draft vs Submitted Separation, Formal Submission Confirmation Modal with Acknowledgement, Owner-Initiated Variation Assessment, Returned Variation Revision Flow (v1 -> v2), Variation Register with Status Badges, Accepted-Baseline View (Once-Only Application), Version Audit Timeline Modal, Strict Contractor PM Permissions |
 | **M6-10** — PM Claims, External Incoming Transfer Verification, Payment Status & Exception UI (`CON-SCR-021`) | **COMPLETED** | `dev4` | Dev2 Finance & Claim APIs (contracts) | **499/499 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Finance & Claims Workspace (`CON-SCR-021`), 4 Executive KPI Cards, 4 Accounting Sub-Tabs (`stages`, `claims`, `history`, `expenses`), 3-Category Cost Breakdown (Base, Variation, Unforeseen), Accrued Salary Pool Draw, Active Claims Pipeline, Owner Remittance Inspector, PM-Only Bank Credit Verification Modal, Receipt Generator (`REC-2026-XXX`), Partial Payment & Remaining Balance Tracking, Discrepancy & Dispute Notes Modal, Chronological Owner Receipt Ledger, Site Expenses Logger, In-App Money Transfer Prohibition Safeguard, Zero Commercial Access for Supervisor/Engineer |
@@ -16,6 +17,88 @@
 | **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
 | **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
 | **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+
+---
+
+## 📢 M8-02 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor Handover Package Assembly, Completion Evidence, Owner Return/Correction & Publication UI — CON-SCR-024)
+
+### 1. Digital Handover & Closeout Workspace (`CON-SCR-024`)
+- **Route / Location:** Accessible at `/contractor/projects/:projectId?tab=quality` embedded inside `ProjectWorkspaceComponent`.
+- **Top Header & Prototype Alignment:**
+  - Prototype Title: `Digital Handover & Closeout`
+  - Subtitle: `Closeout checklist, as-built drawings, warranties, and formal Owner acceptance package.`
+  - Package Version Switcher: Allows seamless navigation between historical revisions (`v1.0 [Returned]`) and current working revision (`v2.0 [Draft]`).
+  - Action Controls:
+    - `Publish Handover to Owner` CTA button (Contractor PM only, active when all readiness criteria are met).
+    - `Simulate Owner` button for local testing / QA verification of Owner review and return-for-correction flows.
+
+### 2. Executive KPI Ribbon & Metric Cards
+- **4 Real-Time Operational KPI Cards:**
+  1. **Handover Package:** Displays current version (e.g. `v2.0`), status badge (`Draft`, `Submitted`, `ReturnedForCompletion`, `Acknowledged`, `Completed`), and revision mode (`Active Working Revision` vs `Historical Audit Record`).
+  2. **Closeout Checklist:** Displays completed vs total checklist items (e.g. `6 / 6`), percentage badge with visual progress bar (`100%`), and required items progress (`Required: 5 / 5`).
+  3. **Warranty Certificates:** Displays total manufacturer warranty documents attached (e.g. `2 Documents`).
+  4. **As-Built Drawing Sets:** Displays published and stamped technical drawing count (e.g. `3 Published`).
+
+### 3. Owner Return Reason Danger Banner & Package Correction Workflow (Prototype Fidelity)
+- **Danger Alert Banner:** Directly matches approved prototype (`ho.returnReason`):
+  `Returned Reason: {{ ho.returnReason }}`
+  - Includes returned date and Owner name attribution (`Returned by Dr. Priyantha Silva on 19 Nov 2026`).
+- **"Start Package Correction" CTA:**
+  - Appears for Contractor PM when viewing a returned package (`ReturnedForCompletion`).
+  - Implements immutable versioning: `v1.0` is permanently locked in historical audit status (`isCurrentVersion: false`).
+  - Spawns a new revision `v2.0` in `Draft` status (`isCurrentVersion: true`), copying over existing checklist items, warranties, and drawings so the PM can add missing items without losing work.
+
+### 4. Closeout Readiness & Missing Required Items Blocking UI
+- **Readiness Invariant Enforcement:**
+  - Validates:
+    1. All required checklist items completed (`isRequired && !isCompleted`).
+    2. At least 1 manufacturer warranty certificate attached.
+    3. At least 1 approved as-built drawing attached.
+    4. Zero unresolved completion rectifications.
+- **Blocking Alert Banner:**
+  - If any required item is missing, renders warning banner:
+    `Publish Blocked — X missing requirement(s) before Owner publication:`
+    Lists every blocking item specifically (e.g. `Required Checklist: MEP Electrical and Plumbing Schematics`).
+  - Disables the "Publish Handover to Owner" button with tooltip until all requirements are satisfied.
+
+### 5. Categorized Closeout Checklist Register
+- **Category Filter Pills:** `All Categories`, `Drawings`, `Statutory Clearance`, `Warranties`, `Manuals`, `Signoffs`.
+- **Checklist Item Row Details:**
+  - Interactive checkbox for PM in Draft mode; read-only for Site Supervisor and locked states.
+  - Title, description, category tag, requirement badge (`REQUIRED` / `OPTIONAL`).
+  - Completed status with actor attribution and timestamp: `✓ Completed by Kasun Perera on 21 Nov 2026, 09:30`.
+  - Linked document reference badge with one-click document preview trigger.
+
+### 6. As-Built Drawing Sets & Warranty Certificates Registers
+- **As-Built Drawings Table:**
+  - Drawing number, title, discipline badge (`Architectural`, `Structural`, `MEP`), revision tag, published date, status (`AS_BUILT_FINAL`), document filename.
+  - PM actions in Draft mode: "Attach As-Built Drawing" modal and drawing removal.
+  - Document Preview: opens preview dialog with verified file metadata.
+- **Manufacturer Warranty Certificates Table:**
+  - Certificate title, provider/applicator company, duration badge (e.g. `10 Years`), issue date, expiry date, file reference.
+  - PM actions in Draft mode: "Add Warranty Certificate" modal and warranty removal.
+
+### 7. Exact-Version Publish to Owner Modal (OWN-SCR-031 Boundary)
+- **Mandatory Confirmation Gate:**
+  - Modal displays summary of all package assets: exact version, checklist count (100%), warranty count, and as-built drawing count.
+  - Mandatory Certification Checkbox: *"I formally certify that all statutory clearance certificates, municipal COC, chartered engineer compliance reports, manufacturer warranties, and as-built drawings included in this package are technically verified, complete, and authentic."*
+  - Optional PM Submission Notes textarea.
+  - Publish button is disabled until checkbox is checked.
+  - Upon submission, transitions status to `Submitted`, sets `submissionDate` and `submittedByName`, and renders info banner: `Awaiting Owner formal acceptance via Mobile App.`
+
+### 8. Immutable Version History Audit Trail & Completion Boundary Invariant
+- **Version History Timeline:**
+  - Chronological list of all package revisions (`v1.0`, `v2.0`).
+  - Shows creation dates, publication dates, return reasons, and owner acknowledgments.
+  - Allows clicking "View Revision v1.0" to inspect read-only historical states with notice: `Historical Revision v1.0: This package version is immutable for audit purposes.`
+- **Strict Invariant: Owner Acknowledged ≠ Automatic Project Completed:**
+  - When Owner acknowledges package, status transitions to `Acknowledged` with owner sign-off details.
+  - Prominent banner explicitly informs: *"Authoritative project completion is governed by Dev2 M8-04 closeout validation."*
+  - The frontend NEVER directly mutates the project status to `COMPLETED`.
+
+### 9. Role-Scoped Permissions & Zero Commercial Privacy
+- **Contractor PM:** Full access to manage checklist items, attach warranties and as-built drawings, start package corrections, and publish handover packages to the Owner.
+- **Site Supervisor / Engineer:** Strict read-only access. Checkboxes are disabled, publication buttons and attachment buttons are hidden. Zero commercial data exposed.
 
 ---
 
