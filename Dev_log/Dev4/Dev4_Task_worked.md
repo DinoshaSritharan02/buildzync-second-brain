@@ -5,6 +5,7 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
+| **CON-SCR-013** — Contractor Staff Management & Site Supervisor Access Governance (`CON-SCR-013`) | **COMPLETED** | `dev4` | Dev2 M4-03 / M4-09 Staff & Supervisor Scope Contracts | **670/670 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Fixed blank `/contractor/staff` route via `STAFF_ROUTES`. Full prototype fidelity matching `CON-SCR-013` ("Site Staff & Team Access"). Built reusable `ConfirmModalComponent` with mandatory reason validation ($\ge 5$ chars). Built `StaffService` with Angular Signals. Implemented `CON-UC-025` (Register Supervisor with single-use activation invitation, NO plaintext passwords, password setup note), `CON-UC-026` (Inspect assigned sites, resend invitation protected against active accounts), `CON-UC-027` (Audited project access revocation preserving unrelated project assignments), Project & Gate Access Matrix (`Attest Authorized` vs `Read Only`), and 403 Forbidden for Site Supervisor / non-PM roles. |
 | **M8-02** — Contractor Handover Package Assembly, Completion Evidence, Owner Return/Correction & Publication UI (`CON-SCR-024`) | **COMPLETED** | `dev4` | Dev2 M8-01 Package Backend & Dev6 M8-03 Owner Review (contracts) | **630/630 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Digital Handover & Closeout Workspace (`CON-SCR-024`), 4 Executive KPI Cards (Version, Checklist Progress, Warranties, As-Built Drawings), Prototype-Exact Returned Reason Danger Banner (`ho.returnReason`), "Start Package Correction" CTA (v1.0 -> v2.0 Draft), Missing Required Items Blocking Alerts, Categorized Closeout Checklist (`Drawings`, `Statutory`, `Warranties`, `Manuals`, `Signoffs`), Stamped As-Built Drawings Register with Discipline Badges, Manufacturer Warranty Certificates Register with Coverage Durations, Construction Completion Evidence & Rectification Sign-offs, Exact-Version Publish to Owner Modal with Mandatory Confirmation Checkbox, Immutable Version History Timeline (v1.0 -> v2.0), Role-Scoped Security (Site Supervisor Read-Only with Zero Commercial Data), Project Completion Invariant (Frontend NEVER directly mutates Project to COMPLETED; Dev2 M8-04 gate) |
 | **M6-17** — Contractor PM Project Chat & Role-Scoped Notification Inbox (`CON-SCR-017` & `CON-SCR-015`) | **COMPLETED** | `dev4` | Dev2 Chat/Notification APIs & Dev6 Owner Flutter (contracts) | **590/590 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Slide-over Project Chat Drawer (`CON-SCR-017`), Strict Channel Isolation (OwnerContractor PM-only vs InternalTeam), Trilingual Reading & Inline Translation Preview (Original, EN, தமிழ், සිංහල), Authoritative Original Message Preservation, AI Formalize EN / Translate EN with Human Review (No Auto-Send Invariant), Voice Draft Simulation (`Stop & Capture`), Notifications Center (`CON-SCR-015` at `/contractor/notifications`), Role-Scoped Notification Inbox (Contractor PM vs Site Supervisor), Shell Topbar Drawer Bell Integration, Mark All Read & Individual Read, RBAC Protected Deep Links (Zero Commercial Exposure for Supervisor) |
 | **M6-13** — Contractor Variation Cost/Schedule Preparation, Version Submission & Accepted-Baseline View (`CON-SCR-023`) | **COMPLETED** | `dev4` | Dev2 Variation Lifecycle APIs (contracts) | **542/542 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Scope Variations Workspace (`CON-SCR-023`), 4 Executive Baseline Ribbon Cards, Invariant Safeguard Alert (No auto-apply on proposal), Two-Column Layout (`bz-grid-2`), Propose Variation Form with Cost/Schedule/Engineering Justification, Draft vs Submitted Separation, Formal Submission Confirmation Modal with Acknowledgement, Owner-Initiated Variation Assessment, Returned Variation Revision Flow (v1 -> v2), Variation Register with Status Badges, Accepted-Baseline View (Once-Only Application), Version Audit Timeline Modal, Strict Contractor PM Permissions |
@@ -17,6 +18,46 @@
 | **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
 | **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
 | **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+
+---
+
+## 📢 Contractor Staff Management & Site Supervisor Access Governance (CON-SCR-013)
+
+### 1. Blank Screen Root Cause & Diagnostic Fix
+- **Root Cause:** In `src/app/features/staff/staff.routes.ts`, `STAFF_ROUTES` was defined as `export const STAFF_ROUTES: Routes = [];`. When the user navigated to `/contractor/staff`, Angular resolved no route component inside the `<router-outlet>`, resulting in a completely blank main-content canvas while the shared shell header and sidebar rendered.
+- **Architectural Fix:** Mounted `StaffManagementComponent` at route `path: ''` inside `STAFF_ROUTES`.
+
+### 2. Prototype Fidelity & Screen Layout (CON-SCR-013)
+- **Top Header & Prototype Alignment:**
+  - Prototype Title: `Site Staff & Team Access`
+  - Prototype Subtitle: `Register site supervisors, generate login credentials, and control which construction sites they can access.`
+  - CTA Button: `+ Register Site Supervisor` (opens slide-over registration drawer).
+- **Table 1: Registered Site Supervisors (CON-UC-025, CON-UC-026):**
+  - Columns: `Supervisor Name & Contact`, `Assigned Sites`, `Account Status`, `Actions`.
+  - Supervisor Avatar chip with 2-letter uppercase initials, full name, email, and phone.
+  - Assigned projects rendered as distinct `.project-pill` badges with active status indicator.
+  - Account status badges: `Active & Password Set` (green), `Pending First Login (Invite)` (amber), `Invite Expired` (gray), `Access Revoked` (red).
+  - Resend Invitation action button with guard against already active accounts.
+- **Table 2: Project & Gate Access Matrix (CON-UC-026, CON-UC-027):**
+  - Columns: `Project`, `Site Supervisor`, `Operational Scope & Preset`, `Gate Access & Attestation`, `Status`, `Action`.
+  - Operational Scope Presets (`Full Site Supervisor`, `Structural & Finishes`, `MEP & Finishes`, `Quality & Snagging`) with corresponding permitted modules.
+  - Gate Goods Attestation badge (`Attest Authorized` in green vs `Read Only` in gray).
+  - Audited Revoke Access button triggering confirmation dialog.
+
+### 3. Slide-over Registration Drawer & Secure Invitation Invariants (CON-UC-025)
+- **Drawer Fields:** Full Name, Work Email, Mobile Phone, Operational Scope Preset selection with auto-filled modules, and Project Assignment checkboxes (minimum 1 required).
+- **Security Invariant (NO Plaintext Passwords):**
+  - Unlike insecure prototype simulations that exposed mock passwords (`BzSup#4821`), the production system generates a cryptographically secure, single-use activation token (`inv_sec_...`).
+  - Dispatches an email invitation notice banner stating: *"A secure one-time activation invitation has been dispatched to [email]. Supervisor must activate their account and set a personal password upon first login."*
+  - Badge note explicitly enforces: *"Password setup required on first login"*.
+
+### 4. Audited Project Access Revocation & Scope Preservation (CON-UC-027)
+- **Mandatory Audit Reason:** Uses reusable `ConfirmModalComponent` requiring a non-whitespace justification of at least 5 characters.
+- **Assignment Scope Preservation:** Revoking a supervisor's access from one specific project (e.g. `usr-sup-002` from `proj-active-002`) marks only that project assignment as `Revoked` while preserving their other active project assignments (e.g. `proj-handover-001`). The supervisor's account is NOT deleted.
+
+### 5. Role-Based Access Control (RBAC)
+- **Contractor PM:** Full administrative access to register supervisors, assign projects, resend invitations, and revoke access.
+- **Site Supervisor / Site Engineer / Non-PM:** Denied access with a 403 Forbidden alert card: *"Site staff administration and project access governance are restricted to authorized Contractor Project Managers."*
 
 ---
 
