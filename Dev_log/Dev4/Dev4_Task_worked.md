@@ -5,13 +5,61 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
-| **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
-| **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
-| **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
-| **M5-06** — Supervisor Daily Logs, Photo Uploads, Crew/Attendance UI & Offline/Error Recovery (`CON-SCR-029` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Execution APIs (contracts) | **206/206 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Workforce Roll Call & Morning Muster (`CON-SCR-029`), Daily Site Reports & Diary (`CON-SCR-030`), Reusable Image Upload Dropzone, Trilingual Voice Bridge (தமிழ்/සිංහල/EN), 24h Privacy Auto-Purge, Zero Wage Exposure |
-| **M5-07** — PM Daily-Log Review, Return & Publish UI with Version/Evidence History (`CON-SCR-019`) | **COMPLETED** | `dev4` | Dev2 Review & Publish APIs (contracts) | **268/268 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Daily Report Review Queue, Status Filter Tabs (`ALL`, `Submitted`, `InReview`, `Returned`, `Published`), Photo Lightbox, Return with Mandatory Reason Modal, Explicit Publish to Owner Confirmation Gate, Revision Audit Event Timeline, Remote Morning Muster Verification & Purge, Role-Scoped Wage Visibility |
+| **M6-03** — PM Procurement Request/PO/Receiving Exception UI & Supervisor Actual Receipt Screen (`CON-SCR-020` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Material/Procurement APIs (contracts) | **390/390 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Materials & Procurement Tab (`CON-SCR-020`), 4 Pipeline Navigation Pills, 5 KPI Summary Cards, PO Generation Drawer with minor-unit safe money formatting, Supervisor Gate Receipts Workspace (`CON-SCR-030`), Physical GRN Attestation, Mandatory Delivery Note # & Photo Uploads, Discrepancy Flagging & Resolution Modal, Zero Commercial Data omission for supervisor views, Site Engineer write-guarding |
 | **M5-08** — Supervisor Task Evidence/Completion Forms & Published State Indications (`CON-SCR-028` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Task & Execution APIs (contracts) | **291/291 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Task Evidence & Completion Modal, Mandatory 1–4 Photo Uploads (5 MB max), Completion Notes, Resilient Retries, Supervisor Reported Complete vs PM Awaiting Review vs PM Published vs Owner Accepted State Separation, Returned-for-Correction UI with PM rework directives and revision increment (v2), Evidence History Timeline, Zero Commercial Figures, Site Engineer write-guarding |
-| **M4-07** — Materials 4-Stage Pipeline & Physical GRN UI (`CON-SCR-020`) | **Next Up / Ready** | `dev4` | Dev2 Material APIs (contracts) | Ready to implement | Requisitions, Finish curation, Vendor POs, Supervisor Physical GRN Gate |
+| **M5-07** — PM Daily-Log Review, Return & Publish UI with Version/Evidence History (`CON-SCR-019`) | **COMPLETED** | `dev4` | Dev2 Review & Publish APIs (contracts) | **268/268 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Daily Report Review Queue, Status Filter Tabs (`ALL`, `Submitted`, `InReview`, `Returned`, `Published`), Photo Lightbox, Return with Mandatory Reason Modal, Explicit Publish to Owner Confirmation Gate, Revision Audit Event Timeline, Remote Morning Muster Verification & Purge, Role-Scoped Wage Visibility |
+| **M5-06** — Supervisor Daily Logs, Photo Uploads, Crew/Attendance UI & Offline/Error Recovery (`CON-SCR-029` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Execution APIs (contracts) | **206/206 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Workforce Roll Call & Morning Muster (`CON-SCR-029`), Daily Site Reports & Diary (`CON-SCR-030`), Reusable Image Upload Dropzone, Trilingual Voice Bridge (தமிழ்/සිංහල/EN), 24h Privacy Auto-Purge, Zero Wage Exposure |
+| **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
+| **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
+| **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+
+---
+
+## 📢 M6-03 முடிவடைந்த பணிகளின் விரிவான விபரம் (Procurement & Physical Gate Receipts UI — CON-SCR-020 & CON-SCR-030)
+
+### 1. Contractor PM Materials & Procurement Workspace (`CON-SCR-020`)
+- **Route:** `/contractor/projects/:projectId?tab=materials` (via `MaterialsPurchasingTabComponent`)
+- **Pipeline Navigation Pills:** 4 stage-focused navigation pills (`1. Field Requisitions`, `2. Owner Selections`, `3. Vendor POs`, `4. Gate Receipts`).
+- **5 KPI Summary Ribbon Cards:**
+  - `Site Requisitions`: Total requisitions and Pending PM review count.
+  - `Owner Selections`: Client finish choices and confirmed selections.
+  - `Purchase Orders`: Active commercial POs count.
+  - `Attested Receipts`: Gate goods receipts (GRNs) count.
+  - `Damaged / Disputed`: High-priority alert card dynamically displayed when discrepancy receipts exist.
+- **PO Issuance Drawer (PM Commercial Authority Only):**
+  - Allows PM to select approved external vendor (`Tokyo Super Cement`, `Lanwa Steel`, `Kandy Building Depot`, `Colombo Hardware Hub`, `Rocell Lanka`).
+  - Unit rate entry in LKR with live calculated total commitment using minor-unit safe money formatting.
+  - Expected gate delivery date and target specification.
+  - Automatically transitions linked requisition to `Ordered` and sets status `IssuedExternal`.
+- **Receipt Exception Resolution Modal:**
+  - Allows PM to inspect damaged/short shipments attested by Site Supervisor.
+  - Logs resolution audit notes (e.g. credit notes, vendor replacements) and clears discrepancy flag.
+
+### 2. Supervisor Gate Receipts & Actual Goods Inward Hub (`CON-SCR-030` & `CON-SCR-027`)
+- **Route:** `/supervisor/receipts` (standalone) and embedded under `activeTab() === 'receipts'` in `SupervisorProjectWorkspaceComponent`.
+- **Zero Commercial Data Invariant:**
+  - All LKR amounts, rates, supplier invoice sums, and purchase totals are 100% omitted and redacted.
+  - Confidentiality shield banner explicitly warns of commercial redaction.
+- **2-Tab Sub-Navigation:**
+  - `Gate Deliveries`: Lists expected active POs with remaining quantity to deliver (`orderedQty - receivedQty`).
+  - `Material Requisitions`: Form for supervisor to raise site material requisitions directly to Contractor PM with linked work task, need by date, and specifications.
+- **Physical Gate Delivery (GRN) Attestation:**
+  - Mandatory delivery note / docket number (`deliveryNoteNo`).
+  - Positive accepted and damaged quantity tracking.
+  - Mandatory photographic proof upload via `ImageUploadDropzoneComponent` (1–4 photos, 5 MB limit, JPEG/PNG/WEBP).
+  - Automatically updates PO `receivedQty` and transitions PO to `PartiallyDelivered` or `Delivered`.
+  - Flags `pmDisputed: true` when damaged or short deliveries occur.
+
+### 3. பாதுகாப்பு மற்றும் வணிக எல்லைகள் (Security Invariants Enforced)
+- **Invariant AT-05 / QA-04:** Contractor PM cannot self-attest physical gate receipts when an active Site Supervisor is assigned.
+- **Zero Commercial Exposure:** Site Supervisor and Site Engineer views contain zero pricing or financial numbers.
+- **Role-Based Gating:** Only Contractor PM can issue POs and resolve delivery discrepancies. Site Engineer is strictly read-only.
+- **Distinct State Progression:** PO Issued $\ne$ Material Delivered $\ne$ Material Received $\ne$ Material Accepted $\ne$ Discrepancy Resolved.
+
+### 4. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Unit Tests:** `npm test -- --no-watch` → **390/390 Tests Passed (100%)** across 41 test files.
+- **TypeScript Check:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors**, all component SCSS files strictly under 8.00 kB budget.
 
 ---
 
