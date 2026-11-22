@@ -5,12 +5,115 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
-| **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
-| **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
-| **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
-| **M5-06** — Supervisor Daily Logs, Photo Uploads, Crew/Attendance UI & Offline/Error Recovery (`CON-SCR-029` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Execution APIs (contracts) | **206/206 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Workforce Roll Call & Morning Muster (`CON-SCR-029`), Daily Site Reports & Diary (`CON-SCR-030`), Reusable Image Upload Dropzone, Trilingual Voice Bridge (தமிழ்/සිංහල/EN), 24h Privacy Auto-Purge, Zero Wage Exposure |
+| **M6-06** — Contractor Document Library, Drawing Revisions, Publication Approval & Attachment Errors (`CON-SCR-022`, `CON-SCR-030` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Document Storage & Review APIs (contracts) | **433/433 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor Document Library (`CON-SCR-022`), 4 KPI Cards, Discipline Filter Pills (`ALL`, `Architectural`, `Structural`, `MEP`, `QS / BOQ`, `Contracts`), File Format & 25 MB Size Validation, Immutable Revision Timeline, Technical Check Gate, PM Publication Confirmation Modal, Withdrawal Workflow with Reason, Revision Inspector & Clarification Thread, Supervisor Read-Only Technical Drawings (`CON-SCR-030`), Zero Commercial Data Redaction, Strict Role Controls |
+| **M6-03** — PM Procurement Request/PO/Receiving Exception UI & Supervisor Actual Receipt Screen (`CON-SCR-020` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Material/Procurement APIs (contracts) | **390/390 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Materials & Procurement Tab (`CON-SCR-020`), 4 Pipeline Navigation Pills, 5 KPI Summary Cards, PO Generation Drawer with minor-unit safe money formatting, Supervisor Gate Receipts Workspace (`CON-SCR-030`), Physical GRN Attestation, Mandatory Delivery Note # & Photo Uploads, Discrepancy Flagging & Resolution Modal, Zero Commercial Data omission for supervisor views, Site Engineer write-guarding |
+| **M5-08** — Supervisor Task Evidence/Completion Forms & Published State Indications (`CON-SCR-028` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Task & Execution APIs (contracts) | **291/291 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Task Evidence & Completion Modal, Mandatory 1–4 Photo Uploads (5 MB max), Completion Notes, Resilient Retries, Supervisor Reported Complete vs PM Awaiting Review vs PM Published vs Owner Accepted State Separation, Returned-for-Correction UI with PM rework directives and revision increment (v2), Evidence History Timeline, Zero Commercial Figures, Site Engineer write-guarding |
 | **M5-07** — PM Daily-Log Review, Return & Publish UI with Version/Evidence History (`CON-SCR-019`) | **COMPLETED** | `dev4` | Dev2 Review & Publish APIs (contracts) | **268/268 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Daily Report Review Queue, Status Filter Tabs (`ALL`, `Submitted`, `InReview`, `Returned`, `Published`), Photo Lightbox, Return with Mandatory Reason Modal, Explicit Publish to Owner Confirmation Gate, Revision Audit Event Timeline, Remote Morning Muster Verification & Purge, Role-Scoped Wage Visibility |
-| **M4-07** — Materials 4-Stage Pipeline & Physical GRN UI (`CON-SCR-020`) | **Next Up / Ready** | `dev4` | Dev2 Material APIs (contracts) | Ready to implement | Requisitions, Finish curation, Vendor POs, Supervisor Physical GRN Gate |
+| **M5-06** — Supervisor Daily Logs, Photo Uploads, Crew/Attendance UI & Offline/Error Recovery (`CON-SCR-029` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Execution APIs (contracts) | **206/206 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Workforce Roll Call & Morning Muster (`CON-SCR-029`), Daily Site Reports & Diary (`CON-SCR-030`), Reusable Image Upload Dropzone, Trilingual Voice Bridge (தமிழ்/සිංහල/EN), 24h Privacy Auto-Purge, Zero Wage Exposure |
+| **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
+| **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
+| **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+
+---
+
+## 📢 M6-06 முடிவடைந்த பணிகளின் விரிவான விபரம் (Document Library, Drawing Revisions & Publication Approval — CON-SCR-022, CON-SCR-030 & CON-SCR-027)
+
+### 1. Contractor PM Document Library & Controlled Drawing Register (`CON-SCR-022`)
+- **Route:** `/contractor/projects/:projectId?tab=documents` (via `DocumentsDrawingsTabComponent`)
+- **Command Header & 4 KPI Metrics:**
+  - `CONTROLLED DOC SETS`: Total registered drawing and document sets (`totalDocSets()`) along with total revision files tracked.
+  - `PUBLISHED TO OWNER`: Active sheets visible to the Project Owner on the client mobile app.
+  - `INTERNAL / TECH REVIEW`: Draft sheets undergoing engineering review prior to client publication.
+  - `OWNER SIGN-OFFS`: Official drawing sign-offs formally acknowledged by the Project Owner.
+- **Discipline Filter Pills & Text Search:**
+  - Filter pills: `All`, `Architectural`, `Structural`, `MEP`, `QS / BOQ`, `Contracts & Legal`.
+  - Real-time search across document titles, discipline names, and revision file names.
+- **Collapsible Document Upload & Revision Panel:**
+  - Register new drawing sets or upload next revisions for existing sets.
+  - File format validation: strictly allows `.pdf`, `.dwg`, `.dxf`, `.png`, `.jpg`, `.jpeg`, `.webp`. Rejects unsupported types with descriptive alerts.
+  - File size validation: enforced $\le$ 25 MB limit with immediate user feedback.
+  - Duplicate revision prevention: blocks duplicate revision tags on the same document set.
+  - Optional Owner Sign-Off checkbox (`requiresAcknowledgement`) and Immediate Publish toggle (`publishImmediately`).
+- **Master-Detail Inspector & Revision Timeline:**
+  - Left pane: Interactive document register with discipline badges, latest revision tag, circulation status, and note counts.
+  - Right pane: Selected document inspector, full revision timeline, and drawing clarification notes.
+  - Technical verification sign-off strip: displays `✓ Technical Review: [Engineer Name] ([Outcome])` or `Pending Technical Review`.
+  - PM Technical Check Action: PM-only one-click sign-off marking revision as verified.
+  - PM Publication Confirmation Modal: displays document title, discipline, revision code, technical verification state, and client visibility notice. Automatically marks previous active revisions as `Superseded`.
+  - PM Document Withdrawal Modal: requires mandatory withdrawal reason for audit tracking, retracting drawing from active circulation without deleting historical audit records.
+  - Drawing Clarification & Markup Notes Thread: revision-linked technical discussion between PM, Site Supervisors, and Owners.
+  - Document Preview & Secure Download: integrated with `DocumentPreviewModalComponent` supporting PDF/image viewing and CAD file download.
+
+### 2. Supervisor Read-Only Site Drawings Viewer (`CON-SCR-030` & `CON-SCR-027`)
+- **Route:** `/supervisor/drawings` (standalone) and embedded under `activeTab() === 'drawings'` in `SupervisorProjectWorkspaceComponent`.
+- **Zero Commercial Data Invariant:**
+  - All commercial documents (QS / BOQ, Contracts, Agreements) are completely filtered out and redacted.
+  - Confidentiality safeguard banner: "READ-ONLY TECHNICAL VIEWER · ZERO COMMERCIAL DATA · RATES, BUDGETS & QS/BOQ CONTRACTS REDACTED".
+- **Approved Construction Drawings Feed:**
+  - Displays only technical disciplines (`Architectural`, `Structural`, `MEP`).
+  - Displays only active published, non-withdrawn revisions marked `✓ APPROVED FOR CONSTRUCTION`.
+  - "View Sheet" action opens full document preview.
+  - Strictly zero upload, technical check, publish, or withdrawal controls exposed to supervisors.
+
+### 3. பாதுகாப்பு மற்றும் வணிக எல்லைகள் (Security Invariants Enforced)
+- **Role Authority:** Only Contractor PM holds document creation, technical verification, publication, and withdrawal authority.
+- **Forbidden Supervisor Controls:** Site Supervisor and Site Engineer views contain zero upload buttons, zero publish controls, zero technical check actions, and zero withdrawal options.
+- **Feature-Gated Site Engineer:** Site Engineer write access is strictly forbidden (read-only access).
+- **Immutable Revision History:** Adding a revision never mutates or deletes historical revisions. Older active revisions are automatically transitioned to `isSuperseded: true`.
+- **Distinct Lifecycle States:** Document Uploaded $\ne$ Technically Verified $\ne$ Published to Owner $\ne$ Owner Acknowledged $\ne$ Withdrawn $\ne$ Superseded.
+
+### 4. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Unit Tests:** `npm test -- --no-watch` → **433/433 Tests Passed (100%)** across 44 test files.
+- **TypeScript:** `npx tsc --noEmit` → **0 Errors (Clean)**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors (All SCSS within < 8.00 kB budget)**.
+
+---
+
+## 📢 M6-03 முடிவடைந்த பணிகளின் விரிவான விபரம் (Procurement & Physical Gate Receipts UI — CON-SCR-020 & CON-SCR-030)
+
+### 1. Contractor PM Materials & Procurement Workspace (`CON-SCR-020`)
+- **Route:** `/contractor/projects/:projectId?tab=materials` (via `MaterialsPurchasingTabComponent`)
+- **Pipeline Navigation Pills:** 4 stage-focused navigation pills (`1. Field Requisitions`, `2. Owner Selections`, `3. Vendor POs`, `4. Gate Receipts`).
+- **5 KPI Summary Ribbon Cards:**
+  - `Site Requisitions`: Total requisitions and Pending PM review count.
+  - `Owner Selections`: Client finish choices and confirmed selections.
+  - `Purchase Orders`: Active commercial POs count.
+  - `Attested Receipts`: Gate goods receipts (GRNs) count.
+  - `Damaged / Disputed`: High-priority alert card dynamically displayed when discrepancy receipts exist.
+- **PO Issuance Drawer (PM Commercial Authority Only):**
+  - Allows PM to select approved external vendor (`Tokyo Super Cement`, `Lanwa Steel`, `Kandy Building Depot`, `Colombo Hardware Hub`, `Rocell Lanka`).
+  - Unit rate entry in LKR with live calculated total commitment using minor-unit safe money formatting.
+  - Expected gate delivery date and target specification.
+  - Automatically transitions linked requisition to `Ordered` and sets status `IssuedExternal`.
+- **Receipt Exception Resolution Modal:**
+  - Allows PM to inspect damaged/short shipments attested by Site Supervisor.
+  - Logs resolution audit notes (e.g. credit notes, vendor replacements) and clears discrepancy flag.
+
+### 2. Supervisor Gate Receipts & Actual Goods Inward Hub (`CON-SCR-030` & `CON-SCR-027`)
+- **Route:** `/supervisor/receipts` (standalone) and embedded under `activeTab() === 'receipts'` in `SupervisorProjectWorkspaceComponent`.
+- **Zero Commercial Data Invariant:**
+  - All LKR amounts, rates, supplier invoice sums, and purchase totals are 100% omitted and redacted.
+  - Confidentiality shield banner explicitly warns of commercial redaction.
+- **2-Tab Sub-Navigation:**
+  - `Gate Deliveries`: Lists expected active POs with remaining quantity to deliver (`orderedQty - receivedQty`).
+  - `Material Requisitions`: Form for supervisor to raise site material requisitions directly to Contractor PM with linked work task, need by date, and specifications.
+- **Physical Gate Delivery (GRN) Attestation:**
+  - Mandatory delivery note / docket number (`deliveryNoteNo`).
+  - Positive accepted and damaged quantity tracking.
+  - Mandatory photographic proof upload via `ImageUploadDropzoneComponent` (1–4 photos, 5 MB limit, JPEG/PNG/WEBP).
+  - Automatically updates PO `receivedQty` and transitions PO to `PartiallyDelivered` or `Delivered`.
+  - Flags `pmDisputed: true` when damaged or short deliveries occur.
+
+### 3. பாதுகாப்பு மற்றும் வணிக எல்லைகள் (Security Invariants Enforced)
+- **Invariant AT-05 / QA-04:** Contractor PM cannot self-attest physical gate receipts when an active Site Supervisor is assigned.
+- **Zero Commercial Exposure:** Site Supervisor and Site Engineer views contain zero pricing or financial numbers.
+- **Role-Based Gating:** Only Contractor PM can issue POs and resolve delivery discrepancies. Site Engineer is strictly read-only.
+- **Distinct State Progression:** PO Issued $\ne$ Material Delivered $\ne$ Material Received $\ne$ Material Accepted $\ne$ Discrepancy Resolved.
+
+### 4. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Unit Tests:** `npm test -- --no-watch` → **390/390 Tests Passed (100%)** across 41 test files.
+- **TypeScript Check:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors**, all component SCSS files strictly under 8.00 kB budget.
 
 ---
 
@@ -239,3 +342,68 @@
 - **Unit Tests:** `npm test -- --watch=false` → **268/268 Tests Passed (100%)** across 32 test files (`site-ops-workforce-tab.spec.ts` 22 tests cleanly passed).
 - **TypeScript Check:** `npx tsc --noEmit` → **0 Errors**.
 - **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Component SCSS strictly within 8.00 kB budget).
+
+---
+
+## 📢 M5-08 முடிவடைந்த பணிகளின் விரிவான விபரம் (Supervisor Task Evidence/Completion Forms & Published State Indications)
+
+### 1. Task Evidence & Completion Modal Component
+- **Component:** `TaskEvidenceModalComponent` (`<app-task-evidence-modal>`)
+- **Location:** `src/app/features/supervisor/components/task-evidence-modal/` (`task-evidence-modal.ts`, `.html`, `.scss`, `.spec.ts`)
+- **அம்சங்கள்:**
+  - **Site Supervisor Completion Submission Workflow:**
+    - மேற்பார்வையாளர் பணியை முடித்ததற்கான சான்றுகளை சமர்ப்பிக்கும் பிரத்யேக மாடல்.
+    - **Verification Photo Uploads:** Reusable `ImageUploadDropzoneComponent` மூலம் 1 முதல் 4 சரிபார்ப்புப் புகைப்படங்கள் கட்டாயம் (JPEG/PNG/WEBP, அதிகபட்சம் 5 MB). புகைப்படம் இணைக்கப்படாவிடில் சமர்ப்பிக்கும் பொத்தான் முடக்கப்படும்.
+    - **Completion Notes & Measurements:** முடித்த வேலை விவரங்கள், அளவீடுகள், மற்றும் சிறப்புக் குறிப்புகளை உள்ளிடும் வசதி.
+    - **Returned for Rework Banner:** PM பணியைத் திருப்பி அனுப்பியிருந்தால் (`Returned`), PM-ன் மறுசீரமைப்பு குறிப்பு (Directive note) தெளிவாகக் காட்டப்படும்.
+    - **Resilient Upload & Form Preservation:** பதிவேற்றம் தோல்வியுற்றாலும் பயனர் தட்டச்சு செய்த குறிப்புகள் (notes) அழியாமல் பாதுகாக்கப்படும்.
+    - **Site Engineer Feature-Gating:** Site Engineer-க்கு எழுதும் அதிகாரம் (write access) முடக்கப்பட்டுள்ளது (Disabled submit button with tooltip).
+  - **Unit Tests:** 7/7 Tests Passed (100%).
+
+### 2. Field Tasks & Blocker Escalation UI Updates (`CON-SCR-028`)
+- **Component:** `SupervisorTasksComponent`
+- **Location:** `src/app/features/supervisor/pages/supervisor-tasks/`
+- **அம்சங்கள்:**
+  - **Distinct Lifecycle State Indications:**
+    - `Returned for Rework` (சிவப்பு எச்சரிக்கை பேட்ஜ் & PM உத்தரவு பேனர், v2 திருத்த அறிவிப்பு).
+    - `Awaiting PM Review` (மஞ்சள் பேட்ஜ், "Reported Complete · Pending PM Review", மேற்பார்வையாளர் சமர்ப்பித்த புகைப்படம் மற்றும் குறிப்புகள்).
+    - `Published to Owner` (பச்சை பேட்ஜ், "Published to Owner · Visible on Client Portal", பதிப்பித்த PM பெயர் மற்றும் நேர முத்திரை).
+  - **Interactive Action Buttons:**
+    - "Acknowledge Instruction" (பணி தொடங்குவதற்கு முன் உறுதிப்படுத்தல்).
+    - "Flag Blocker" (5 வகையான களத் தடைகளை escalate செய்யும் மாடல்).
+    - "Resolve Blocker" (தடை நீங்கிய பின் மீண்டும் InProgress நிலைக்கு மாற்றுதல்).
+    - "Submit Completion Evidence" (`ReportedComplete` நிலைக்கு சான்றுகளுடன் சமர்ப்பித்தல்).
+    - "Edit & Resubmit" (PM திருப்பியனுப்பிய பணிக்கான திருத்தப்பட்ட சான்றுகளை சமர்ப்பித்தல்).
+    - "View Evidence" (ஏற்கனவே சமர்ப்பிக்கப்பட்ட புகைப்படங்கள் மற்றும் வரலாற்று நிகழ்வுகளை ஆய்வு செய்தல்).
+  - **Zero PM Controls Invariant:** "Approve & Publish to Owner", "Make Visible to Owner", "Publish to Owner" போன்ற PM-க்குரிய வெளியீட்டுக் கட்டுப்பாடுகள் மேற்பார்வையாளர் இடைமுகத்தில் முற்றிலும் மறைக்கப்பட்டுள்ளன.
+  - **Zero Commercial Data Invariant:** ஒப்பந்த மதிப்பு, சம்பள விகிதங்கள், விலைப்புள்ளி விவரங்கள் 100% தவிர்க்கப்பட்டுள்ளன.
+  - **Unit Tests:** 12/12 Tests Passed (100%).
+
+### 3. Scoped Project Execution Workspace Updates (`CON-SCR-027`)
+- **Component:** `SupervisorProjectWorkspaceComponent`
+- **Location:** `src/app/features/supervisor/pages/supervisor-project-workspace/`
+- **அம்சங்கள்:**
+  - Tasks தாவலில் (`activeTab() === 'tasks'`) அனைத்து பணி நிலைகளின் துல்லியமான காட்சிப்படுத்தல்.
+  - பணி அட்டைகளில் சிறு புகைப்பட கேலரி (Thumbnail Gallery) மற்றும் பெரிதாக்கிப் பார்க்கும் **Photo Lightbox Modal**.
+  - Blocker flagging மற்றும் Resolution பொறிமுறை.
+  - `TaskEvidenceModalComponent` ஒருங்கிணைப்பு மற்றும் சமர்ப்பித்த பின் தோன்றும் உறுதிப்படுத்தல் பேனர் (Feedback banner).
+  - **Unit Tests:** 12/12 Tests Passed (100%).
+
+### 4. Reactive State Management & Invariants Enforced
+- **Service:** `SupervisorOperationsService` (`supervisor-operations.service.ts`)
+- **Reactive State:** Angular Signals (`tasks = signal<ProjectTask[]>([...MOCK_TASKS])`).
+- **Core Operations:**
+  - `submitTaskCompletion(taskId, payload)`: குறைந்தபட்சம் 1 புகைப்படம் கட்டாயம், Site Engineer-க்கு அனுமதி மறுப்பு, நிலையை `ReportedComplete` ஆகவும் `pmReviewStatus` ஐ `AwaitingReview` ஆகவும் மாற்றுகிறது.
+  - `returnTaskForCorrection(taskId, reason)`: கட்டாயக் காரணம் தேவை, பதிப்பு எண்ணை ($v2$) உயர்த்துகிறது, நிலையை `Returned` ஆக மாற்றுகிறது.
+  - `publishTaskToOwner(taskId, publisherName)`: PM வெளியீடு உறுதிப்படுத்தப்பட்ட பின் மட்டுமே `publishedToOwner: true` மற்றும் `pmReviewStatus: 'Published'` ஆக மாறும்.
+- **Invariants Strictly Enforced:**
+  1. Supervisor Submission $\ne$ PM Review $\ne$ PM Publication $\ne$ Owner Acceptance.
+  2. Supervisor-சமர்ப்பித்த வேலை தானாக Owner-க்கு போகாது; PM ஆய்வு செய்து வெளியிட்ட பிறகே Owner portal-ல் தோன்றும்.
+  3. Site Engineer write actions strictly forbidden.
+  4. Zero Commercial Data across all supervisor task interfaces.
+- **Unit Tests:** 28/28 Tests Passed (100%).
+
+### 5. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Full Unit Test Suite:** `npm test -- --watch=false` → **291/291 Tests Passed (100%)** across 33 test files.
+- **TypeScript Strict Check:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (All styles strictly within 8.00 kB budget; `supervisor-project-workspace.scss` 7.95 kB).
