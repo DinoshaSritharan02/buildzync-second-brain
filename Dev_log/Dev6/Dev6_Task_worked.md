@@ -9,7 +9,63 @@
 | **M4-07** — Owner Active Project Portfolio/Detail, WBS/Milestone Summary, Progress and Notice Cards | **COMPLETED / UNIT_VERIFIED** | `dev6` (Commit `fbb80e2`, Jira `BZSTD-65`) | Dev5 Foundation (`1cc86d0`) / Mock Workspace Repo | **80/80 Tests Passed (100%)** & 26/26 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-018 Overview Dashboard, DualProgressCard (42% reported vs 35% accepted), FinancialKpiCard (integer minor units), CurrentStageCard, WbsMilestonesSection (OWN-SCR-019), ProjectNoticesSection (OWN-SCR-025), QuickActionsGrid, ActiveProjectCard (OWN-SCR-009), Riverpod 3.x NotifierProvider filters |
 | **M4-10** — Real Authenticated Owner Overview against Authorized Planning/Progress Projection | **Up Next / Ready** | `dev6` | Dev2 Active Project REST APIs (contracts) | Pending Dev2 Endpoints | Joint Dev2 + Dev6 task: Bind IWorkspaceRepository to Dio REST client with JWT Bearer auth |
 | **M5-09** — Owner Progress Feed, Photos, Milestone Inspection, Accept and Flag Issue UI | **COMPLETED / MERGED** | `dev6` (PR #7 into `develop` `0c0ef2e`, Jira `BZSTD-78` Done) | Dev5 Foundation / Mock Workspace Repo | **103/103 Tests Passed (100%)** & 49/49 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-019 Progress Tab, OWN-SCR-020 Milestone Detail, ModernPhotoViewerModal (0.9x-4.0x zoom), AiVisualMilestoneCard (advisory disclaimer), Accept Task confirmation, Flag Issue bottom sheet with defect note validation, Gated Milestone Quality Sign-Off, Private/unpublished draft shielding |
+| **M5-10** — Issue Reinspection, Rectification History, Published Revision Notifications & Read-State Tracking | **COMPLETED / UNIT_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **179/179 Tests Passed (100%)** & **73/73 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | RectificationHistoryEntry & RectificationEventType, PublishedEvidenceRevision, PublishedRevisionNotification, 409 ConflictException on stale revision decisions, duplicate accept idempotency, non-empty defect note validation, private draft shielding, RectificationTimelineWidget, EvidenceRevisionComparisonModal (ModernPhotoViewerModal 0.9x-4.0x zoom), ReinspectionActionPanel, ReturnedCorrectionCard (PM return rework), RevisionNotificationCard, WorkspaceNotificationsScreen (OWN-SCR-032) |
 | **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **Upcoming (M6)** | `feature/m6-owner-finance` | Dev2 Finance/Claims APIs | Not Run | OWN-SCR-023..024, 3-part claim breakdown, Record-only external payment proof |
+
+---
+
+## 📢 M5-10 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. Prototype Match & UI Architecture (`lib/features/workspace/presentation/`)
+Project Owner Prototype (`05_ui_ux/prototypes/flutter-owner-ui`) மற்றும் UI/UX Handover (`OWN-SCR-032`, `OWN-SCR-020`) ஆகியவற்றிற்கு 100% நேர்த்தியாக presentation components கட்டமைக்கப்பட்டது:
+- **`RectificationTimelineWidget` (`rectification_timeline_widget.dart`):**
+  - பணி அட்டையிலேயே (Task card) விரிவடையும் (Expandable) காலவரிசை தணிக்கைப் பதிவு (Audit timeline).
+  - நிகழ்வுக்கேற்ற வண்ண ஐகான்கள் (Event icons), பொறுப்பாளர் அடையாள பேட்ஜ்கள் (Actor role chips: `Project Owner`, `Contractor PM`, `Site Supervisor`), நேர முத்திரைகள் (Timestamps), குறைபாட்டுக் குறிப்புகள் (Defect notes).
+  - மேற்பார்வையாளரின் வெளியிடப்படாத வரைவுப் பணிகளை உரிமையாளரிடமிருந்து 100% வடிகட்டி மறைக்கும் பாதுகாப்பு.
+- **`EvidenceRevisionComparisonModal` (`evidence_revision_comparison_modal.dart`):**
+  - முந்தைய மறுக்கப்பட்ட ஆதாரப் புகைப்படங்களையும் (Previous flagged photos) ஒப்பந்ததாரர் PM சமர்ப்பித்த புதிய சீரமைக்கப்பட்ட புகைப்படங்களையும் (Current rectified photos) அருகருகே ஒப்பிட்டுப் பார்க்கும் வசதி.
+  - `ModernPhotoViewerModal` மூலம் 0.9x முதல் 4.0x வரை பெரிதாக்கி (Zoom) நுணுக்கமாகப் பார்க்கும் வசதி.
+- **`ReinspectionActionPanel` (`reinspection_action_panel.dart`):**
+  - "Compare with Previous Evidence", "Accept Corrected Work", மற்றும் "Flag Issue" ஆகிய மூன்று செயல்களுக்கான நேர்த்தியான பொத்தான்கள்.
+  - பார்வையிடும் போதே புதிய பதிப்பு வெளியிடப்பட்டால் (`isStale`), முடிவெடுப்பதைத் தடுத்து "Refresh to Latest Revision" என்ற எச்சரிக்கைப் பட்டை.
+- **`ReturnedCorrectionCard` (`returned_correction_card.dart`):**
+  - PM மேற்பார்வையாளரிடம் குறைபாட்டைத் திரும்ப அனுப்பியிருந்தால் (Declined / Returned UX Scenario B), உரிமையாளர் தவறாக ஏற்காமல் இருக்க Amber நிற எச்சரிக்கை அட்டை.
+- **`RevisionNotificationCard` (`revision_notification_card.dart`):**
+  - புதிய திருத்தங்கள் வெளியிடப்பட்டால் ஆரஞ்சு நிற Unread புள்ளி, Milestone/Task தலைப்பு, மற்றும் நேர முத்திரை.
+  - தட்டினால் நேரடியாக குறிப்பிட்ட பணிக்கு அழைத்துச் செல்லும் Navigation handler.
+- **`WorkspaceNotificationsScreen` (`workspace_notifications_screen.dart` — `OWN-SCR-032`):**
+  - `/workspace/:projectId/notifications` வழியில் இயங்கும் அர்ப்பணிக்கப்பட்ட அறிவிப்புத் திரை.
+  - `All` மற்றும் `Unread Only` வடிகட்டி சிப்புகள் (Filter chips) மற்றும் "Mark All as Read" வசதி.
+
+### 2. Riverpod State & Concurrency Security Architecture
+- **`IWorkspaceRepository` & `MockWorkspaceRepository`:**
+  - `getTaskRectificationHistory`, `getTaskEvidenceRevisions`, `getRevisionNotifications`, `markNotificationAsRead`, `reinspectTaskWork`, `simulatePmRepublishRevision`, `simulatePmReturnedCorrection` ஆகிய 7 புதிய முறைகள்.
+  - **409 ConflictException:** காலாவதியான பதிப்புகளில் (Stale versions) உரிமையாளர் முடிவெடுப்பதைத் தடுக்கும் Optimistic locking guard.
+  - **Duplicate Accept Idempotency:** ஏற்கனவே ஏற்கப்பட்ட பணியை மீண்டும் ஏற்க முற்பட்டால் தவறான வரலாறு உருவாகாமல் தடுக்கும் Idempotent guard.
+  - **Defect Note Validation:** வெற்று அல்லது இடைவெளி மட்டுமே கொண்ட defect குறிப்புகளுக்கு `ArgumentError` தடுப்பு.
+  - **Project Boundary Security:** அனுமதியற்ற திட்ட அணுகலுக்கு `403 ForbiddenException`.
+- **`workspace_providers.dart`:**
+  - `TaskQueryKey` கொண்டு `taskRectificationHistoryProvider` மற்றும் `taskEvidenceRevisionsProvider` family providers.
+  - `revisionNotificationsProvider` மற்றும் `unreadRevisionNotificationsCountProvider`.
+  - `WorkspaceInspectionNotifier`-ல் `reinspectTask` மற்றும் `markNotificationRead` செயல்கள் மற்றும் dependent providers auto-invalidation.
+
+### 3. Automated Verification & Testing Evidence
+- **`flutter analyze`:** **0 errors, 0 warnings, 0 issues (Clean Analysis)**.
+- **Workspace Feature Tests (`test/features/workspace/`):** **73/73 passed (100%)**:
+  - `reinspection_and_rectification_test.dart`: 9/9 passed.
+  - `reinspection_providers_test.dart`: 6/6 passed.
+  - `reinspection_widget_test.dart`: 6/6 passed.
+  - `mock_workspace_repository_test.dart`: 16/16 passed.
+  - `workspace_providers_test.dart`: 9/9 passed.
+  - `workspace_shell_widget_test.dart`: 11/11 passed.
+  - `milestone_detail_widget_test.dart`: 6/6 passed.
+  - `owner_progress_tab_widget_test.dart`: 2/2 passed.
+  - `active_project_fixture_test.dart`: 4/4 passed.
+  - `active_project_test.dart`: 4/4 passed.
+- **Full Project Test Suite (`flutter test`):** **179/179 passed (100%)** across all application modules.
+
+### 4. Dev5 Foundation Integrity (100% Zero-Touch)
+- `pubspec.yaml`, `lib/app/`, `lib/core/`, `lib/shared/theme/`, மற்றும் `app_router.dart` ஆகிய எந்த Dev5 கோப்புகளும் மாற்றப்படவில்லை.
 
 ---
 
