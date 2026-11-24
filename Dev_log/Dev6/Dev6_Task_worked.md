@@ -11,7 +11,52 @@
 | **M5-09** — Owner Progress Feed, Photos, Milestone Inspection, Accept and Flag Issue UI | **COMPLETED / MERGED** | `dev6` (PR #7 into `develop` `0c0ef2e`, Jira `BZSTD-78` Done) | Dev5 Foundation / Mock Workspace Repo | **103/103 Tests Passed (100%)** & 49/49 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-019 Progress Tab, OWN-SCR-020 Milestone Detail, ModernPhotoViewerModal (0.9x-4.0x zoom), AiVisualMilestoneCard (advisory disclaimer), Accept Task confirmation, Flag Issue bottom sheet with defect note validation, Gated Milestone Quality Sign-Off, Private/unpublished draft shielding |
 | **M5-10** — Issue Reinspection, Rectification History, Published Revision Notifications & Read-State Tracking | **COMPLETED / MERGED** | `dev6` (PR #10 into `develop` `ae3531b`, Commit `ff09c4c`) | Dev5 Foundation / Mock Workspace Repo | **200/200 Tests Passed (100%)** & **77/77 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | RectificationHistoryEntry & RectificationEventType, PublishedEvidenceRevision, PublishedRevisionNotification, 409 ConflictException on stale revision decisions, duplicate accept idempotency, non-empty defect note validation, private draft shielding, RectificationTimelineWidget, EvidenceRevisionComparisonModal (ModernPhotoViewerModal 0.9x-4.0x zoom), ReinspectionActionPanel, ReturnedCorrectionCard (PM return rework), RevisionNotificationCard, WorkspaceNotificationsScreen (OWN-SCR-032) |
 | **M6-07** — Owner Approved Document Revision View, Preview & Acknowledgment UI | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **245/245 Tests Passed (100%)** & **122/122 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-021 Documents Tab, OWN-SCR-022 Document Detail Screen, ModernDocumentViewerModal (genuine asset rendering 0.8x-4.0x zoom, honest unsupported DWG and vector PDF messaging, neutral sample label, genuine file download write & path verification), DocumentCard, Category filter chips (All, Architectural, Structural, MEP, Lab Reports, Contracts), exact published revision acknowledgment, 409 ConflictException reload CTA dialog on stale revisions, duplicate acknowledgment idempotency, technical clarification sheet comments, private PM draft shielding (`publishedToOwner == false`) and draft revisions hidden, Dev5 Change Request logged |
-| **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **Upcoming (M6)** | `feature/m6-owner-finance` | Dev2 Finance/Claims APIs | Not Run | OWN-SCR-023..024, 3-part claim breakdown, Record-only external payment proof |
+| **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **282/282 Tests Passed (100%)** & **159/159 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-023 Finance Tab, OWN-SCR-024 Milestone Claim Detail Screen, FinancialUtils integer minor units LKR exact decimal roundtrip, 3-category cost architecture (Base, Variation, Unforeseen), Claim Approval & Mandatory-reason Rejection, External Bank Remittance Form F13 with slip attachment selection/preview, separate Payment Sent vs PM Verified Receipt Reconciliation Status, duplicate reference guard, private drafts shielded |
+
+---
+
+## 📢 M6-11 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. Prototype Match & UI Architecture (`lib/features/workspace/presentation/`)
+Project Owner Prototype (`05_ui_ux/prototypes/flutter-owner-ui`) மற்றும் UI/UX Handover (`OWN-SCR-023`, `OWN-SCR-024`) ஆகியவற்றிற்கு 100% நேர்த்தியாக presentation components கட்டமைக்கப்பட்டது:
+- **`FinanceTabView` (`finance_tab_view.dart` — `OWN-SCR-023`):**
+  - Project Workspace Tab 3-ல் அமைந்த முழுமையான Finance & Claims View.
+  - **Executive Financial Control Hero Card:** Gradient card (`0xFF0F172A` to `0xFF1E293B`) showcasing Total Authorized Budget (LKR 36,000,000.00), Baseline Contract badge (`Baseline: LKR 34,500,000.00`), Paid to Contractor (`LKR 12,000,000.00`), Remaining Committed Balance (`LKR 24,000,000.00`), Linear Progress indicator (`33.3% Disbursed across Milestones`), மற்றும் In-Transit Amount badge (`LKR 2,500,000.00 in Transit`).
+  - **Cost Classification Architecture (3-Category Audit):**
+    - 1. Planned Base Scope Cost (`LKR 16,700,000.00`)
+    - 2. Approved Scope Variations (`+ LKR 500,000.00`)
+    - 3. Unforeseen / Site Extra Costs (`+ LKR 300,000.00`)
+    - Cumulative Extra Costs Tracked summary pill (`LKR 800,000.00`).
+  - **Payment Claims Queue & Filter Chips:**
+    - Filter chips (`All`, `Paid`, `In Transit`, `Pending`).
+    - Claim Cards with status color chips (`SUBMITTED`, `APPROVED`, `REJECTED`, `PAYMENT SENT`, `RECONCILED`), extra cost pill, submitted date, and arrow icon leading to `MilestoneClaimDetailScreen`.
+  - **Recent External Remittances Ledger:**
+    - Reference numbers (`TXN-9018241`, `TXN-8842101`), amounts in LKR, payment methods, and status badges (`Reconciled` vs `Awaiting PM Verification`).
+- **`MilestoneClaimDetailScreen` (`milestone_claim_detail_screen.dart` — `OWN-SCR-024`):**
+  - Dedicated screen accessible via `/project/:projectId/finance/claim/:claimId` and `/workspace/:projectId/finance/claims/:claimId`.
+  - **Claim Summary Card:** Milestone title, status badge, contractor name, submitted date, large claim amount payable, supporting document link.
+  - **3-Category Cost Classification Deep-Dive:** Itemized Planned Base, Variation Extra, and Unforeseen Site Contingency breakdown with Tracked Justification Reason card.
+  - **Decision Actions:**
+    - `Approve Milestone Claim` button -> confirmation dialog -> approves claim with optimistic version locking.
+    - `Reject Claim / Request Clarification` button -> dialog enforcing mandatory non-empty rejection reason.
+  - **External Bank Transfer Recording (Form F13):**
+    - Bottom sheet modal supporting partial payments, amount entry, payment method dropdown, bank transfer reference number, transfer date picker, and bank slip attachment picker/preview/removal flow.
+    - Explicit disclaimer notice: *"Notice: This action records an external bank transfer you have already made. It does not transfer funds or confirm bank receipt. Verified progress updates only after contractor bank reconciliation."*
+  - **Reconciliation Status Card & Audit Trail:**
+    - Approved Claim Amount, Owner Marked Sent, Contractor Acknowledged.
+    - Three-stage audit trail timeline: Owner recorded payment sent -> Contractor receipt acknowledgment -> Reconciled in project ledger.
+    - Status Banners: Amber `Awaiting Contractor Receipt Confirmation` banner when in transit; Green `Payment Reconciled & Cleared` banner with official receipt number when verified.
+
+### 2. Clean Architecture, Precision Math & Security Rules
+- **Exact Minor Units Math (`FinancialUtils`):**
+  - Strict conversion between exact decimal strings (`"12500.75"`) and integer minor units (`1250075`) with sub-cent half-up rounding and thousands formatting. Zero floating-point drift during calculations.
+- **Proof != Payment Invariant:**
+  - Recording external payment sent transitions claim to `paidSent` and adds to in-transit total. It strictly does **not** increment verified paid total until PM confirms bank credit.
+- **Contractor Draft Shielding:**
+  - Contractor-private draft claims (`claim-draft-06`) are strictly filtered and shielded from Owner visibility.
+- **Optimistic Concurrency & Idempotency:**
+  - Claim approvals and rejections check optimistic lock `version` (throws `ConflictException` on mismatch).
+  - Duplicate transfer reference numbers are blocked (throws `ConflictException`).
 
 ---
 
