@@ -9,8 +9,79 @@
 | **M4-07** — Owner Active Project Portfolio/Detail, WBS/Milestone Summary, Progress and Notice Cards | **COMPLETED / UNIT_VERIFIED** | `dev6` (Commit `fbb80e2`, Jira `BZSTD-65`) | Dev5 Foundation (`1cc86d0`) / Mock Workspace Repo | **80/80 Tests Passed (100%)** & 26/26 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-018 Overview Dashboard, DualProgressCard (42% reported vs 35% accepted), FinancialKpiCard (integer minor units), CurrentStageCard, WbsMilestonesSection (OWN-SCR-019), ProjectNoticesSection (OWN-SCR-025), QuickActionsGrid, ActiveProjectCard (OWN-SCR-009), Riverpod 3.x NotifierProvider filters |
 | **M4-10** — Real Authenticated Owner Overview against Authorized Planning/Progress Projection | **Up Next / Ready** | `dev6` | Dev2 Active Project REST APIs (contracts) | Pending Dev2 Endpoints | Joint Dev2 + Dev6 task: Bind IWorkspaceRepository to Dio REST client with JWT Bearer auth |
 | **M5-09** — Owner Progress Feed, Photos, Milestone Inspection, Accept and Flag Issue UI | **COMPLETED / MERGED** | `dev6` (PR #7 into `develop` `0c0ef2e`, Jira `BZSTD-78` Done) | Dev5 Foundation / Mock Workspace Repo | **103/103 Tests Passed (100%)** & 49/49 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-019 Progress Tab, OWN-SCR-020 Milestone Detail, ModernPhotoViewerModal (0.9x-4.0x zoom), AiVisualMilestoneCard (advisory disclaimer), Accept Task confirmation, Flag Issue bottom sheet with defect note validation, Gated Milestone Quality Sign-Off, Private/unpublished draft shielding |
-| **M5-10** — Issue Reinspection, Rectification History, Published Revision Notifications & Read-State Tracking | **COMPLETED / UNIT_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **179/179 Tests Passed (100%)** & **73/73 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | RectificationHistoryEntry & RectificationEventType, PublishedEvidenceRevision, PublishedRevisionNotification, 409 ConflictException on stale revision decisions, duplicate accept idempotency, non-empty defect note validation, private draft shielding, RectificationTimelineWidget, EvidenceRevisionComparisonModal (ModernPhotoViewerModal 0.9x-4.0x zoom), ReinspectionActionPanel, ReturnedCorrectionCard (PM return rework), RevisionNotificationCard, WorkspaceNotificationsScreen (OWN-SCR-032) |
+| **M5-10** — Issue Reinspection, Rectification History, Published Revision Notifications & Read-State Tracking | **COMPLETED / MERGED** | `dev6` (PR #10 into `develop` `ae3531b`, Commit `ff09c4c`) | Dev5 Foundation / Mock Workspace Repo | **200/200 Tests Passed (100%)** & **77/77 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | RectificationHistoryEntry & RectificationEventType, PublishedEvidenceRevision, PublishedRevisionNotification, 409 ConflictException on stale revision decisions, duplicate accept idempotency, non-empty defect note validation, private draft shielding, RectificationTimelineWidget, EvidenceRevisionComparisonModal (ModernPhotoViewerModal 0.9x-4.0x zoom), ReinspectionActionPanel, ReturnedCorrectionCard (PM return rework), RevisionNotificationCard, WorkspaceNotificationsScreen (OWN-SCR-032) |
+| **M6-07** — Owner Approved Document Revision View, Preview & Acknowledgment UI | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **245/245 Tests Passed (100%)** & **122/122 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-021 Documents Tab, OWN-SCR-022 Document Detail Screen, ModernDocumentViewerModal (genuine asset rendering 0.8x-4.0x zoom, honest unsupported DWG and vector PDF messaging, neutral sample label, genuine file download write & path verification), DocumentCard, Category filter chips (All, Architectural, Structural, MEP, Lab Reports, Contracts), exact published revision acknowledgment, 409 ConflictException reload CTA dialog on stale revisions, duplicate acknowledgment idempotency, technical clarification sheet comments, private PM draft shielding (`publishedToOwner == false`) and draft revisions hidden, Dev5 Change Request logged |
 | **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **Upcoming (M6)** | `feature/m6-owner-finance` | Dev2 Finance/Claims APIs | Not Run | OWN-SCR-023..024, 3-part claim breakdown, Record-only external payment proof |
+
+---
+
+## 📢 M6-07 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. Prototype Match & UI Architecture (`lib/features/workspace/presentation/`)
+Project Owner Prototype (`05_ui_ux/prototypes/flutter-owner-ui`) மற்றும் UI/UX Handover (`OWN-SCR-021`, `OWN-SCR-022`) ஆகியவற்றிற்கு 100% நேர்த்தியாக presentation components கட்டமைக்கப்பட்டது:
+- **`DocumentsTabView` (`documents_tab_view.dart` — `OWN-SCR-021`):**
+  - Project Workspace Tab 2-ல் அமைந்த controlled documents view.
+  - "Published Documents" தலைப்பு மற்றும் official files எண்ணிக்கை பேட்ஜ் (`${allDocs.length} Official Files`).
+  - கிடைமட்ட வகை வடிகட்டி சிப்புகள் (Category chips: `All`, `Architectural`, `Structural`, `MEP`, `Lab Reports`, `Contracts`).
+  - இழுத்து புதுப்பிக்கும் வசதி (`RefreshIndicator`).
+  - தேர்ந்தெடுக்கப்பட்ட பிரிவில் ஆவணங்கள் இல்லாதபோது நேர்த்தியான வெற்று நிலை அறிவிப்பு (`Icons.folder_open_outlined`).
+- **`DocumentDetailScreen` (`document_detail_screen.dart` — `OWN-SCR-022`):**
+  - `/workspace/:projectId/documents/:documentId` மற்றும் நேரடி `/project/:projectId/documents/:documentId` வழிகளில் இயங்கும் பிரத்யேக ஆவண விவரத் திரை.
+  - ஆவணக் குறியீடு (`DWG-STR-101`), வகை, தற்போதைய திருத்தம் (`v2.0`), வெளியிடப்பட்ட தேதி மற்றும் உத்தியோகபூர்வ வெளியீட்டாளர் விவரங்கள்.
+  - "Preview Sheet" மற்றும் "Download" பொத்தான்கள்.
+  - **Revision Acknowledgment Banner:** புதிய திருத்தம் வெளியிடப்பட்டு நிலுவையில் இருக்கும்போது (`requiresAcknowledgment && !isAcknowledged`) Amber எச்சரிக்கைப் பட்டை மற்றும் `Acknowledge Revision vX.Y` பொத்தான்.
+  - **Green Acknowledged Status:** உரிமையாளர் ஏற்றுக்கொண்டவுடன் பச்சை நிற சரிபார்க்கப்பட்ட அடையாளமும் நேர முத்திரையும்.
+  - **Revision History Timeline:** வெளியிடப்பட்ட திருத்தங்களின் முழுமையான வரலாறு:
+    - Current Active திருத்தம் (பச்சை சரிபார்ப்பு ஐகான்)
+    - Superseded திருத்தங்கள் (வரலாற்று ஐகான் மற்றும் குறிப்புகள்)
+    - Withdrawn திருத்தங்கள் (ரத்து ஐகான் மற்றும் காரணம்)
+    - ஒப்பந்ததாரரின் வெளியிடப்படாத வரைவுத் திருத்தங்கள் (Drafts) உரிமையாளரிடம் காட்டப்படாமல் 100% மறைக்கப்பட்டுள்ளது.
+  - **Document Q&A Thread (Technical Sheet Clarification):**
+    - வரைபடக் கேள்விகள் மற்றும் பதில்களுக்கான அர்ப்பணிக்கப்பட்ட உரைத் தொடர்.
+    - உரிமையாளர் கேள்வி கேட்கும் உள்ளீட்டுப் புலம் (`TextField`) மற்றும் அனுப்பும் பொத்தான். வெற்று உரைகளை அனுப்ப முடியாதபடி சரிபார்ப்பு.
+- **`ModernDocumentViewerModal` (`modern_document_viewer_modal.dart`):**
+  - ஊடாடும் வரைபடப் பார்வை மாதிரி (InteractiveViewer with 0.8x to 4.0x zoom).
+  - உண்மையான வரைபடத் தரவு காட்சிப்படுத்தல் (`assets/images/blueprint_bg.jpg`) மற்றும் நடுநிலையான லேபிள் (`Sample Document — Test Data`).
+  - உள்ளமைக்கப்பட்ட செயலியால் நேரடியாகக் காட்ட முடியாத CAD வரைபடங்களுக்கு (`DWG`) நேர்மையான மாற்று அறிவிப்பு ("Preview Not Supported - Please download to view in external CAD viewer").
+  - வெக்டர் PDF ரெண்டரர் இல்லாத ஆவணங்களுக்கு நேர்மையான "PDF Preview Unavailable" வழிகாட்டுதல்.
+  - **உண்மையான கோப்பு பதிவிறக்கம் (Genuine File Download):** சாதனத்தின் தற்காலிக கோப்பகத்தில் (`Directory.systemTemp.path/BuildZync/Downloads`) உண்மையான பைட்டுகளை எழுதி, `existsSync()` மற்றும் `lengthSync() > 0` மூலம் உறுதிசெய்து, கோப்பு சேமிக்கப்பட்ட அசல் பாதையை (`Saved to: <path>`) மிதக்கும் SnackBar மூலம் காண்பிக்கும் வசதி. அனுமதி மறுக்கப்பட்ட கோப்புகளுக்கு (`isDownloadPermitted == false`) நேர்மையான பிழை அறிவிப்பு.
+- **`DocumentCard` (`document_card.dart`):**
+  - ஆரஞ்சு நிற PDF ஐகான், தலைப்பு, திருத்தக் குறிச்சொல் (`v2.0`), வகை, தேதி மற்றும் முன்னோட்ட/பதிவிறக்க பொத்தான்கள்.
+  - உரிமையாளர் ஒப்புதல் நிலுவையில் இருப்பின் "Requires Owner Revision Acknowledgment" எச்சரிக்கை பட்டை.
+
+### 2. Clean Architecture, Domain Models & Concurrency Security
+- **Domain Models (`lib/features/workspace/domain/models/`):**
+  - `ProjectDocument`: ஆவண விவரங்கள், வகை, பதிப்பு நிலைகள், ஒப்புதல் முத்திரைகள், `previewAssetPath`, `previewType`, `fileContentBytes`.
+  - `DocumentRevision`: திருத்த எண், பதிப்பு லேபிள் (`v1.0`, `v2.0`), நிலை (`CurrentPublished`, `Superseded`, `Withdrawn`, `Draft`), வெளியீட்டாளர் குறிப்புகள், `previewAssetPath`, `previewType`, `fileContentBytes`.
+  - `DocumentComment`: கேள்வி/கருத்து, பயனர் பங்கு, நேர முத்திரை.
+- **`IWorkspaceRepository` & `MockWorkspaceRepository`:**
+  - `getProjectDocuments`: ஒப்பந்ததாரரின் தனியார் வரைவுகளை (`publishedToOwner == false`) உரிமையாளரிடமிருந்து விலக்கும் பாதுகாப்பு.
+  - `getDocumentDetail`: அனுமதியற்ற தனியார் வரைவுகளுக்கு `403 ForbiddenException`.
+  - `getDocumentRevisions`: வெளியிடப்படாத வரைவுத் திருத்தங்களை (`rev-01-03-draft`) மறைக்கும் வடிகட்டி.
+  - `acknowledgeDocumentRevision`: **409 ConflictException on Stale Revision:** உரிமையாளர் பழைய திருத்தத்தை ஏற்க முயன்றால் அல்லது ஒப்பந்ததாரர் புதிய திருத்தத்தை வெளியிட்டிருந்தால் மோதலைத் தடுத்து "Refresh Document" வழிகாட்டுதல்.
+  - **Duplicate Acknowledgment Idempotency:** ஏற்கனவே ஏற்கப்பட்ட அதே திருத்தத்திற்கு மீண்டும் அழைத்தால் பிழையின்றி பாதுகாத்தல்.
+  - `downloadDocumentRevision`: உரிமம் (`isDownloadPermitted`) மற்றும் ரத்து நிலை (`Withdrawn`) சரிபார்க்கப்பட்டு, உண்மையான கோப்பு பைட்டுகளைச் சேமித்து பாதையை வழங்கும் செயல்முறை.
+  - `submitDocumentComment`: வெற்று கருத்துகளைத் தடுத்து ஆவண ஒப்புதல் நிலையைப் பாதிக்காமல் கருத்துகளைச் சேர்க்கும் வசதி.
+  - `simulatePmPublishNewRevision` மற்றும் `simulatePmWithdrawRevision`: தானியங்கி சோதனை மற்றும் உருவகப்படுத்துதல் முறைகள்.
+- **Riverpod State Management (`workspace_providers.dart`):**
+  - `projectDocumentsProvider(DocumentFilterQueryKey)`
+  - `documentDetailProvider(DocumentQueryKey)`
+  - `documentRevisionsProvider(DocumentQueryKey)`
+  - `documentCommentsProvider(DocumentQueryKey)`
+  - `workspaceDocumentCategoryFilterProvider`
+  - `WorkspaceDocumentActionNotifier` (`acknowledgeRevision`, `submitComment`, `downloadDocument`) மற்றும் dependent providers auto-invalidation.
+- **Dev5 Coordination:**
+  - `buildzync-second-brain/Dev_log/Dev5/Dev5_Change_Request.md`-ல் `path_provider` மற்றும் வெக்டர் PDF viewer பேக்கேஜிற்கான உத்தியோகபூர்வ Change Request பதிவு செய்யப்பட்டது.
+
+### 3. Automated Verification & Testing Evidence
+- **`flutter analyze --no-pub`:** **0 errors, 0 warnings, 0 issues (100% Clean Analysis)**.
+- **M6-07 Dedicated Test Suites:** **45/45 tests passed (100%)**:
+  - `document_repository_test.dart`: **20/20** passed (Private draft shielding, category filtering, exact-revision ack, stale 409 conflict, duplicate ack idempotency, comment submission & validation, genuine file write & byte matching, download restriction 403, withdrawn download rejection 409, PM simulation).
+  - `document_providers_test.dart`: **11/11** passed (Family providers, category filter state, action notifier, conflict detection, genuine download success, forbidden download handling).
+  - `documents_tab_widget_test.dart`: **6/6** passed (OWN-SCR-021 headers, official file count, category filtering chips, preview modal trigger, unsupported DWG format fallback).
+  - `document_detail_widget_test.dart`: **8/8** passed (OWN-SCR-022 metadata, preview button, acknowledgment button interaction, green verified banner, revision history hidden drafts, genuine download trigger & path SnackBar, comment thread submit, 409 conflict dialog).
+- **Workspace Feature Test Suite Total:** **122/122 passed (100%)**.
+- **Full Flutter Application Test Suite:** **245/245 passed (100%)** with zero regression.
 
 ---
 
