@@ -12,6 +12,59 @@
 | **M5-10** — Issue Reinspection, Rectification History, Published Revision Notifications & Read-State Tracking | **COMPLETED / MERGED** | `dev6` (PR #10 into `develop` `ae3531b`, Commit `ff09c4c`) | Dev5 Foundation / Mock Workspace Repo | **200/200 Tests Passed (100%)** & **77/77 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | RectificationHistoryEntry & RectificationEventType, PublishedEvidenceRevision, PublishedRevisionNotification, 409 ConflictException on stale revision decisions, duplicate accept idempotency, non-empty defect note validation, private draft shielding, RectificationTimelineWidget, EvidenceRevisionComparisonModal (ModernPhotoViewerModal 0.9x-4.0x zoom), ReinspectionActionPanel, ReturnedCorrectionCard (PM return rework), RevisionNotificationCard, WorkspaceNotificationsScreen (OWN-SCR-032) |
 | **M6-07** — Owner Approved Document Revision View, Preview & Acknowledgment UI | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **245/245 Tests Passed (100%)** & **122/122 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-021 Documents Tab, OWN-SCR-022 Document Detail Screen, ModernDocumentViewerModal (genuine asset rendering 0.8x-4.0x zoom, honest unsupported DWG and vector PDF messaging, neutral sample label, genuine file download write & path verification), DocumentCard, Category filter chips (All, Architectural, Structural, MEP, Lab Reports, Contracts), exact published revision acknowledgment, 409 ConflictException reload CTA dialog on stale revisions, duplicate acknowledgment idempotency, technical clarification sheet comments, private PM draft shielding (`publishedToOwner == false`) and draft revisions hidden, Dev5 Change Request logged |
 | **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **282/282 Tests Passed (100%)** & **159/159 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-023 Finance Tab, OWN-SCR-024 Milestone Claim Detail Screen, FinancialUtils integer minor units LKR exact decimal roundtrip, 3-category cost architecture (Base, Variation, Unforeseen), Claim Approval & Mandatory-reason Rejection, External Bank Remittance Form F13 with slip attachment selection/preview, separate Payment Sent vs PM Verified Receipt Reconciliation Status, duplicate reference guard, private drafts shielded |
+| **M6-14** — Owner Variation Review, Approve/Reject/Return & Contract Impact Summary | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **339/339 Tests Passed (100%)** & **193/193 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete implementation and testing of OWN-SCR-028 (Scope Variations List) and OWN-SCR-029 (Variation Detail & Contract Impact Decision). Strict at-most-once contract baseline mutation (`appliedToContract: true`), exact-version optimistic concurrency guard (`409 ConflictException`), mandatory non-empty rejection justification, clarification/return note workflow, Owner cancellation/withdrawal UI, Form F14 scope change proposal modal, resulting contract impact projection (Baseline + Approved Prior + Proposed = Projected Sum), integer minor units signed LKR arithmetic, private contractor draft shielding, zero analyzer issues. |
+
+---
+
+## 📢 M6-14 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. Prototype Match & UI Architecture (`lib/features/workspace/presentation/`)
+BuildZync Owner Prototype (`flutter-owner-ui`) மற்றும் UI/UX Handover (`OWN-SCR-028`, `OWN-SCR-029`) ஆகியவற்றிற்கு 100% துல்லியமாக presentation components கட்டமைக்கப்பட்டது:
+- **`VariationListScreen` (`variation_list_screen.dart` — `OWN-SCR-028`):**
+  - Header: 'Scope Variations' title, 'Change Requests' badge, and `+ Request Scope Change` (`New Request`) action button.
+  - Filter chips row: `All`, `Pending Decision`, `In Review`, `Approved`, `Rejected`.
+  - Variation cards matching prototype styling: Ref number (`VAR-001`), initiator badge (`Owner Request` vs `Contractor Proposal`), status pill, description, signed cost impact (`+ LKR 450,000.00` / `- LKR 200,000.00`), and schedule adjustment (`+5 calendar days`).
+  - Form F14 Modal Bottom Sheet: Affected Work Item / Trade (`*`), Scope Change Title (`*`), Proposed Change Description (`*`), Reason for Request (`*`), optional estimated cost & days. Validation rejects empty fields and dispatches `submitScopeChangeRequest`.
+- **`VariationDetailScreen` (`variation_detail_screen.dart` — `OWN-SCR-029`):**
+  - Dedicated screen accessible via `/project/:projectId/actions/variations/:variationId` and `/workspace/:projectId/actions/variations/:variationId`.
+  - **Proposal Summary Card:** Ref number, title, trade, date, version pill (`Ver. 1`), description, justification reason, supporting specification attachment.
+  - **Scope Comparison Panel:** Original Agreed Scope card (muted styling with lock icon) vs Proposed Revised Scope card (light blue border with edit icon).
+  - **Contractor Impact Assessment Card:** Assessed cost impact (bold, color-coded), schedule adjustment (`± calendar days`), and contractor assessment notes.
+  - **Resulting Contract Impact Summary Card:**
+    - Original Contract Baseline (`LKR 34,500,000.00`)
+    - Approved Prior Variations (`+ LKR 500,000.00`)
+    - Current Approved Contract (`LKR 35,000,000.00`)
+    - This Variation (`+ LKR 450,000.00` or `- LKR 200,000.00`)
+    - Projected Total Sum if Approved (`LKR 35,450,000.00`)
+    - Timeline Impact (`180 calendar days -> 185 calendar days`)
+  - **Legal Invariant Banner:** Shield banner enforcing that unapproved variations never alter active baseline.
+  - **Decision Actions:**
+    - `Approve Variation & Update Baseline`: Exact-version confirmation dialog showing cost, days, and projected total.
+    - `Reject Variation Proposal`: Dialog requiring mandatory non-empty justification.
+    - `Request Clarification / Return Note`: Dialog allowing Owner to submit questions back to PM.
+    - `Withdraw Proposal`: Confirmation dialog for cancelling eligible open Owner requests.
+    - Historical status banners for approved, rejected, and withdrawn variations.
+- **Actions Workspace Tab Wiring (`project_workspace_shell.dart`):**
+  - Tab 4 (`_buildActionsTab`) Variation Requests action card wired with `onTap` to navigate to `/project/:projectId/actions/variations`.
+
+### 2. Clean Architecture, Precision Math & Security Rules
+- **At-Most-Once Baseline Adjustment:** Only formal Owner approval mutates `appliedToContract` to `true`. Replay or duplicate approvals throw `StateError`. Approved amount increments `_approvedVariations` exactly once.
+- **Exact-Version Optimistic Concurrency:** Decisions target the exact contractor-assessed version. Version mismatches throw `ConflictException`.
+- **Integer Minor Units Arithmetic:** Signed 64-bit integer minor units (LKR cents) precision math via `FinancialUtils.formatSignedLkr`.
+- **Contractor Draft Shielding:** Internal contractor draft variations (`var-draft-*` or `VAR-DRAFT`) strictly shielded from Owner queries.
+
+### 3. Automated Test Verification
+- **`variation_money_and_impact_test.dart`:** 5/5 Passed (signed minor units, client savings, projected total, entity getters).
+- **`variation_repository_test.dart`:** 9/9 Passed (draft shielding, status filtering, exact-version concurrency, mandatory rejection reason, at-most-once baseline update, withdrawal rules).
+- **`variation_providers_test.dart`:** 8/8 Passed (Riverpod FutureProvider resolution, filter state notifier, filtered variations, detail/impact providers, action notifier mutations, error state on 409 conflict, cascading cache invalidation).
+- **`variation_list_widget_test.dart`:** 4/4 Passed (`OWN-SCR-028` UI rendering, filter chip toggles, Form F14 modal bottom sheet validation, successful scope change proposal submission).
+- **`variation_detail_widget_test.dart`:** 5/5 Passed (`OWN-SCR-029` UI rendering, scope comparison, impact summary, approve confirmation dialog flow, reject dialog with mandatory reason validation, clarification flow, withdraw open request flow).
+- **Total M6-14 Dedicated Tests:** 34/34 Passed (100%).
+- **Full Workspace Regression Suite:** 193/193 Passed (100%).
+- **Full Application Test Suite:** 339/339 Passed (100%).
+- **Flutter Analyzer:** 0 issues found!
+
+---
 
 ---
 
