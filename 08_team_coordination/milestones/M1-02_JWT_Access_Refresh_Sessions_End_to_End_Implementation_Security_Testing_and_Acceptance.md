@@ -11,6 +11,7 @@
 | Documentation branch | `docs/m1-02-jwt-sessions` |
 | Backend HEAD at initial M1-02 verification | `73220e7cb6d40e94bd7db7cc3fe8b083628380ad`; subsequent atomic-rotation commit is `cf249aa4745ac44410cfd4c0dc517a506f1c171d` |
 | Status | User-approved D01–D10 design; gated JWT primitives implemented and offline verified; API/schema/live integration/formal review remain pending |
+| Status | Partial infrastructure and rule tests; production issuance and integration blocked by OPEN_POLICY |
 | Formal approval | No M1-02 owner sign-off, PR or merge recorded |
 
 ## 2. Executive Summary
@@ -18,6 +19,7 @@
 The repository already contains the canonical `AuthSession` model and EF mapping, refresh rotation rules, an internal test-only JWT harness, a fail-closed production session boundary, and foundational account/MFA policy tests. This task adds an EF refresh-session workspace with a conditional transactional rotation operation. The rules now require the workspace to consume the old token and save its replacement atomically; the race test synchronizes inside the in-memory workspace rather than wrapping the whole rule call in a test lock. Tests also assert that the generated refresh credential is random-looking and only its SHA-256 digest is stored by the rule fixture.
 
 D01–D10 were user-approved in the project conversation on 2026-11-25 for technical implementation and contract review. That approval does not publish the provisional API schemas, provide production key storage, authorize deployment, or constitute formal security/owner sign-off. Gated RS256 issuance and opt-in bearer validation primitives are now implemented and test-host verified; the production issuance gate remains false and Program.cs remains unwired. See §32 for current evidence and open gates.
+The current approved contract leaves access/refresh lifetimes, token transport, refresh reuse response, and key/signing policy unresolved. There is no production JWT issuer, JWT bearer middleware, session API route, or wired M1-01 session issuance. Production session issuance remains disabled. No PostgreSQL database test was run. Therefore this work provides verified rule behavior and an EF persistence adapter, not a production-ready or formally accepted session feature.
 
 ## 3. Official M1-02 Requirements
 
@@ -65,6 +67,11 @@ A gated `BuildZyncAccessTokenIssuer` and testable RS256 token factory now implem
 ## 8. JWT Validation
 
 An opt-in `AddBuildZyncJwtBearerAuthentication` extension now applies strict RS256, `kid`, issuer, audience, lifetime, token-type and required-claim validation. Its test host verifies per-request active account/session-family checks and rejects inactive state, Admin without signed MFA assurance, malformed tokens, and Google-issued tokens. The extension is not wired in `Program.cs`; production middleware and routes remain disabled pending publication/deployment gates. See §32.
+No production BuildZync JWT issuance service exists. `HarnessAccessTokenIssuer` is internal and is solely test support; its test values do not freeze claim names, lifetimes, signing algorithm, key source, key rotation or transport for production. `SessionProductionGate.IssuanceApproved` is false. The exact signing/key strategy, lifetime, issuer/audience deployment values, session/device limits and token claim set require contract-owner decision before production issuance.
+
+## 8. JWT Validation
+
+`Program.cs` does not configure JWT bearer authentication, `AddJwtBearer`, or protected endpoint policies. Consequently there is no production access-token validator or session/account check on authenticated API requests. Google ID tokens are verified by the separate M1-01 provider flow; they are not BuildZync API access tokens.
 
 The internal harness exercises signature, issuer, audience, expiry, token version, revocation and blocked-account checks using deterministic RSA keys. It is not an API middleware or production-validation proof.
 
@@ -113,6 +120,7 @@ M1-04 owns onboarding ticket redemption, account/organisation persistence and el
 ## 18. Configuration and Key Management
 
 Production session issuance remains disabled. The user-approved signing policy is RS256 with RSA >=3072 bits, required `kid`, managed private-key storage, annual routine rotation, immediate compromise rotation and bounded public-key overlap. Code validates issuer and actual RSA key type/size and supports resolving current validation keys by `kid`, but no managed provider, production issuer value, deployment secret/key configuration or rotation operation exists in this repository. Never use test keys in production. No secrets were read or added.
+Production session issuance is disabled. There are no production signing keys or token lifetimes to report. Do not use test harness keys in production. Required decisions are: approved signing algorithm and key source/rotation, issuer/audience, access and refresh lifetimes, absolute-session limits, refresh reuse response, and client transport (bearer body/header versus secure cookie/CSRF). No secrets were read or added.
 
 ## 19. Security Architecture
 
@@ -124,6 +132,7 @@ Production session issuance remains disabled. The user-approved signing policy i
 | Suspended/deactivated account | Blocked account state rejected; current rule revokes family | Rule test passed |
 | Version mismatch | Token version compared and family revoked | Rule test passed; current user token-version lookup not wired |
 | Malformed/invalid BuildZync JWT | Opt-in strict RS256 bearer validator; still not wired in Program.cs | Test-host positive/negative validation tests passed; production API not activated |
+| Malformed/invalid BuildZync JWT | Internal harness validates test tokens | No production bearer middleware |
 | Admin MFA bypass | Unconfigured session/MFA boundary denies | Existing application tests pass |
 | Cross-tenant authority | Deny-by-default permission hook | Existing tests; no live session-backed resource authorization |
 
@@ -184,6 +193,16 @@ At the original atomic-rotation checkpoint, no migration, DbContext, model snaps
 4. The refresh EF adapter compiles, but no live PostgreSQL session atomicity/rollback/concurrency test ran. The retained M0-04 acceptance database was not used.
 5. Trusted token subject/session-family resolution and live account/family checks exist as opt-in primitives, but the actor/role/tenant mapping and session-family limits/immutable absolute expiry need approved schema/identity mapping work. No migration was created.
 6. M1-01 existing-account session handoff, M1-03 Admin MFA provider integration, and M1-04 completed-onboarding integration are pending.
+At the backend M1-02 implementation checkpoint, no migration, DbContext, model snapshot, API endpoint, token issuer, or frontend change was made. A later cross-application review is recorded in §31.
+
+## 26. Known Issues and Blockers
+
+1. CR-DEV1-03 is open: token lifetime, transport, signing/key management, rotation/reuse response and session-limit policy require owner approval.
+2. No production JWT issuer or JWT bearer middleware is configured; issuance gate stays closed.
+3. No refresh/logout/session-management HTTP API is implemented; v2.4 descriptions are untyped design entries.
+4. The refresh EF adapter compiles, but no live PostgreSQL atomicity/rollback/concurrency test ran.
+5. The production `IBuildZyncSessionBoundary` remains `UnconfiguredSessionBoundary`; exact actor/account values are not yet resolved from trusted server state.
+6. M1-01 existing-account session handoff, M1-03 Admin MFA, and M1-04 completed onboarding integration are pending.
 7. No formal review, merge, PR or acceptance evidence exists.
 
 ## 27. M1-02 Acceptance Matrix
@@ -197,6 +216,13 @@ At the original atomic-rotation checkpoint, no migration, DbContext, model snaps
 | Refresh reuse policy | Rule revokes affected family on detected replay | M1Foundation tests | No route | No live PostgreSQL session test | PARTIAL — implementation rule; DB/API unverified |
 | Logout/revocation | Family rule and EF workspace update | Unit test | No endpoint | Not run | PARTIAL |
 | Account/session enforcement on authenticated APIs | Opt-in middleware resolves active account and session family; tenant/role mapping is not wired | BuildZyncAccessTokenTests | Test-host active/revoked/Admin checks | No live API/DB | PARTIAL — production middleware not wired |
+| Access-token issuance/validation | Test harness only; production boundary closed | Harness tests | None | N/A | BLOCKED_BY_POLICY |
+| Secure refresh generation and hash rule | Application generates 32 random bytes and hashes at rest | M1Foundation tests | None | No persisted test | PARTIAL |
+| Atomic refresh rotation | EF transaction and conditional consume implemented | Fake atomic race test | None | Not run | PARTIAL |
+| Expiration, account state and version checks | Rule implementation | M1Foundation tests | None | Not run | PARTIAL |
+| Refresh reuse policy | Current rules revoke family after detected replay | Unit test only; policy open | None | Not run | BLOCKED_BY_POLICY |
+| Logout/revocation | Family rule and EF workspace update | Unit test | No endpoint | Not run | PARTIAL |
+| Account/tenant enforcement on authenticated APIs | Deny-by-default primitives only; no bearer middleware | Existing boundary tests | None | None | NOT_VERIFIED |
 | API routes and DTOs | Design-register entries only, untyped | None | None | N/A | BLOCKED_BY_CONTRACT |
 | M1-01/M1-03/M1-04 handoffs | Abstractions and boundaries exist; no session issuance | Boundary tests | None | None | PARTIAL |
 
@@ -214,6 +240,7 @@ The reusable technical types are `ActorContext`, `IBuildZyncSessionBoundary`, `S
 ## 29. Final Technical Verdict
 
 **M1-02 PARTIALLY VERIFIED — ADDITIONAL APPROVALS AND INTEGRATION PENDING.** User-approved D01–D10 token policy is implemented in gated signer/validator primitives and verified by offline/test-host tests. Production issuance remains disabled; a managed signing provider, immutable family-expiry/session-limit schema governance, typed API publication, Program wiring, Google/Admin/onboarding integrations, and authorized PostgreSQL evidence remain outstanding.
+**M1-02 PARTIALLY VERIFIED — APPROVAL OR INTEGRATION PENDING.** Refresh rules, the EF transaction adapter and offline concurrency behavior are implemented and build verified. Production access JWT issuance, bearer validation, session APIs, trusted authenticated actor resolution, approved policy values, PostgreSQL persistence/concurrency evidence, and M1-01/M1-03/M1-04 integration remain outstanding.
 
 ## 30. Git Delivery and Formal Review
 
@@ -222,6 +249,9 @@ The backend atomic-rotation implementation is committed as `cf249aa4745ac44410cf
 ## 31. Cross-Application Authentication Review (2026-11-25; historical snapshot before D01–D10 confirmation)
 
 At the time of this cross-application snapshot, D01–D10 had not yet been approved. It did not enable `SessionProductionGate` or claim live authentication. The later user approval and implementation are recorded in §32. Two fail-closed client corrections were made; production session APIs and client integration remain blocked by policy and backend implementation gaps.
+## 31. Cross-Application Authentication Review (2026-11-25)
+
+This follow-up inspected the current local application repositories. It did not approve CR-DEV1-03 D01–D10, enable `SessionProductionGate`, or claim live authentication. Two fail-closed client corrections were made; production session APIs and client integration remain blocked by policy and backend implementation gaps.
 
 | Application | Verified current implementation | Backend/API mismatch | Safe change in this review |
 |---|---|---|---|
@@ -237,6 +267,7 @@ At the time of this cross-application snapshot, D01–D10 had not yet been appro
 - The Owner Flutter fail-closed response parser now requires `expiresAt`; the v2.4 untyped session response does not freeze that field. Treat it as a client integration precondition under review, not an approved DTO change; the API owner must approve this field or an equivalent expiry representation before enabling the client flow.
 - **D10 Admin MFA remains contractually mandatory, but integration remains pending.** Admin UI separates credential and MFA steps and blocks navigation without a returned MFA-verified context. Backend must independently verify MFA and issue no privileged session before completion. CR-DEV1-04 still owns MFA channel/recovery decisions.
 - At that earlier checkpoint, no safe changes were made to token duration, storage transport, refresh replay response, Admin MFA policy, session limits, or API DTOs; the subsequent user-approved selections and remaining gates are recorded in §32.
+- No safe changes were made to token duration, storage transport, refresh replay response, Admin MFA policy, session limits, or API DTOs. Those decisions remain PROPOSED/OPEN pending owner approval.
 
 ### Cross-application tests and limitations
 
