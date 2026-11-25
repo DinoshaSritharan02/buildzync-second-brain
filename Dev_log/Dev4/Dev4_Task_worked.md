@@ -5,6 +5,11 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
+| **CON-SCR-013** — Contractor Staff Management & Site Supervisor Access Governance (`CON-SCR-013`) | **COMPLETED** | `dev4` | Dev2 M4-03 / M4-09 Staff & Supervisor Scope Contracts | **670/670 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Fixed blank `/contractor/staff` route via `STAFF_ROUTES`. Full prototype fidelity matching `CON-SCR-013` ("Site Staff & Team Access"). Built reusable `ConfirmModalComponent` with mandatory reason validation ($\ge 5$ chars). Built `StaffService` with Angular Signals. Implemented `CON-UC-025` (Register Supervisor with single-use activation invitation, NO plaintext passwords, password setup note), `CON-UC-026` (Inspect assigned sites, resend invitation protected against active accounts), `CON-UC-027` (Audited project access revocation preserving unrelated project assignments), Project & Gate Access Matrix (`Attest Authorized` vs `Read Only`), and 403 Forbidden for Site Supervisor / non-PM roles. |
+| **M8-02** — Contractor Handover Package Assembly, Completion Evidence, Owner Return/Correction & Publication UI (`CON-SCR-024`) | **COMPLETED** | `dev4` | Dev2 M8-01 Package Backend & Dev6 M8-03 Owner Review (contracts) | **630/630 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Digital Handover & Closeout Workspace (`CON-SCR-024`), 4 Executive KPI Cards (Version, Checklist Progress, Warranties, As-Built Drawings), Prototype-Exact Returned Reason Danger Banner (`ho.returnReason`), "Start Package Correction" CTA (v1.0 -> v2.0 Draft), Missing Required Items Blocking Alerts, Categorized Closeout Checklist (`Drawings`, `Statutory`, `Warranties`, `Manuals`, `Signoffs`), Stamped As-Built Drawings Register with Discipline Badges, Manufacturer Warranty Certificates Register with Coverage Durations, Construction Completion Evidence & Rectification Sign-offs, Exact-Version Publish to Owner Modal with Mandatory Confirmation Checkbox, Immutable Version History Timeline (v1.0 -> v2.0), Role-Scoped Security (Site Supervisor Read-Only with Zero Commercial Data), Project Completion Invariant (Frontend NEVER directly mutates Project to COMPLETED; Dev2 M8-04 gate) |
+| **M6-17** — Contractor PM Project Chat & Role-Scoped Notification Inbox (`CON-SCR-017` & `CON-SCR-015`) | **COMPLETED** | `dev4` | Dev2 Chat/Notification APIs & Dev6 Owner Flutter (contracts) | **590/590 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Slide-over Project Chat Drawer (`CON-SCR-017`), Strict Channel Isolation (OwnerContractor PM-only vs InternalTeam), Trilingual Reading & Inline Translation Preview (Original, EN, தமிழ், සිංහල), Authoritative Original Message Preservation, AI Formalize EN / Translate EN with Human Review (No Auto-Send Invariant), Voice Draft Simulation (`Stop & Capture`), Notifications Center (`CON-SCR-015` at `/contractor/notifications`), Role-Scoped Notification Inbox (Contractor PM vs Site Supervisor), Shell Topbar Drawer Bell Integration, Mark All Read & Individual Read, RBAC Protected Deep Links (Zero Commercial Exposure for Supervisor) |
+| **M6-13** — Contractor Variation Cost/Schedule Preparation, Version Submission & Accepted-Baseline View (`CON-SCR-023`) | **COMPLETED** | `dev4` | Dev2 Variation Lifecycle APIs (contracts) | **542/542 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Scope Variations Workspace (`CON-SCR-023`), 4 Executive Baseline Ribbon Cards, Invariant Safeguard Alert (No auto-apply on proposal), Two-Column Layout (`bz-grid-2`), Propose Variation Form with Cost/Schedule/Engineering Justification, Draft vs Submitted Separation, Formal Submission Confirmation Modal with Acknowledgement, Owner-Initiated Variation Assessment, Returned Variation Revision Flow (v1 -> v2), Variation Register with Status Badges, Accepted-Baseline View (Once-Only Application), Version Audit Timeline Modal, Strict Contractor PM Permissions |
+| **M6-10** — PM Claims, External Incoming Transfer Verification, Payment Status & Exception UI (`CON-SCR-021`) | **COMPLETED** | `dev4` | Dev2 Finance & Claim APIs (contracts) | **499/499 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor PM Finance & Claims Workspace (`CON-SCR-021`), 4 Executive KPI Cards, 4 Accounting Sub-Tabs (`stages`, `claims`, `history`, `expenses`), 3-Category Cost Breakdown (Base, Variation, Unforeseen), Accrued Salary Pool Draw, Active Claims Pipeline, Owner Remittance Inspector, PM-Only Bank Credit Verification Modal, Receipt Generator (`REC-2026-XXX`), Partial Payment & Remaining Balance Tracking, Discrepancy & Dispute Notes Modal, Chronological Owner Receipt Ledger, Site Expenses Logger, In-App Money Transfer Prohibition Safeguard, Zero Commercial Access for Supervisor/Engineer |
 | **M6-06** — Contractor Document Library, Drawing Revisions, Publication Approval & Attachment Errors (`CON-SCR-022`, `CON-SCR-030` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Document Storage & Review APIs (contracts) | **433/433 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Contractor Document Library (`CON-SCR-022`), 4 KPI Cards, Discipline Filter Pills (`ALL`, `Architectural`, `Structural`, `MEP`, `QS / BOQ`, `Contracts`), File Format & 25 MB Size Validation, Immutable Revision Timeline, Technical Check Gate, PM Publication Confirmation Modal, Withdrawal Workflow with Reason, Revision Inspector & Clarification Thread, Supervisor Read-Only Technical Drawings (`CON-SCR-030`), Zero Commercial Data Redaction, Strict Role Controls |
 | **M6-03** — PM Procurement Request/PO/Receiving Exception UI & Supervisor Actual Receipt Screen (`CON-SCR-020` & `CON-SCR-030`) | **COMPLETED** | `dev4` | Dev2 Material/Procurement APIs (contracts) | **390/390 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Materials & Procurement Tab (`CON-SCR-020`), 4 Pipeline Navigation Pills, 5 KPI Summary Cards, PO Generation Drawer with minor-unit safe money formatting, Supervisor Gate Receipts Workspace (`CON-SCR-030`), Physical GRN Attestation, Mandatory Delivery Note # & Photo Uploads, Discrepancy Flagging & Resolution Modal, Zero Commercial Data omission for supervisor views, Site Engineer write-guarding |
 | **M5-08** — Supervisor Task Evidence/Completion Forms & Published State Indications (`CON-SCR-028` & `CON-SCR-027`) | **COMPLETED** | `dev4` | Dev2 Task & Execution APIs (contracts) | **291/291 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Task Evidence & Completion Modal, Mandatory 1–4 Photo Uploads (5 MB max), Completion Notes, Resilient Retries, Supervisor Reported Complete vs PM Awaiting Review vs PM Published vs Owner Accepted State Separation, Returned-for-Correction UI with PM rework directives and revision increment (v2), Evidence History Timeline, Zero Commercial Figures, Site Engineer write-guarding |
@@ -13,6 +18,341 @@
 | **M4-06** — Restricted Supervisor Workspace, Assigned Site Selector & Field Tasks UI (`CON-SCR-025` to `CON-SCR-028`) | **COMPLETED** | `dev4` | Dev2/Dev3 Shell & Role Guards | **125/125 Tests Passed (100%)** & Clean Production Build (0 Warnings / 0 Errors) | Field Command Dashboard (`CON-SCR-025`), Assigned Sites Selector (`CON-SCR-026`), Scoped Project Workspace with 4 Action Cards & 6 Operational Tabs (`CON-SCR-027`), Field Tasks & Blocker Escalation (`CON-SCR-028`), 403 Unassigned Scope Guard, Zero Commercial Privacy Guarantee |
 | **M4-05** — PM WBS Milestone & Task Management Full UI (`CON-SCR-018`) | **COMPLETED** | `dev4` | Dev2 Active Project APIs (contracts) | **61/61 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | 2-Column WBS Baseline timeline, PM Child Task Assignment, Photo Evidence Lightbox, Linked Rectification Workflow, AI Visual Pre-Check Box |
 | **M0-12** — Active PM & Site Supervisor Feature Routes & Components Scaffold | **COMPLETED** | `dev4` | Dev3 Shell & Foundation | **49/49 Tests Passed (100%)** & Clean Build (0 Errors / 0 Warnings) | Portfolio (`CON-SCR-011`), Workspace Shell & 7 Tabs (`CON-SCR-017`–`CON-SCR-024`), Supervisor Role Guard |
+
+---
+
+## 📢 Contractor Staff Management & Site Supervisor Access Governance (CON-SCR-013)
+
+### 1. Blank Screen Root Cause & Diagnostic Fix
+- **Root Cause:** In `src/app/features/staff/staff.routes.ts`, `STAFF_ROUTES` was defined as `export const STAFF_ROUTES: Routes = [];`. When the user navigated to `/contractor/staff`, Angular resolved no route component inside the `<router-outlet>`, resulting in a completely blank main-content canvas while the shared shell header and sidebar rendered.
+- **Architectural Fix:** Mounted `StaffManagementComponent` at route `path: ''` inside `STAFF_ROUTES`.
+
+### 2. Prototype Fidelity & Screen Layout (CON-SCR-013)
+- **Top Header & Prototype Alignment:**
+  - Prototype Title: `Site Staff & Team Access`
+  - Prototype Subtitle: `Register site supervisors, generate login credentials, and control which construction sites they can access.`
+  - CTA Button: `+ Register Site Supervisor` (opens slide-over registration drawer).
+- **Table 1: Registered Site Supervisors (CON-UC-025, CON-UC-026):**
+  - Columns: `Supervisor Name & Contact`, `Assigned Sites`, `Account Status`, `Actions`.
+  - Supervisor Avatar chip with 2-letter uppercase initials, full name, email, and phone.
+  - Assigned projects rendered as distinct `.project-pill` badges with active status indicator.
+  - Account status badges: `Active & Password Set` (green), `Pending First Login (Invite)` (amber), `Invite Expired` (gray), `Access Revoked` (red).
+  - Resend Invitation action button with guard against already active accounts.
+- **Table 2: Project & Gate Access Matrix (CON-UC-026, CON-UC-027):**
+  - Columns: `Project`, `Site Supervisor`, `Operational Scope & Preset`, `Gate Access & Attestation`, `Status`, `Action`.
+  - Operational Scope Presets (`Full Site Supervisor`, `Structural & Finishes`, `MEP & Finishes`, `Quality & Snagging`) with corresponding permitted modules.
+  - Gate Goods Attestation badge (`Attest Authorized` in green vs `Read Only` in gray).
+  - Audited Revoke Access button triggering confirmation dialog.
+
+### 3. Slide-over Registration Drawer & Secure Invitation Invariants (CON-UC-025)
+- **Drawer Fields:** Full Name, Work Email, Mobile Phone, Operational Scope Preset selection with auto-filled modules, and Project Assignment checkboxes (minimum 1 required).
+- **Security Invariant (NO Plaintext Passwords):**
+  - Unlike insecure prototype simulations that exposed mock passwords (`BzSup#4821`), the production system generates a cryptographically secure, single-use activation token (`inv_sec_...`).
+  - Dispatches an email invitation notice banner stating: *"A secure one-time activation invitation has been dispatched to [email]. Supervisor must activate their account and set a personal password upon first login."*
+  - Badge note explicitly enforces: *"Password setup required on first login"*.
+
+### 4. Audited Project Access Revocation & Scope Preservation (CON-UC-027)
+- **Mandatory Audit Reason:** Uses reusable `ConfirmModalComponent` requiring a non-whitespace justification of at least 5 characters.
+- **Assignment Scope Preservation:** Revoking a supervisor's access from one specific project (e.g. `usr-sup-002` from `proj-active-002`) marks only that project assignment as `Revoked` while preserving their other active project assignments (e.g. `proj-handover-001`). The supervisor's account is NOT deleted.
+
+### 5. Role-Based Access Control (RBAC)
+- **Contractor PM:** Full administrative access to register supervisors, assign projects, resend invitations, and revoke access.
+- **Site Supervisor / Site Engineer / Non-PM:** Denied access with a 403 Forbidden alert card: *"Site staff administration and project access governance are restricted to authorized Contractor Project Managers."*
+
+---
+
+## 📢 M8-02 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor Handover Package Assembly, Completion Evidence, Owner Return/Correction & Publication UI — CON-SCR-024)
+
+### 1. Digital Handover & Closeout Workspace (`CON-SCR-024`)
+- **Route / Location:** Accessible at `/contractor/projects/:projectId?tab=quality` embedded inside `ProjectWorkspaceComponent`.
+- **Top Header & Prototype Alignment:**
+  - Prototype Title: `Digital Handover & Closeout`
+  - Subtitle: `Closeout checklist, as-built drawings, warranties, and formal Owner acceptance package.`
+  - Package Version Switcher: Allows seamless navigation between historical revisions (`v1.0 [Returned]`) and current working revision (`v2.0 [Draft]`).
+  - Action Controls:
+    - `Publish Handover to Owner` CTA button (Contractor PM only, active when all readiness criteria are met).
+    - `Simulate Owner` button for local testing / QA verification of Owner review and return-for-correction flows.
+
+### 2. Executive KPI Ribbon & Metric Cards
+- **4 Real-Time Operational KPI Cards:**
+  1. **Handover Package:** Displays current version (e.g. `v2.0`), status badge (`Draft`, `Submitted`, `ReturnedForCompletion`, `Acknowledged`, `Completed`), and revision mode (`Active Working Revision` vs `Historical Audit Record`).
+  2. **Closeout Checklist:** Displays completed vs total checklist items (e.g. `6 / 6`), percentage badge with visual progress bar (`100%`), and required items progress (`Required: 5 / 5`).
+  3. **Warranty Certificates:** Displays total manufacturer warranty documents attached (e.g. `2 Documents`).
+  4. **As-Built Drawing Sets:** Displays published and stamped technical drawing count (e.g. `3 Published`).
+
+### 3. Owner Return Reason Danger Banner & Package Correction Workflow (Prototype Fidelity)
+- **Danger Alert Banner:** Directly matches approved prototype (`ho.returnReason`):
+  `Returned Reason: {{ ho.returnReason }}`
+  - Includes returned date and Owner name attribution (`Returned by Dr. Priyantha Silva on 19 Nov 2026`).
+- **"Start Package Correction" CTA:**
+  - Appears for Contractor PM when viewing a returned package (`ReturnedForCompletion`).
+  - Implements immutable versioning: `v1.0` is permanently locked in historical audit status (`isCurrentVersion: false`).
+  - Spawns a new revision `v2.0` in `Draft` status (`isCurrentVersion: true`), copying over existing checklist items, warranties, and drawings so the PM can add missing items without losing work.
+
+### 4. Closeout Readiness & Missing Required Items Blocking UI
+- **Readiness Invariant Enforcement:**
+  - Validates:
+    1. All required checklist items completed (`isRequired && !isCompleted`).
+    2. At least 1 manufacturer warranty certificate attached.
+    3. At least 1 approved as-built drawing attached.
+    4. Zero unresolved completion rectifications.
+- **Blocking Alert Banner:**
+  - If any required item is missing, renders warning banner:
+    `Publish Blocked — X missing requirement(s) before Owner publication:`
+    Lists every blocking item specifically (e.g. `Required Checklist: MEP Electrical and Plumbing Schematics`).
+  - Disables the "Publish Handover to Owner" button with tooltip until all requirements are satisfied.
+
+### 5. Categorized Closeout Checklist Register
+- **Category Filter Pills:** `All Categories`, `Drawings`, `Statutory Clearance`, `Warranties`, `Manuals`, `Signoffs`.
+- **Checklist Item Row Details:**
+  - Interactive checkbox for PM in Draft mode; read-only for Site Supervisor and locked states.
+  - Title, description, category tag, requirement badge (`REQUIRED` / `OPTIONAL`).
+  - Completed status with actor attribution and timestamp: `✓ Completed by Kasun Perera on 21 Nov 2026, 09:30`.
+  - Linked document reference badge with one-click document preview trigger.
+
+### 6. As-Built Drawing Sets & Warranty Certificates Registers
+- **As-Built Drawings Table:**
+  - Drawing number, title, discipline badge (`Architectural`, `Structural`, `MEP`), revision tag, published date, status (`AS_BUILT_FINAL`), document filename.
+  - PM actions in Draft mode: "Attach As-Built Drawing" modal and drawing removal.
+  - Document Preview: opens preview dialog with verified file metadata.
+- **Manufacturer Warranty Certificates Table:**
+  - Certificate title, provider/applicator company, duration badge (e.g. `10 Years`), issue date, expiry date, file reference.
+  - PM actions in Draft mode: "Add Warranty Certificate" modal and warranty removal.
+
+### 7. Exact-Version Publish to Owner Modal (OWN-SCR-031 Boundary)
+- **Mandatory Confirmation Gate:**
+  - Modal displays summary of all package assets: exact version, checklist count (100%), warranty count, and as-built drawing count.
+  - Mandatory Certification Checkbox: *"I formally certify that all statutory clearance certificates, municipal COC, chartered engineer compliance reports, manufacturer warranties, and as-built drawings included in this package are technically verified, complete, and authentic."*
+  - Optional PM Submission Notes textarea.
+  - Publish button is disabled until checkbox is checked.
+  - Upon submission, transitions status to `Submitted`, sets `submissionDate` and `submittedByName`, and renders info banner: `Awaiting Owner formal acceptance via Mobile App.`
+
+### 8. Immutable Version History Audit Trail & Completion Boundary Invariant
+- **Version History Timeline:**
+  - Chronological list of all package revisions (`v1.0`, `v2.0`).
+  - Shows creation dates, publication dates, return reasons, and owner acknowledgments.
+  - Allows clicking "View Revision v1.0" to inspect read-only historical states with notice: `Historical Revision v1.0: This package version is immutable for audit purposes.`
+- **Strict Invariant: Owner Acknowledged ≠ Automatic Project Completed:**
+  - When Owner acknowledges package, status transitions to `Acknowledged` with owner sign-off details.
+  - Prominent banner explicitly informs: *"Authoritative project completion is governed by Dev2 M8-04 closeout validation."*
+  - The frontend NEVER directly mutates the project status to `COMPLETED`.
+
+### 9. Role-Scoped Permissions & Zero Commercial Privacy
+- **Contractor PM:** Full access to manage checklist items, attach warranties and as-built drawings, start package corrections, and publish handover packages to the Owner.
+- **Site Supervisor / Engineer:** Strict read-only access. Checkboxes are disabled, publication buttons and attachment buttons are hidden. Zero commercial data exposed.
+
+---
+
+## 📢 M6-17 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor PM Project Chat & Role-Scoped Notification Inbox — CON-SCR-017 & CON-SCR-015)
+
+### 1. Slide-over Project Communication Drawer (`CON-SCR-017`)
+- **Location:** Embedded in `ProjectWorkspaceComponent` (`/contractor/projects/:projectId`), accessible via top header "Project Chat" CTA button with unread message pill.
+- **Drawer Architecture & Dimensions:**
+  - 460px width (max 92vw responsive), right fixed slide-over with dark backdrop overlay.
+  - Header with orange-tinted chat icon, "Project Communication" title, project title / ID, and close button.
+  - Keyboard accessible: Enter sends message, Shift+Enter inserts newline, Escape closes drawer.
+- **Strict Channel Isolation (`OwnerContractor` vs `InternalTeam`):**
+  - **`OwnerContractor` Channel:** Restricted exclusively to Contractor PM and Project Owner. Site Supervisors and Engineers are strictly forbidden from viewing or participating (Zero Commercial / Direct Client dialogue boundary).
+  - **`InternalTeam` Channel:** Internal site team coordination channel between Contractor PM, Site Supervisor, and Site Engineer (Project Owner excluded).
+  - Site Supervisor viewing the project workspace only sees the `InternalTeam` channel; `OwnerContractor` tab is completely hidden and guarded.
+
+### 2. Trilingual Reading & Inline Translation Preview (Core Invariant)
+- **Trilingual Language Selector:** "Read in: `Original` / `EN` / `தமிழ்` / `සිංහල`" pill buttons in the channel info bar.
+- **Authoritative Original Message Preservation:**
+  - Changing the reading language dynamically renders an inline translation preview block (`border-left: 2px solid #4338CA`, background `#EEF2FF`, color `#3730A3`).
+  - The sender's original raw text (`Original`) is always preserved as the permanent, authoritative project record.
+  - Translation previews never modify the underlying message record or trigger auto-send.
+
+### 3. AI Formalize EN & Translate EN (Human Review Safeguard)
+- **Controls:**
+  - `OwnerContractor` Channel: "Formalize EN" converts informal notes into professional, contract-safe executive English suitable for the client.
+  - `InternalTeam` Channel: "Translate EN" standardizes Tamil/Sinhala site notes into English.
+- **Human Review Safeguard (Strict Invariant):**
+  - Clicking "Formalize EN" or "Translate EN" ONLY updates the composer draft text for review.
+  - It NEVER sends the message automatically. The user must review, optionally edit, and explicitly click "Send" (or press Enter).
+- **Voice Draft Integration:**
+  - "Voice" / "Stop & Capture" button toggles recording state with visual indicator (`#DC2626`).
+  - Stopping capture converts voice recording into draft text for PM review.
+
+### 4. Contractor Notifications Center (`CON-SCR-015`)
+- **Route:** `/contractor/notifications` (via `ContractorNotificationsComponent`)
+- **Header & Action Bar:**
+  - Title: "Notifications Center" with active unread counter badge.
+  - "Mark All Read" action button (marks all role-scoped notifications as read).
+- **Role Scope Notice Banner:**
+  - Contractor PM: "Contractor PM Commercial & Site Operations Inbox".
+  - Site Supervisor: "Site Supervisor Feed · Zero Commercial / Financial Alerts".
+- **Category Filter Pills:**
+  - Dynamically role-scoped: Supervisor sees `ALL`, `SiteOperations`, `Drawings`, `Chat`, `System`. Commercial categories (`Finance`, `Variations`, `Tenders`) are completely hidden.
+  - PM sees full portfolio: `ALL`, `Finance`, `Variations`, `Tenders`, `SiteOperations`, `Drawings`, `Chat`, `System`.
+- **Notification Feed Cards:**
+  - Category badge, timestamp/relative time, title, message summary, and unread indicator dot.
+  - Unread notifications highlighted with orange left border (`4px solid var(--bz-orange)`).
+  - "Open &rarr;" action button marks individual notification as read and securely routes to the target screen.
+
+### 5. Secure Context-Aware Deep Link Routing & Shell Integration
+- **RBAC-Safe Deep Link Resolution (`resolveNotificationRoute`):**
+  - Prevents unauthorized navigation: if a Site Supervisor clicks a notification originating from a commercial context, they are sanitized and redirected to `/supervisor/sites/:id?tab=tasks` instead of finance/variations.
+  - Contractor PMs route directly to deep target query tabs (`?tab=finance`, `?tab=variations`, etc.).
+- **ContractorShell Synchronization:**
+  - Topbar bell icon dynamically reflects `unreadCount()` from `CommunicationService`.
+  - Slide-over notifications drawer displays real-time role-filtered alerts with quick "Mark All Read" and "Open Related Screen".
+  - Link to "Open Full Notifications Center &rarr;" navigates directly to `/contractor/notifications`.
+
+### 6. Supervisor Directives Compatibility (`CON-SCR-030` & `CON-SCR-027`)
+- Tab 6 ("Site-to-PM Directives") in `SupervisorProjectWorkspaceComponent` is wired directly to `CommunicationService`.
+- Sending a field directive from the site posts directly to `InternalTeam` channel, making it immediately visible to the PM in the Project Chat Drawer.
+
+---
+
+## 📢 M6-13 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor Variation Cost/Schedule Preparation, Version Submission & Accepted-Baseline View — CON-SCR-023)
+
+### 1. Contractor PM Scope Variations Workspace (`CON-SCR-023`)
+- **Route:** `/contractor/projects/:projectId?tab=variations` (via `VariationsDecisionsTabComponent`)
+- **Command Header & 4 Executive Baseline Ribbon Cards:**
+  - `ORIGINAL BASELINE`: `LKR 14,100,000` (180 Days · Target: 15 Dec 2026).
+  - `APPROVED VARIATIONS`: `+LKR 300,000` (`1 Applied Once` badge · +5 Days approved schedule extension).
+  - `REVISED CONTRACT VALUE`: `LKR 14,400,000` (`Live Baseline` badge · 185 Days · Rev Target: 20 Dec 2026).
+  - `PENDING OWNER DECISIONS`: `2 Proposals` (`1 In Draft · Not Visible to Owner`).
+- **Contract & Baseline Governance Invariant Banner:**
+  - Prominent alert stating: *"Submitting a variation creates a formal proposal for Project Owner mobile authorization. Proposals do NOT automatically update the contract value or schedule baseline. A variation adjusts project commercial baselines once and only once upon formal Project Owner sign-off."*
+- **Two-Column Responsive Layout (`bz-grid-2`):**
+  - Left Card: `Propose Contractor Variation` (Composer).
+  - Right Card: `Project Variations & Owner Decisions` (Register).
+
+### 2. Propose Contractor Variation Composer & Draft Workflows
+- **Form Fields matching Prototype:**
+  - `varTitle`: Work Item / Variation Title (required, whitespace-only blocked).
+  - `varCategory`: Scope Reason / Category (`ClientUpgrade`, `SiteCondition`, `DesignOmission`, `RegulatoryCompliance`, `ValueEngineering`).
+  - `varCost`: Cost Impact in LKR (required, supports zero, positive, or approved savings).
+  - `varDays`: Schedule Impact in Days (required, valid integer days).
+  - `varNotes`: Reason & Assessment Note / Engineering Justification & Breakdown.
+  - Related Milestone / Stage selector (`ms-001`, `ms-002`, `ms-general`).
+  - Supporting Document / Drawing reference.
+  - Optional Structured Cost Breakdown toggle (Materials, Labour, Machinery, Preliminaries).
+- **Draft vs Submitted Status Separation (Core Invariant):**
+  - "Save as Draft": Saves proposal as private contractor draft (`status: 'Draft'`).
+  - Drafts NEVER modify contract value or schedule duration and are strictly hidden from Owner.
+  - Supports editing existing drafts (`editingVariationId`) and discarding drafts.
+
+### 3. Formal Versioned Submission & Invariant Confirmation Modal
+- **Primary Submission Trigger:** "Submit Variation for Owner Approval".
+- **Confirmation Modal Safeguard:**
+  - Displays Variation title, exact proposed version (`v1` or `v2`), proposed cost delta (`+LKR X`), proposed schedule impact (`+Y Days`), justification summary.
+  - Explicit Invariant Warning: *"Submitting this variation requests formal Project Owner authorization on the Mobile App. It does NOT automatically approve the variation, modify the contract baseline, or amend project dates."*
+  - Mandatory confirmation checkbox: *"I confirm this variation scope and impact assessment is finalized for Owner authorization."*
+- **Submission Transition:**
+  - Status updates to `Submitted`, stamps `submittedAt`, records `SubmittedForApproval` history event.
+  - **CRITICAL INVARIANT:** `appliedToBaseline` remains `false`. Baseline is untouched upon submission.
+
+### 4. Owner-Initiated Variation Assessment & Returned Rework Flow (v1 -> v2)
+- **Owner-Initiated Requests:**
+  - Displays "Owner Requested" badge with request date and stated scope.
+  - PM assesses cost impact (LKR) and schedule extension (Days) and submits assessment version.
+- **Returned for Rework Flow:**
+  - Displays Owner's return directive / comments.
+  - "Revise Proposal (v2)" opens Rework Modal.
+  - Requires revised engineering justification notes.
+  - Automatically bumps version to `v2` (immutable versioning).
+
+### 5. Project Variations Register & Accepted-Baseline View
+- **Status Filter Pills:** `ALL`, `Draft`, `Awaiting Owner`, `Approved`, `Returned`, `Rejected`, `Applied to Baseline`.
+- **Card Indicators:**
+  - Status badges: `Draft`, `Submitted`, `Approved`, `Returned`, `Rejected`.
+  - Impact strip: Assessed Cost Impact (LKR) and Schedule Impact (Days).
+  - Baseline Applied Badge: `✓ Baseline Applied: Yes (Once)` vs `Baseline Applied: Pending Approval`.
+- **Once-Only Baseline Application:**
+  - Approved variations are recorded as applied once.
+  - Authoritative calculation prevents duplicate addition on reload, refetch, or duplicate events.
+- **Audit History & Timeline Modal:**
+  - Complete chronological timeline of all events (`DraftCreated`, `DraftUpdated`, `SubmittedForApproval`, `OwnerApproved`, `OwnerRejected`, `OwnerReturned`, `BaselineApplied`) with actor names, roles, timestamps, and authorization references.
+
+### 6. Role Governance & Commercial Isolation
+- **Contractor PM:** Exclusive permission to prepare variations, submit proposals, assess owner requests, and revise proposals.
+- **Site Supervisor & Site Engineer:** Strictly forbidden from accessing the Scope Variations tab or commercial cost impact figures (Zero Commercial Data).
+- **Project Owner:** Owns formal approval/rejection on Mobile App; Contractor PM cannot impersonate Owner decisions.
+
+### 7. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Full Unit Test Suite:** `npm test -- --watch=false` → **542/542 Tests Passed (100%)** across 51 test files.
+- **Dedicated M6-13 Tests:** 42 tests passing (25 tests in `variation.service.spec.ts` + 17 tests in `variations-decisions-tab.spec.ts`).
+- **Workspace Navigation Tests:** 7 tests passing in `project-workspace.spec.ts`.
+- **TypeScript Strict Compilation:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Bundle generated cleanly, all styles strictly within 8.00 kB budget; `variations-decisions-tab.scss` = 4.8 kB).
+
+---
+
+## 📢 M6-10 முடிவடைந்த பணிகளின் விரிவான விபரம் (Contractor PM Claims, External Bank Verification, Payment Status & Exception UI — CON-SCR-021)
+
+### 1. Contractor PM Commercial Finance & Claims Workspace (`CON-SCR-021`)
+- **Route:** `/contractor/projects/:projectId?tab=finance` (via `FinanceClaimsTabComponent`)
+- **Command Header & 4 Executive KPI Cards:**
+  - `REVISED CONTRACT VALUE`: `LKR 14,400,000` (Base: `LKR 14,100,000` · Approved Variations: `+LKR 300,000`).
+  - `OWNER CASH VERIFIED`: `LKR 4,400,000` (`3 To Verify` badge · In-Transit: `LKR 3,300,000` · Balance Due: `LKR 10,000,000`).
+  - `ACTUAL COST + ACCRUED`: `LKR 4,776,100` (`34% of Base` · Spent: `LKR 3,310,000` · Accrued: `LKR 1,466,100`).
+  - `PROJECTED NET MARGIN`: `LKR 9,623,900` (`67%` projected margin · Accrued Salary Pool: `4 shifts`).
+- **Payment Invariant Safeguard Banner:**
+  - Prominent alert stating: *"Payment Invariant: BuildZync records external bank transfer verification and receipts only. No automated wallet or in-app money transfer gateway is executed inside the application. PM Verification Authority"*.
+- **4 Accounting Sub-Tabs:**
+  1. `1. Stage Budget & Cost Control` (`stages`): Agreed stage budget vs actual cost burn, agreed stage caps, burn percentages, and 4 cost-category breakdown tiles (Materials, Worker Salaries, Machinery & Plant Hire, Overheads & Misc).
+  2. `2. Pending Claims & Salary Pool` (`claims`): Accrued workforce salary pool batch drawer, issue new owner claim composer, active claims pipeline with filter pills, and remittance inspection/verification controls.
+  3. `3. Owner Payment History` (`history`): Cumulative collection progress bar (% verified), and chronological owner receipt ledger table with PM verification references.
+  4. `4. Machinery & Site Expenses` (`expenses`): Heavy plant rental logs, engine hours/fuel logging, direct site disbursements, and inline expense logger.
+
+### 2. Issue New Owner Claim & Salary Pool Draw Workflows
+- **Accrued Workforce Salary Pool:**
+  - Displays approved muster shifts awaiting disbursement.
+  - Checkbox selection with "Select All Shifts" and "Request Labour Draw from Owner" button.
+  - Automatically composes a dedicated `LabourDraw` claim pre-filled with worker shifts breakdown.
+- **Issue New Owner Claim Composer:**
+  - Target Milestone / Stage selector (`ms-001`, `ms-002`, `General Project Advance`).
+  - Claim Category selector: `MilestoneProgress`, `LabourDraw`, `MaterialsAdvance`, `VariationExtra`, `MachineryExtra`, `RetentionRelease`.
+  - 3-Category Cost Breakdown inputs:
+    - Planned Base (`plannedBaseLkr`)
+    - Variation Extra (`variationExtraLkr`)
+    - Unforeseen Extra (`unforeseenExtraLkr`)
+    - Computed Gross Claim Amount in real-time.
+  - Mandatory Justification textarea enforced when `variationExtraLkr > 0` or `unforeseenExtraLkr > 0`.
+  - Supporting Evidence title input with validation.
+  - Dual actions: "Save as Draft" vs "Submit Claim to Owner".
+
+### 3. External Remittance Inspection, Verification & Receipt Issuance
+- **Owner-Recorded External Payment Inspector:**
+  - Clear label: *"Owner-Recorded External Payment — Awaiting PM Bank Verification"*.
+  - Displays sending bank, transfer reference number, transfer date, and sent amount.
+  - "View Bank Slip" preview action opening bank deposit slip image modal.
+- **PM-Only Bank Credit Verification Modal:**
+  - Gated strictly to Contractor PM role.
+  - Displays Project, Claim ID, Bank Remittance Details, Verified Amount, and Remaining Claim Balance.
+  - Explicit Invariant Warning: *"By verifying, you confirm actual funds have credited the contractor company bank account. An immutable official receipt reference will be generated and issued to the owner."*
+  - Automatically issues synthetic official receipt number formatted as `REC-2026-XXX`.
+  - Updates verified amount and reduces outstanding balance.
+- **Partial Payments & Multi-Remittance Tracking:**
+  - Accumulates multiple remittances under a single claim.
+  - When verified amount $<$ claim amount, claim status transitions to `PartiallyPaid`.
+  - When verified amount $\ge$ claim amount, claim status transitions to `PaidAcknowledged`.
+- **Payment Exceptions & Short Payment Discrepancies:**
+  - Short payment discrepancy alert displayed when Owner sent amount is less than expected milestone amount.
+  - "Flag Discrepancy" action opens Dispute Notes Modal requiring mandatory dispute reason.
+  - Transitions claim to `Disputed` and records discrepancy details on remittance.
+
+### 4. Owner Payment History & Receipt Ledger
+- **Collection Progress Tracker:**
+  - Visual progress bar showing verified collection vs revised contract total.
+  - Summary stats: Verified Received, Awaiting In-Transit, and Outstanding Balance.
+- **Chronological Owner Receipt Ledger Table:**
+  - Columns: Payment Date, Purpose / Description, Type & Stage, Bank & Ref #, Owner Sent, PM Verified, Status Badge, Receipt Document.
+  - "Official Receipt Sheet" preview modal with company header, receipt #, tax breakdown, and PM sign-off stamp.
+
+### 5. Architectural Invariants & Role Governance
+1. **No In-App Money Transfers:** BuildZync does not operate a payment gateway, escrow wallet, or direct debit integration. All financial transactions occur externally via licensed banking channels, and BuildZync acts solely as the verified commercial ledger and documentary audit system.
+2. **Unverified Slips $\ne$ Verified Cash:** Slips uploaded by the Owner (`contractorAcknowledged: false`) never increase `totalVerifiedReceived` or `paidAmountLkr` in project financial metrics until the Contractor PM explicitly verifies actual credit arrival in the bank account.
+3. **PM-Only Commercial Receipt Authority:** Site Supervisors and Site Engineers are strictly barred from creating claims, verifying bank credits, or accessing commercial financial margins. Supervisor views redact 100% of financial figures.
+
+### 6. சோதனைகள் & Build சான்றுகள் (Test & Build Verification)
+- **Full Unit Test Suite:** `npm test -- --watch=false` → **499/499 Tests Passed (100%)** across 49 test files.
+- **Dedicated M6-10 Tests:** 39 tests passing (22 tests in `finance.service.spec.ts` + 17 tests in `finance-claims-tab.spec.ts`).
+- **TypeScript Strict Compilation:** `npx tsc --noEmit` → **0 Errors**.
+- **Production Build:** `npm run build` → **0 Warnings, 0 Errors** (Bundle generated cleanly, all styles strictly within 8.00 kB budget; `finance-claims-tab.scss` 4.5 kB).
 
 ---
 
