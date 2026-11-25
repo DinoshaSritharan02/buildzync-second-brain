@@ -1,4 +1,4 @@
-# BUILDZYNC — Shared API Design & Developer Integration Contract
+﻿# BUILDZYNC — Shared API Design & Developer Integration Contract
 **API Contract Version:** v2.4.0 Final Corrected *Design Handover*  |  **Prepared:** 17 November 2026
 **Source precedence:** Master BRD v2.2; Owner/Contractor/Admin URS v2.2; three corrected UI handovers; Database & ER v3.2; API v2.3 as the preserved route baseline.
 **Engineering status:** Source-reconciled **design** and route inventory; NOT a production certification. OAuth keys/provider settings, signed money/tax rules, full DTO completeness, EF migrations, live runtime tests and deployment sign-off remain OPEN.
@@ -200,7 +200,7 @@ The following is the 271-operation route-level inventory. **Detailed intent, req
 | `POST` | `/v1/auth/owner/register` | `PUBLIC` |
 | `POST` | `/v1/auth/recovery/complete` | `PUBLIC` |
 | `POST` | `/v1/auth/recovery/start` | `PUBLIC` |
-| `POST` | `/v1/auth/session/refresh` | `SESSION` |
+| `POST` | `/v1/auth/session/refresh` | `SESSION` — typed Flutter body or browser cookie refresh; no-store response, gated until issuer configuration |
 | `POST` | `/v1/auth/sign-in` | `PUBLIC` |
 | `POST` | `/v1/auth/sign-out` | `AUTHENTICATED_SCOPED` |
 | `POST` | `/v1/auth/supervisor-invitations/accept` | `PUBLIC` |
@@ -209,8 +209,8 @@ The following is the 271-operation route-level inventory. **Detailed intent, req
 | `POST` | `/v1/me/mfa/confirm` | `AUTHENTICATED_SCOPED` |
 | `POST` | `/v1/me/mfa/enable` | `AUTHENTICATED_SCOPED` |
 | `POST` | `/v1/me/password` | `AUTHENTICATED_SCOPED` |
-| `GET` | `/v1/me/sessions` | `AUTHENTICATED_SCOPED` |
-| `DELETE` | `/v1/me/sessions` | `AUTHENTICATED_SCOPED` |
+| `GET` | `/v1/me/sessions` | `AUTHENTICATED_SCOPED` — validated `sub`/`sid`; safe session metadata only |
+| `DELETE` | `/v1/me/sessions` | `AUTHENTICATED_SCOPED` — revokes other families, preserves current `sid` |
 | `POST` | `/v1/auth/google/attempts` | `PUBLIC` |
 | `POST` | `/v1/auth/google/exchange` | `PUBLIC` |
 | `POST` | `/v1/auth/google/onboarding/complete` | `PUBLIC` |
