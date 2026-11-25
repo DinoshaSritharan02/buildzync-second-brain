@@ -9,7 +9,7 @@
 | Implementation contributor | Dev3 (Sujeepan), acting as Dev1; implementation assisted by Codex |
 | Backend branch | `DEV01-M0-M1` |
 | Documentation branch | `docs/m1-02-jwt-sessions` |
-| Backend HEAD at current verification | `73220e7cb6d40e94bd7db7cc3fe8b083628380ad` before this task's uncommitted changes |
+| Backend HEAD at initial M1-02 verification | `73220e7cb6d40e94bd7db7cc3fe8b083628380ad`; subsequent atomic-rotation commit is `cf249aa4745ac44410cfd4c0dc517a506f1c171d` |
 | Status | Partial infrastructure and rule tests; production issuance and integration blocked by OPEN_POLICY |
 | Formal approval | No M1-02 owner sign-off, PR or merge recorded |
 
@@ -174,7 +174,7 @@ The six full-suite skips are four opt-in M1 OIDC PostgreSQL tests and two opt-in
 - `src/BuildZync.Infrastructure/DependencyInjection/BuildZyncPersistenceRegistration.cs` — registers the refresh workspace with the canonical persistence layer.
 - `tests/BuildZync.Application.Tests/M1FoundationTests.cs` — race test now synchronizes within the fake adapter, plus random-token/hash assertions.
 
-No migration, DbContext, model snapshot, API endpoint, token issuer, or frontend change was made.
+At the backend M1-02 implementation checkpoint, no migration, DbContext, model snapshot, API endpoint, token issuer, or frontend change was made. A later cross-application review is recorded in §31.
 
 ## 26. Known Issues and Blockers
 
@@ -217,4 +217,52 @@ The reusable technical types are `ActorContext`, `IBuildZyncSessionBoundary`, `S
 
 ## 30. Git Delivery and Formal Review
 
-Backend work remains uncommitted on `DEV01-M0-M1`. Documentation is prepared on the isolated `docs/m1-02-jwt-sessions` worktree. No files were staged or committed. Reviewer, approval date, contract decision reference, PR and merge SHA: **PENDING**.
+The backend atomic-rotation implementation is committed as `cf249aa4745ac44410cfd4c0dc517a506f1c171d` on `DEV01-M0-M1`. This cross-application follow-up has separate frontend changes; none were staged or committed. The isolated M1-02 documentation worktree is `docs/m1-02-jwt-sessions`; no M1-02 formal owner approval, PR, or merge is recorded. Reviewer, approval date, contract decision reference, PR and merge SHA: **PENDING**.
+
+## 31. Cross-Application Authentication Review (2026-11-25)
+
+This follow-up inspected the current local application repositories. It did not approve CR-DEV1-03 D01–D10, enable `SessionProductionGate`, or claim live authentication. Two fail-closed client corrections were made; production session APIs and client integration remain blocked by policy and backend implementation gaps.
+
+| Application | Verified current implementation | Backend/API mismatch | Safe change in this review |
+|---|---|---|---|
+| Dev3 Contractor Angular — `buildzync-web-contractor`, branch `dev3`, HEAD `149be98cb0125ede13f919fcd26d9db8f65b9f44`, Angular `^22.1.0` | `src/app/core/auth/auth.service.ts`; dev fixture session in `AuthContextService`; `errorInterceptor` clears local state on protected-route 401. Auth state is in memory. | Production `continueWithGoogle()` previously derived a fake attempt ID and fake ID token from the entered email, rather than using Google proof and the server-issued attempt/state. Login DTO expects `{ok, session}`; API v2.4 session DTO details remain provisional. No refresh/session HTTP flow is wired. | Production `continueWithGoogle()` now returns a non-authenticated configuration error without making an HTTP request. Added `src/app/core/auth/auth.service.spec.ts` to assert no request/session is created. Dev-only fixtures remain dev-gated. |
+| Dev5 Owner Flutter — `buildzync-mobile-flutter`, branch `DEV-03`, HEAD `f04b96d8adac941d11c5e8d5513c11629aa678eb`, package SDK constraint `^3.13.0` | `lib/features/auth/data/auth_repository_impl.dart`; `AuthRemoteDataSource` uses v2.4 Google attempt/exchange, onboarding, refresh, and sign-out path constants. `isMockAuthEnabledProvider` disables fake auth in release builds. | The release repository previously sent `mock_google_id_token_placeholder`. The production storage provider is `InMemorySecureStorageService`, not platform Keychain/Keystore storage. The repository previously fabricated onboarding session identity/token values and local expiry when the response lacked them. No real Google SDK or secure-storage plugin is declared in `pubspec.yaml`; refresh/session endpoints are not implemented by Backend. | `initiateGoogleAuth()` now stops before network calls until a real provider proof adapter exists. Session parsing now requires nonempty user ID and access token plus a parseable future `expiresAt`; onboarding no longer fabricates user/token values. Added `test/auth_repository_impl_test.dart` for no-placeholder request, missing-session rejection, and valid synthetic response handling. |
+| Dev7 Admin Angular — `buildzync-web-admin`, branch `Dev03`, HEAD `fe3448688a2f91869e0ce88482eb86ad4da4b6f4`, Angular `^22.2.0` | `src/app/core/ports/admin-auth.port.ts`, `HttpAdminAuthAdapter`, `AdminSessionService`, `adminMfaGuard`; production provider uses HTTP adapter, development mode uses `MockAdminAuthAdapter`. Admin UI state is memory-only and requires `PlatformAdmin`, `mfaVerified === true`, active account, and unexpired timestamp for route navigation. | Admin login/MFA DTOs are local provisional interfaces. `refreshSession()` sends `{}` and sign-out sends `{}`; these might fit cookie transport but transport is unapproved, and Backend has no session endpoints or bearer middleware. The boolean MFA field is UI state only and cannot authorize Backend requests. | No Admin source changes. Existing route guards remain UX controls; server-side MFA and role checks are still required. |
+| Dev1 Backend — `buildzync-backend-dotnet`, branch `DEV01-M0-M1`, HEAD `cf249aa4745ac44410cfd4c0dc517a506f1c171d` | `AuthSession`, `RefreshSessionRules`, `EfRefreshSessionWorkspace`; atomic refresh rotation commit `cf249aa`. | No production JWT issuer, JWT bearer middleware, session API routes, or OIDC-to-session issuance. `SessionProductionGate.IssuanceApproved` remains `false`. PostgreSQL session rotation is not live verified. | No Backend changes in this cross-app follow-up. |
+
+### Client compatibility and CR-DEV1-03 implications
+
+- **D05 transport remains OPEN.** Flutter code is structured for refresh credentials in JSON and a future secure-storage adapter; both Angular clients have no approved cookie/CSRF behavior wired. The Flutter storage provider must be replaced with a reviewed platform-backed secure implementation before persistent refresh credentials are enabled. No transport was activated in this review.
+- **D09 API remains provisional.** Contractor and Owner clients expect session DTOs containing access/refresh credentials and expiry/profile fields; Admin uses separate challenge/session types. These are not proven compatible with the v2.4 provisional `AuthResult`/`RefreshSessionRequest` payloads. The v2.4 register lists refresh, sign-out, and session-management paths but does not freeze typed schemas. Backend currently has none of those routes.
+- The Owner Flutter fail-closed response parser now requires `expiresAt`; the v2.4 untyped session response does not freeze that field. Treat it as a client integration precondition under review, not an approved DTO change; the API owner must approve this field or an equivalent expiry representation before enabling the client flow.
+- **D10 Admin MFA remains contractually mandatory, but integration remains pending.** Admin UI separates credential and MFA steps and blocks navigation without a returned MFA-verified context. Backend must independently verify MFA and issue no privileged session before completion. CR-DEV1-04 still owns MFA channel/recovery decisions.
+- No safe changes were made to token duration, storage transport, refresh replay response, Admin MFA policy, session limits, or API DTOs. Those decisions remain PROPOSED/OPEN pending owner approval.
+
+### Cross-application tests and limitations
+
+| Command | Result |
+|---|---|
+| Contractor `npm.cmd run test -- --watch=false` | Exit 1. Angular test build is blocked by an existing unrelated `TS1117` duplicate `validators` property in `src/app/features/ai-vault/pages/company-ai-vault/company-ai-vault.ts`; the runner also reports Sass parser and inaccessible source-path errors. The new focused spec did not complete. No unrelated file was changed. |
+| Flutter `flutter test test/auth_repository_impl_test.dart` | Exit 0; 3 passed, 0 failed. These are offline repository tests using synthetic responses, not live Google or Backend verification. |
+| Flutter `flutter analyze` | Not verified: SDK printed `Analyzing buildzync-mobile-flutter...` but produced no result; the run was stopped after remaining unresponsive. |
+| Admin | No source was modified; no Admin test/build rerun was required for the scoped changes. |
+| Backend | No source was modified; the 556-pass/6-skip result in §24 is historical evidence from the M1-02 implementation run, not a new cross-app run. |
+
+**Cross-app status:** fail-closed client changes are implemented; the three new Flutter tests passed, while the Contractor spec did not complete because the app test build is blocked by unrelated errors. Contractor integration, Owner secure storage/Google SDK, Admin backend MFA, real session routes, and PostgreSQL-backed session behavior remain pending. This review does not establish production authentication readiness or M1-02 acceptance.
+
+### Compatibility matrix
+
+| Feature | Backend | Contractor Angular | Owner Flutter | Admin Angular | Required change / status |
+|---|---|---|---|---|---|
+| Google login | M1-01 proof verification exists; exchange returns no BuildZync session. | Dev picker is synthetic; previous production fake proof is now disabled. | Remote attempts exist, but no Google SDK; placeholder proof is now disabled. | Google login is absent, matching the Admin contract. | Real SDK proof and attempt binding are required for Owner/Contractor; do not treat email input as proof. |
+| Trusted identity binding | Verified issuer+subject binding exists in M1-01. | Client does not establish identity authority. | Client must consume backend outcome, not profile/email claims. | Admin identity uses credential/MFA path, not Google. | Backend remains authoritative; client integration pending. |
+| Session issuance | No production issuer; gate remains closed. | Dev-only synthetic session fixtures. | No real session; fail-closed if provider unavailable or response session incomplete. | Mock response in dev; HTTP adapter in production build, but server route is absent. | D01–D10 approval and backend production service required. |
+| Access credential | No production JWT issuer or bearer middleware. | In-memory access-token field; no auth interceptor attaching it to API requests. | Session model stores access token; Dio has no auth/refresh interceptor. | Session context may hold an access token; no bearer interceptor found. | Approve claims/transport, then implement server validation and client request integration. |
+| Refresh rotation | Application rules and EF atomic workspace exist; no route or live DB verification. | No refresh flow. | Sends refresh token in JSON; storage provider is in-memory. | Calls refresh route with `{}`; likely assumes cookie behavior but none is approved. | Freeze D05/D09, implement route, secure mobile storage, single-flight refresh and DB race tests. |
+| Logout | Family revocation rule exists; no HTTP endpoint. | No production session-revocation flow found. | Sends bearer sign-out request and clears local state in `finally`. | Calls sign-out with empty body and clears UI session. | Implement approved endpoint/transport and test access-token invalidation semantics. |
+| Revocation | Refresh family can be revoked; no request-time `sid` validation is wired. | No session list/revoke client flow. | No session list/revoke UI/API flow. | Endpoint constants exist for `/v1/me/sessions`, but no integration was verified. | Agree immediate-vs-expiry behavior; add server checks and client recovery. |
+| Expiry | Refresh rules validate stored expiry; no access JWT validation. | Mock session uses a development-only one-hour timestamp. | Session parser now requires server `expiresAt`; no approved production duration is encoded. | UI checks returned UTC expiry; mock values are development-only. | Approve D01/D02 and freeze expiry DTO representation. |
+| Account suspension | Refresh rule rejects blocked states; no authenticated-request middleware check. | UI session state cannot enforce backend account status. | UI session state cannot enforce backend account status. | Mock/context can display account state; server authority absent. | Server must check current account/session state; clients must clear on safe auth failure. |
+| Admin MFA | Shared interfaces/gates exist; no production MFA/session issuance. | Not applicable. | Not applicable. | Credential→MFA flow and UI guard exist; mock adapter is development-only. | M1-03 must verify MFA server-side; client `mfaVerified` is not authority. |
+| Onboarding | Ticket/onboarding foundations exist; no M1-02 session issuance after completion. | Contractor registration/invitation DTOs are provisional. | Onboarding path exists; malformed/no-session receipts now fail closed. | No Admin onboarding; Admin is separately provisioned. | M1-04 owns registration and eligibility; issue regular session only after trusted server checks. |
+| API request/response compatibility | Refresh/sign-out/session-list routes absent; v2.4 payloads provisional. | Local `{ok, session}` response model. | Expects token/profile/expiry fields; refresh body token. | Local challenge/session interfaces; `{}` refresh/sign-out calls. | D09 typed OpenAPI update and cross-client parity tests required before production integration. |
