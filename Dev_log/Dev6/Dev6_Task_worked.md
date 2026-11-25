@@ -13,6 +13,77 @@
 | **M6-07** — Owner Approved Document Revision View, Preview & Acknowledgment UI | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **245/245 Tests Passed (100%)** & **122/122 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-021 Documents Tab, OWN-SCR-022 Document Detail Screen, ModernDocumentViewerModal (genuine asset rendering 0.8x-4.0x zoom, honest unsupported DWG and vector PDF messaging, neutral sample label, genuine file download write & path verification), DocumentCard, Category filter chips (All, Architectural, Structural, MEP, Lab Reports, Contracts), exact published revision acknowledgment, 409 ConflictException reload CTA dialog on stale revisions, duplicate acknowledgment idempotency, technical clarification sheet comments, private PM draft shielding (`publishedToOwner == false`) and draft revisions hidden, Dev5 Change Request logged |
 | **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **282/282 Tests Passed (100%)** & **159/159 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-023 Finance Tab, OWN-SCR-024 Milestone Claim Detail Screen, FinancialUtils integer minor units LKR exact decimal roundtrip, 3-category cost architecture (Base, Variation, Unforeseen), Claim Approval & Mandatory-reason Rejection, External Bank Remittance Form F13 with slip attachment selection/preview, separate Payment Sent vs PM Verified Receipt Reconciliation Status, duplicate reference guard, private drafts shielded |
 | **M6-14** — Owner Variation Review, Approve/Reject/Return & Contract Impact Summary | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **339/339 Tests Passed (100%)** & **193/193 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete implementation and testing of OWN-SCR-028 (Scope Variations List) and OWN-SCR-029 (Variation Detail & Contract Impact Decision). Strict at-most-once contract baseline mutation (`appliedToContract: true`), exact-version optimistic concurrency guard (`409 ConflictException`), mandatory non-empty rejection justification, clarification/return note workflow, Owner cancellation/withdrawal UI, Form F14 scope change proposal modal, resulting contract impact projection (Baseline + Approved Prior + Proposed = Projected Sum), integer minor units signed LKR arithmetic, private contractor draft shielding, zero analyzer issues. |
+| **M6-18** — Owner Project Chat, Decisions Inbox, Notification Deep Links & Wrong-Project Restrictions | **COMPLETED / UNIT_VERIFIED** | `dev6` (Commit `bbeb4dd`, Jira `BZSTD-101`) | Dev5 Foundation / Mock Workspace Repo | **46/46 Dedicated Tests Passed (100%)** & **239/239 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete authentic implementation, audit, and testing of OWN-SCR-025 (Actions Tab live counters & Notification Bell), OWN-SCR-026 (Owner Decision Centre), OWN-SCR-027 (Finish Decision Detail w/ 2–4 curated finish options, photo viewer modal, exact-version concurrency, mandatory rejection reason, standard material spec, and Form F13 advance bank remittance proof), OWN-SCR-030 (Project Messages w/ Lead PM context, pre-agreement dual confirmation lock, trilingual language filter bar Sinhala/Tamil/English, Form F18 voice notes sheet, AI draft polish, attachments, and idempotency retry), OWN-SCR-032 (Notification Centre w/ category tabs and deep-link routing), and AccessDeniedScreen (wrong-project security denial guard screen). |
+
+---
+
+## 📢 M6-18 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. Prototype Match & UI Architecture (`lib/features/workspace/presentation/`)
+BuildZync Owner Prototype (`05_ui_ux/prototypes/flutter-owner-ui`) மற்றும் UI/UX Handover (`OWN-SCR-025`, `OWN-SCR-026`, `OWN-SCR-027`, `OWN-SCR-030`, `OWN-SCR-032`) ஆகியவற்றிற்கு 100% துல்லியமாக presentation components கட்டமைக்கப்பட்டது:
+- **`ActionsTabView` (`project_workspace_shell.dart` — `OWN-SCR-025`):**
+  - Project Workspace Shell-ல் Tab 4 ஆக அமைக்கப்பட்ட தனித்துவமான `ActionsTabView`.
+  - Header-ல் `/notifications` Route-க்கு செல்லும் Notification Bell Icon with unread badge.
+  - Action Cards with real-time badges:
+    - **Owner Decisions Inbox:** Pending decisions count badge (`workspacePendingDecisionsCountProvider`), onTap -> `/project/:id/actions/decisions`.
+    - **Scope Variations:** Review variations action card, onTap -> `/project/:id/actions/variations`.
+    - **Project Messages:** Direct PM chat card with unread messages badge, onTap -> `/project/:id/actions/messages`.
+    - **Digital Handover:** Milestone M8-க்கு உரியது என்பதால் 'Scheduled for M8' status badge-உடன் safely disabled.
+- **`OwnerDecisionCentreScreen` (`owner_decision_centre_screen.dart` — `OWN-SCR-026`):**
+  - Dedicated screen accessible via `/project/:id/actions/decisions` and `/workspace/:id/actions/decisions`.
+  - Summary KPI Cards: Pending Decisions, Approved, Rejected.
+  - Filter Chips: `All`, `Pending`, `Approved`, `Rejected`.
+  - Curated Finish & Standard Material Decision cards showing item title, trade, required-by date, days remaining, options count, and status pill.
+  - Unauthorized / foreign project அணுகலின் போது உடனடியாக `AccessDeniedScreen` presentation guard.
+- **`FinishDecisionDetailScreen` (`finish_decision_detail_screen.dart` — `OWN-SCR-027`):**
+  - Dedicated screen accessible via `/project/:id/actions/decisions/:decId`.
+  - **Curated Finishes Flow (2–4 Options):** Photo preview, brand, model code, finish type, unit rate LKR, selection radio button, மற்றும் `ModernPhotoViewerModal` (0.9x–4.0x zoom) image viewer.
+  - **Decision Actions & Concurrency:**
+    - `Confirm Finish Selection`: Exact published-version concurrency lock; selection alone baseline contract-ஐ மாற்றாது (`OWN-V22-014`).
+    - `Reject Options & Request Alternatives`: Mandatory non-empty rejection justification modal.
+  - **Standard Material Specification Flow:** Specification details card with `Approve Material Spec` and `Reject Specification` actions.
+  - **Material Advance Payment Sent Recording (Form F13):** External bank payment recording modal with amount, bank reference number, payment date, and bank receipt attachment preview. Separated from PM verification (`paidAcknowledged`).
+  - Unauthorized / foreign decision அணுகலின் போது `AccessDeniedScreen` guard.
+- **`ProjectMessagesScreen` (`project_messages_screen.dart` — `OWN-SCR-030`):**
+  - Dedicated screen accessible via `/project/:id/actions/messages` and `/workspace/:id/actions/messages`.
+  - **Contractor PM Header:** Assigned Lead PM name (`Eng. Nuwan Bandara`), Contractor Company name, online indicator, phone & email info modal.
+  - **Pre-Agreement Chat Lock Banner:** Dual agreement confirmation (`isConfirmedAgreement == false`) நிலையின் போது composer முடக்கப்பட்டு, amber lock banner காட்டப்படும் (`OWN-UC-039`).
+  - **Phase-2 Trilingual AI Read Language Filter Bar (`AiChatLanguageFilterBar`):** `Original`, `EN`, `தமிழ்`, `සිංහල` tabs. தேர்ந்தெடுக்கப்பட்ட மொழிக்கு ஏற்ப message bubble-க்கு கீழே trilingual translation preview card தோன்றும் (`OWN-UC-047`).
+  - **AI Drafting & Voice Note Composer Tools (`AiChatComposeTools`, `OwnerChatVoiceSheet`):**
+    - `Translate & Formalize EN`: Owner தட்டச்சு செய்த draft-ஐ polite construction English-ஆக மாற்றி composer-ல் நிரப்பும்.
+    - `Voice Note (Form F18)`: Trilingual voice dictation bottom sheet modal (Sinhala/Tamil/English audio transcription simulation).
+    - `OWN-V22-016 Invariant`: AI drafts எதுவும் Owner நேரடியாக review செய்து Send button தட்டும் வரை தானாக அனுப்பப்படாது.
+  - **Site Photo & PDF Attachments:** Attachment picker modal supporting site photos (`image/jpeg`) and specifications (`application/pdf`) with image preview.
+  - **Safe Outbox / Retry Workflow:** In-memory failed message retry workflow with stable idempotency keys (`msg.idempotencyKey ?? 'idemp-${msg.id}'`) network failure-ல் draft இழக்கப்படாமல் retry செய்ய வழிவகை செய்கிறது.
+  - Unauthorized / foreign thread அணுகலின் போது `AccessDeniedScreen` guard.
+- **`NotificationCentreScreen` (`notification_centre_screen.dart` — `OWN-SCR-032`):**
+  - Accessible via `/notifications`.
+  - Guest authentication gating (`_buildGuestGate`) unauthenticated users-ஐ பாதுகாப்பாக தடுக்கிறது.
+  - Category Filter Chips: `All`, `Decisions`, `Variations`, `Messages`, `Finance`, `Milestones`.
+  - Notification items with unread dot indicator, timestamp, relative time, and single-tap `Mark all as read`.
+  - Secure Deep-Link Resolution: Target route-க்கு பாதுகாப்பாக வழிநடத்துகிறது. Cross-project target அல்லது phishing URLs கண்டறியப்பட்டால் `AccessDeniedScreen`-ஐ திறக்கிறது.
+- **`AccessDeniedScreen` (`access_denied_screen.dart`):**
+  - Foreign project ID, unauthorized decision ID, internal contractor thread, அல்லது cross-project notification deep link அணுகப்படும்போது red security shield icon, explanation banner, மற்றும் 'Return to Safe Workspace' CTA பட்டனுடன் தோன்றும் 403 Security Guard Screen.
+
+### 2. Clean Architecture, Concurrency & Security Invariants
+- **Domain Models:** `OwnerDecisionItem`, `DecisionOption`, `ProjectChatThread`, `ProjectChatMessage`, `MessageAttachment`, `AppNotificationItem`, `DeepLinkResolutionResult`.
+- **Repository Contracts:** `IWorkspaceRepository` மற்றும் `MockWorkspaceRepository` 15 புதிய methods-உடன் விரிவாக்கப்பட்டது (cursor-based chat pagination `limit: 50, beforeMessageId`, exact-version concurrency, mandatory rejection reason, trilingual translation, voice drafting, advance payment recording, notification routing).
+- **Exact-Version Optimistic Concurrency:** Decisions target the exact contractor-assessed version. Version mismatch ஏற்பட்டால் `ConflictException` வீசப்படுகிறது.
+- **Defense-in-Depth Presentation Guards:** Provider error-ல் `ForbiddenException` வந்தால் screen level-லேயே `AccessDeniedScreen` render செய்யப்படுகிறது. Data leakage முற்றிலும் தடுக்கப்பட்டுள்ளது.
+- **Anti-Phishing & Cross-Project Guard:** External URLs (`http://`, `https://`, `phishing`) மற்றும் foreign projects (`project-beta-restricted`) deep links நிராகரிக்கப்பட்டு `DeepLinkAccessStatus.deniedWrongProject` வழங்கப்படுகிறது.
+
+### 3. Automated Test Verification
+- **1. Decision Repository & Providers Test (`decision_repository_and_providers_test.dart`):** 13/13 Passed.
+- **2. Decision Screens Widget Test (`decision_screens_widget_test.dart`):** 5/5 Passed.
+- **3. Chat & Messaging Repository & Providers Test (`chat_and_messaging_test.dart`):** 11/11 Passed.
+- **4. Project Messages Widget Test (`project_messages_widget_test.dart`):** 6/6 Passed.
+- **5. Notification & Deep Link Security Test (`notification_and_deep_link_security_test.dart`):** 8/8 Passed.
+- **6. Notification Centre Widget Test (`notification_centre_widget_test.dart`):** 3/3 Passed.
+- **Total M6-18 Dedicated Tests:** **46/46 Passed (100%)**.
+- **Full Workspace Regression Suite:** **239/239 Passed (100%)**.
+- **Flutter Analyzer:** 0 issues found!
+
+---
 
 ---
 
