@@ -88,3 +88,42 @@ Following the independent Codex audit:
 4. Backend Production Gate & Trusted Caller Boundary: Confirmed `EfTrustedSessionCreationService` registered in production DI and integration-tested via `SignedSessionRefreshIntegrationTests.cs`. Production default `SessionProductionGate.IssuanceApproved = false` strictly preserved. Documented caller boundary for M1-01 (Google auth exchange), M1-03 (Admin MFA), and M1-04 (Onboarding) without creating unverified public endpoints. Full Backend suite: 596 passed, 0 failed, 14 skipped.
 5. Status: PARTIALLY VERIFIED — SESSION SERVICES, HTTP TEST HOST AND POSTGRESQL PERSISTENCE VERIFIED; TRUSTED PRODUCTION HANDOFF AND CROSS-APP INTEGRATION PENDING. CR-DEV1-03 remains OPEN pending live provider caller handoff.
 Read-only review confirmed Contractor Angular (`buildzync-web-contractor`, `src/app/core/auth/auth.service.ts`) previously constructed an email-derived fake Google attempt/token in its non-development path; that path now fails closed without an HTTP request. Owner Flutter (`buildzync-mobile-flutter`, `lib/features/auth/data/auth_repository_impl.dart`) previously sent a placeholder ID token and could create a synthetic onboarding session if the response lacked credentials; it now fails closed until a real provider adapter exists and requires a server response containing user ID, access token, and future expiry. Added regression tests in both apps; Flutter's three focused tests passed, while Contractor's suite is blocked by an unrelated build error. Flutter still uses `InMemorySecureStorageService` as the provider, so platform secure refresh-token storage is not ready. Admin Angular's credential→MFA screen and guard are UI-only; its server session APIs and server-side MFA remain unimplemented. v2.4 refresh/sign-out/session-list operations are still provisional and untyped. No D01–D10 approval, token transport, lifetime, API DTO, or M1-03 MFA policy is implied; `SessionProductionGate.IssuanceApproved` remains false. See [M1-02 cross-application review](../../08_team_coordination/milestones/M1-02_JWT_Access_Refresh_Sessions_End_to_End_Implementation_Security_Testing_and_Acceptance.md). Status remains **OPEN / OWNER POLICY AND CONTRACT REVIEW REQUIRED**.
+
+### CR-DEV1-04: M1-01 Google OIDC to Trusted Session Creation Integration — 2026-11-26
+
+Implemented and verified the end-to-end integration between M1-01 Google OIDC identity exchange and M1-02 Trusted Session Creation:
+1. Canonical identity binding: Verified Google Identity (Issuer + Subject) resolves via `IGoogleIdentityDirectory` to canonical BuildZync `User`.
+2. Platform eligibility & category validation: Enforced strict platform/category mapping (FlutterOwner -> ProjectOwner; AngularContractor -> ContractorPm / SiteSupervisor). Admin users attempting Google sign-in are rejected with 403 Forbidden.
+3. Trusted session creation handoff: Successful exchange commands invoke `ITrustedSessionCreationService.CreateSessionAsync(new TrustedSessionCreationCommand(...))` reusing the committed M1-02 session architecture (`ISessionFamilyWorkspace`, `EfTrustedSessionCreationService`, `AuthSession`). No second JWT provider or session model introduced.
+4. Client transport differentiation:
+   - Mobile Bearer (Flutter): Returns `GoogleAuthSessionDto` with `AccessToken`, `RefreshToken`, and `TokenType="Bearer"` in response JSON.
+   - Browser Cookie (Angular Contractor): Returns `GoogleAuthSessionDto` with in-memory `AccessToken` and `RefreshToken=null` in JSON; issues `buildzync_refresh` HttpOnly SameSite=Lax cookie and `buildzync_csrf` cookie.
+5. State machine & security cases verified:
+   - Case A (Existing Linked Owner): Authenticated 200 OK + Mobile session.
+   - Case B (Existing Linked Contractor): Authenticated 200 OK + Cookie transport + In-memory token.
+   - Case C (New Google User): OnboardingRequired + Onboarding ticket + No session.
+   - Case D (Pending Onboarding User): OnboardingRequired + Onboarding ticket + No session.
+   - Case E (Suspended / Deactivated User): 403 Forbidden + No session.
+   - Case F (Identity Conflict / Unlinked Collision): AccountLinkRequired + No session.
+   - Closed Gate Fail-Closed: 503 Service Unavailable + No orphan session created in DB.
+   - Active Family Concurrency Limit: 403 Forbidden when max active families (5 for ProjectOwner) reached.
+   - Replay & Forgery: Single-use attempt consumption and state forgery rejection (400 Bad Request).
+   - Full Lifecycle: Exchange -> Bearer JWT validation -> GET /v1/me/sessions -> POST /v1/auth/session/refresh rotation -> POST /v1/auth/sign-out -> refresh rejection.
+6. Production gate & pending boundaries:
+   - `SessionProductionGate.IssuanceApproved = false` strictly preserved in production assemblies. Test host runs under `TestHostSessionIssuanceGate` and ephemeral RSA 3072+ signing keys.
+   - No live Google provider OIDC test was executed (mock issuer / test RSA keys only).
+   - M1-04 onboarding completion (`POST /v1/auth/google/onboarding/complete`) remains unimplemented and is a separate dependency; Angular `completeGoogleOnboarding()` sends `withCredentials: true` but the backend endpoint is not yet functional.
+7. Defect Corrections & Failure Safety Hardening (2026-11-26):
+   - Defect 1 (Contractor Angular CORS & Cookie Storage): Added `{ withCredentials: true }` to `exchangeGoogleProof()` and `completeGoogleOnboarding()` in `buildzync-web-contractor/src/app/core/auth/auth.service.ts`; updated `auth.service.spec.ts` (4/4 tests passed) aligning request/response contracts with `auth.models.ts`. Added `.RequireCors("BuildZyncSessionBrowser")` and `Cache-Control: no-store` (`NoStore()`) to `/v1/auth/google/attempts` and `/v1/auth/google/exchange` in `GoogleAuthEndpoints.cs`.
+   - Defect 2 (Backend Failure Safety, Cancellation & Diagnostics): In `src/BuildZync.Infrastructure/Identity/EfTrustedSessionCreationService.cs`:
+     - Fails closed prior to DB persistence if `!_issuanceGate.IsIssuanceApproved` OR `tokenIssuer is null`.
+     - Wraps token issuance and handles `OperationCanceledException` after family admission so cancellation triggers compensating revocation using `CancellationToken.None` before rethrowing.
+     - Scopes compensating revocation strictly to `s.Id == sessionId && s.FamilyId == familyId && s.UserId == user.Id && s.RevokedAt == null` via `CancellationToken.None`, preserving unrelated sessions and releasing active family slots.
+     - Sanitizes error diagnostics to log only `{UserId}`, `{SessionId}`, `{FamilyId}`, and `{ExceptionType}` (no `ex.Message`, tokens, digests, or cryptographic provider details).
+     - Handles compensating cleanup failure safely without claiming cleanup succeeded (`PersistenceFailed`). Note: if compensating cleanup fails due to DB unavailability, manual or background expiry cleanup remains necessary for that family row until TTL elapses.
+   - Verified via 10 dedicated integration tests in `TrustedSessionCreationFailureSafetyTests.cs` (missing issuer, signing throw, empty token, substandard RSA-2048 key, pre-existing session preservation, closed gate, post-admission cancellation, sanitized logging, and cleanup failure).
+8. Test evidence:
+   - Backend Full Suite (`dotnet test BuildZync.sln --no-build --no-restore`): 759 passed / 0 failed / 14 opt-in PostgreSQL tests skipped (Domain: 231, Application: 195, Integration: 333). Build: 0 errors, 1 unrelated pre-existing CS8602 warning (`ActiveProjectForecastEndpoints.cs`).
+   - Backend M1-01 / Safety Suites: 12/12 `GoogleOidcSessionIntegrationTests`, 12/12 `GoogleAuthEndpointTests`, 10/10 `TrustedSessionCreationFailureSafetyTests` (34/34 passed).
+   - Contractor Angular Focused Vitest: 4/4 `auth.service.spec.ts`, 4/4 `session.service.spec.ts`, 10/10 `error.interceptor.spec.ts` (18/18 passed); full `ng build` blocked by pre-existing unrelated errors in `company-ai-vault.ts` and SCSS files.
+Status: **TEST-HOST VERIFIED / PARTIALLY VERIFIED — PRODUCTION ISSUANCE DISABLED, M1-04 & LIVE GOOGLE PENDING**.
