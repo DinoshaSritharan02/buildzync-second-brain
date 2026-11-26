@@ -10,13 +10,16 @@
 
 | Ref | What it contains | PR |
 |---|---|---|
-| Local / `origin/dev2` tip **`b7710ca`** | Prior domain stack + **real Active/Admin HTTP** (synthetic fixtures) through COMPLETE / outbox / forecast / ledger extras / chat open-join-revise / invite accept-revoke / announcement withdraw+delivery retry | PR `dev2` → `develop` (open / refresh after push) |
+| Local / `origin/dev2` tip **`fd51151`** | Merge `origin/develop` into `dev2` — resolved **27 add/add** conflicts by keeping Dev2 Active/Admin HTTP; brought Dev1 Identity/session work onto the branch | [PR #32](https://github.com/DinoshaSritharan02/buildzync-backend-dotnet/pull/32) `dev2` → `develop` |
+| HTTP feature tip **`f1d3be3`** | Active/Admin synthetic HTTP extensions: detail GETs, remaining mutations, COMPLETE readiness, quality evidence bind/link, outbox enqueue, Admin configure/validate/deactivate | Included in PR #32 |
+| Prior tip `b7710ca` | Earlier Active/Admin HTTP through COMPLETE / outbox list-retry / forecast create / ledger / chat open-join-revise / invite accept-revoke / announcement withdraw+delivery retry | Superseded by `f1d3be3` |
 | Prior tip `ee07439` | DI/workspace fixture include fix (CS0246 CI) | — |
 | Prior tip `2bede01` (2026-11-22) | Domain M0/M4/M5/M6/M7/M8 Done + merge `develop` (.NET 10) | Earlier PR body |
 
 ### Suite @ tip (HTTP work verified)
 
-- `dotnet test BuildZync.sln`: **Domain 231 + Application 194 + Integration 299 passed** (10 Integration skipped = Postgres acceptance gated)
+- Post-`f1d3be3` / pre-merge check: **Domain 231 + Application 194 + Integration 329 passed** (10 Integration skipped = Postgres acceptance gated)
+- Post-`fd51151` merge: API **build green** (0 warnings/errors)
 - Auth: synthetic header `X-BuildZync-Synthetic-UserId` until Dev1 JWT / M7-11 MFA
 
 ### Jira sync — BuildZync standard
@@ -83,6 +86,24 @@
 | **2026-11-25** | **M7-06 HTTP** — Admin settings list/upsert (exact row version) | `dev2` → `b7710ca` | Admin settings ITs | Stale row version rejected. |
 | **2026-11-25** | **M8-01 HTTP** — Handover assemble / checklist / publish / Owner return-ack | `dev2` → `b7710ca` | Handover ITs | Role-scoped package list; Owner published-only. |
 | **2026-11-25** | **M8-04 HTTP** — Project COMPLETE after Owner-accepted handover | `dev2` → `b7710ca` | Completion ITs | Premature COMPLETE blocked; final revision immutable. |
+| **2026-11-26** | **M4-02 HTTP** — Task + milestone execution detail reads | `f1d3be3` → tip `fd51151` | Integration 329 green | `GET …/tasks/{id}/execution`; `GET …/milestones/{id}/execution` (progress vs lifecycle). |
+| **2026-11-26** | **M4-03 HTTP** — Staff invite expire + assignment detail | `f1d3be3` → `fd51151` | Staffing ITs | Expire pending invite past `ExpiresAt`; `GET …/staff-assignments/{id}` (active vs revoked). |
+| **2026-11-26** | **M4-08 HTTP** — Forecast snapshot detail get | `f1d3be3` → `fd51151` | Forecast ITs | `GET …/forecast-snapshots/{id}`; still **no AI prediction payload**. |
+| **2026-11-26** | **M5-02 HTTP** — Evidence upload-session retry | `f1d3be3` → `fd51151` | Evidence ITs | Retry Pending/Failed intent; never creates task evidence on retry alone. |
+| **2026-11-26** | **M5-03 HTTP** — Daily report begin-review + open-correction | `f1d3be3` → `fd51151` | Daily report ITs | PM/Owner review start; correction revision path without rewriting history. |
+| **2026-11-26** | **M5-05 / M6-15 HTTP** — Quality bind + evidence references + issue get | `f1d3be3` → `fd51151` | Quality ITs | Flag path uses `BindToExistingTask`; `GET …/quality-issue`; Owner inspection + rectification evidence link (no ObjectKey disclosure); quality notification fan-out to outbox. |
+| **2026-11-26** | **M6-01 / M6-02 HTTP** — PO transition/close + MR/PO/receipt detail GETs | `f1d3be3` → `fd51151` | Procurement ITs | PM PO lifecycle transitions + close/fulfill; detail reads for request, contractor PO, GRN receipt. |
+| **2026-11-26** | **M6-04 HTTP** — Workforce member detail get | `f1d3be3` → `fd51151` | Workforce ITs | `GET /v1/contractor/workforce/{memberId}` — registry only; **no wage leak**. |
+| **2026-11-26** | **M6-05 HTTP** — Document withdraw + document detail get | `f1d3be3` → `fd51151` | Document ITs | PM withdraw Published revision; role-scoped get; Owner published-only; ObjectKey never exposed. |
+| **2026-11-26** | **M6-08 HTTP** — Claim lines / begin-review / open-revision + contractor claim get | `f1d3be3` → `fd51151` | Claim ITs | Eligible lines on Draft; Owner begin-review; PM open revision after reject; contractor draft/lines get. |
+| **2026-11-26** | **M6-09 HTTP** — Remittance dispute / reconcile paths | `f1d3be3` → `fd51151` | Payment-proof ITs | Dispute + reconcile against proof≠receipt rules; record-only. |
+| **2026-11-26** | **M6-12 HTTP** — Variation get + apply-baseline | `f1d3be3` → `fd51151` | Variation ITs | Detail get with role projection; Owner-approved apply-baseline once. |
+| **2026-11-26** | **M6-16 HTTP** — Outbox enqueue/get + chat thread get | `f1d3be3` → `fd51151` | Chat/outbox ITs | Idempotent enqueue (duplicate key → 409); entry get; membership-scoped thread get. |
+| **2026-11-26** | **M7-05 HTTP** — Announcement configure/validate/delivery-aggregate + get | `f1d3be3` → `fd51151` | Admin announcement ITs | Configure/validate before publish; delivery aggregate; metadata get (no delivery body leak). |
+| **2026-11-26** | **M7-06 HTTP** — Admin setting deactivate | `f1d3be3` → `fd51151` | Admin settings ITs | Deactivate with exact row version. |
+| **2026-11-26** | **M8-01 HTTP** — Handover get + open-correction revision | `f1d3be3` → `fd51151` | Handover ITs | Detail get (Owner published-only); PM opens Draft correction after Owner return. |
+| **2026-11-26** | **M8-04 HTTP** — COMPLETE readiness preflight | `f1d3be3` → `fd51151` | Completion ITs | `GET …/complete-readiness` evaluates milestone / open-issue / finance gates (409-shaped codes, no mutate). |
+| **2026-11-26** | **Merge `develop` → `dev2`** (PR #32 conflict clear) | `fd51151` | API build green | Kept Dev2 Active/Admin HTTP on 27 add/add conflicts; absorbed develop Identity/session (M1) surface. |
 
 ### Intentionally NOT done by Dev2 yet
 
