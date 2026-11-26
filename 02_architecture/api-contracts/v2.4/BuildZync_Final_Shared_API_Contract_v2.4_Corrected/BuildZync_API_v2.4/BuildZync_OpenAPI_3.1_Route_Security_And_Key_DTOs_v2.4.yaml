@@ -438,86 +438,111 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ProvisionalPayload'
-  /v1/auth/session/refresh:
-    post:
-      tags:
-      - Module01
-      summary: Rotate refresh token and issue new 15-minute access token.
-      operationId: post__v1_auth_session_refresh
-      description: 'Approved design intent: Rotate refresh token and issue new 15-minute access token.
-
-        Original v2.4 request contract summary: `RefreshSessionRequest` (refreshToken)
-
-        Response contract summary: `AuthResult` (new accessToken, new refreshToken)'
+  /v1/auth/session/csrf:
+    get:
+      tags: [Module01]
+      summary: Bootstrap an origin-bound CSRF proof for browser session requests.
+      operationId: get__v1_auth_session_csrf
+      description: >-
+        For an exact configured browser Origin, return a short-lived CSRF proof and set a matching
+        Secure, HttpOnly, host-only cookie. Browser clients keep the returned proof in memory and
+        send it in X-CSRF-Token on cookie-authenticated state-changing requests. Responses are no-store.
       x-buildzync-role: SESSION
       x-buildzync-release-state: core
       x-buildzync-screen-refs: Cross-app / shared
-      x-contract-lineage: guide-v2.2
-      x-dto-maturity: provisional
+      x-contract-lineage: M1-02
+      x-dto-maturity: typed
       security: []
+      parameters:
+      - in: header
+        name: Origin
+        required: true
+        schema: { type: string, format: uri }
       responses:
         '200':
-          description: '`AuthResult` (new accessToken, new refreshToken)'
+          description: CSRF proof issued for the exact configured browser origin.
+          headers:
+            Cache-Control: { schema: { type: string, const: no-store } }
+            Set-Cookie:
+              description: Secure, HttpOnly, host-only CSRF cookie with configured SameSite and Path=/.
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CsrfBootstrapResponse' }
+        '403':
+          description: Missing or unapproved Origin.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
+  /v1/auth/session/refresh:
+    post:
+      tags: [Module01]
+      summary: Rotate the caller's refresh credential and issue a BuildZync access token.
+      operationId: post__v1_auth_session_refresh
+      description: >-
+        Flutter sends refreshToken in JSON and stores the rotated credential in platform secure storage.
+        Contractor and Admin Angular use separate Secure HttpOnly refresh cookies. Browser requests omit
+        the JSON credential and require an exact configured Origin plus a matching CSRF cookie/header.
+        Exactly one credential source is accepted. Responses are no-store. Hosts without the configured
+        production issuer return 503 before consuming the credential.
+      x-buildzync-role: SESSION
+      x-buildzync-release-state: core
+      x-buildzync-screen-refs: Cross-app / shared
+      x-contract-lineage: M1-02
+      x-dto-maturity: typed
+      security: []
+      parameters:
+      - in: cookie
+        name: buildzync_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_admin_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_csrf
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: header
+        name: Origin
+        required: false
+        description: Required and exact-allowlisted for cookie transport; omit for Flutter body transport.
+        schema: { type: string, format: uri }
+      - in: header
+        name: X-CSRF-Token
+        required: false
+        schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefreshSessionRequest' }
+      responses:
+        '200':
+          description: Access token issued; browser refresh is rotated in Set-Cookie and omitted from JSON.
+          headers:
+            Cache-Control: { schema: { type: string, const: no-store } }
+            Set-Cookie:
+              description: Browser transport only; Secure, HttpOnly, Path=/ and deployment-selected SameSite.
+              schema: { type: string }
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ProvisionalPayload'
+                oneOf:
+                - $ref: '#/components/schemas/MobileRefreshSessionResponse'
+                - $ref: '#/components/schemas/BrowserRefreshSessionResponse'
         '400':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+          description: Malformed request or competing credential sources.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
         '401':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+          description: Invalid, expired, revoked, or replayed refresh credential.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
         '403':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '404':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '409':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '412':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '422':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '429':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ProvisionalPayload'
-      x-buildzync-session-security: Approved refresh cookie or rotate-token secure channel only; not public anonymous
-        session creation.
+          description: Browser origin or CSRF proof rejected.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
+        '503':
+          description: Session issuance is not enabled/configured; the credential is not consumed.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
+      x-buildzync-session-security: Exactly one body/cookie source; cookie mode is origin and CSRF checked.
   /v1/auth/sign-in:
     post:
       tags:
@@ -606,85 +631,57 @@ paths:
           maxLength: 128
   /v1/auth/sign-out:
     post:
-      tags:
-      - Module01
-      summary: Invalidate current session token.
+      tags: [Module01]
+      summary: Revoke the current authenticated session family.
       operationId: post__v1_auth_sign_out
-      description: 'Approved design intent: Invalidate current session token.
-
-        Original v2.4 request contract summary: None (Bearer header)
-
-        Response contract summary: `CommandReceipt` (status: LoggedOut)'
+      description: >-
+        The validated sub and sid claims select the canonical user and current family. No client-selected
+        user or family identifier is accepted. Browser requests with refresh cookies require exact-origin
+        and CSRF validation. The request-time active-family check rejects access after revocation.
       x-buildzync-role: AUTHENTICATED_SCOPED
       x-buildzync-release-state: core
       x-buildzync-screen-refs: Cross-app / shared
-      x-contract-lineage: guide-v2.2
-      x-dto-maturity: provisional
+      x-contract-lineage: M1-02
+      x-dto-maturity: typed
       security:
       - BearerAuth: []
+      parameters:
+      - in: cookie
+        name: buildzync_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_admin_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_csrf
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: header
+        name: Origin
+        required: false
+        description: Required and exact-allowlisted when a browser refresh cookie is present.
+        schema: { type: string, format: uri }
+      - in: header
+        name: X-CSRF-Token
+        required: false
+        schema: { type: string }
       responses:
         '200':
-          description: '`CommandReceipt` (status: LoggedOut)'
+          description: Current family revoked; applicable refresh cookies cleared.
+          headers:
+            Cache-Control: { schema: { type: string, const: no-store } }
+            Set-Cookie: { description: Expired browser refresh cookies with matching security attributes., schema: { type: string } }
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/ProvisionalPayload'
-        '400':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+              schema: { $ref: '#/components/schemas/SignOutSessionResponse' }
         '401':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+          description: Missing, invalid, or inactive session.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
         '403':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '404':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '409':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '412':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '422':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '429':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-      parameters:
-      - in: header
-        name: Idempotency-Key
-        required: false
-        description: REQUIRED on consequential state transitions and AI job creation; conditional by command per guide.
-        schema:
-          type: string
-          maxLength: 128
+          description: Browser origin or CSRF proof rejected.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
   /v1/auth/supervisor-invitations/accept:
     post:
       tags:
@@ -1155,149 +1152,77 @@ paths:
               $ref: '#/components/schemas/ProvisionalPayload'
   /v1/me/sessions:
     get:
-      tags:
-      - Module01
-      summary: List active client sessions and device types.
+      tags: [Module01]
+      summary: List active session families belonging to the authenticated user.
       operationId: get__v1_me_sessions
-      description: 'Approved design intent: List active client sessions and device types.
-
-        Original v2.4 request contract summary: None
-
-        Response contract summary: `Array<SessionInfo>` (device, ip, lastActiveAt)'
+      description: >-
+        Lists only active families owned by the validated sub. The current family is marked by comparison
+        with validated sid. IP address, token values, token hashes, and family identifiers are not returned.
       x-buildzync-role: AUTHENTICATED_SCOPED
       x-buildzync-release-state: core
       x-buildzync-screen-refs: Cross-app / shared
-      x-contract-lineage: guide-v2.2
-      x-dto-maturity: provisional
+      x-contract-lineage: M1-02
+      x-dto-maturity: typed
       security:
       - BearerAuth: []
       responses:
         '200':
-          description: '`Array<SessionInfo>` (device, ip, lastActiveAt)'
+          description: Active sessions for the current user.
+          headers:
+            Cache-Control: { schema: { type: string, const: no-store } }
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/ProvisionalPayload'
-        '400':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+              schema: { $ref: '#/components/schemas/SessionListResponse' }
         '401':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '403':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '404':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '409':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '412':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '422':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '429':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+          description: Missing, invalid, or inactive session.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
     delete:
-      tags:
-      - Module01
-      summary: Revoke all other active sessions (force logout).
+      tags: [Module01]
+      summary: Revoke other active session families while preserving the current family.
       operationId: delete__v1_me_sessions
-      description: 'Approved design intent: Revoke all other active sessions (force logout).
-
-        Original v2.4 request contract summary: None
-
-        Response contract summary: `CommandReceipt` (revokedCount: n)'
+      description: >-
+        Uses the validated sub and sid only. No user or family target is accepted from the client.
+        Revocation applies only to other active families owned by the authenticated user.
       x-buildzync-role: AUTHENTICATED_SCOPED
       x-buildzync-release-state: core
       x-buildzync-screen-refs: Cross-app / shared
-      x-contract-lineage: guide-v2.2
-      x-dto-maturity: provisional
+      x-contract-lineage: M1-02
+      x-dto-maturity: typed
       security:
       - BearerAuth: []
+      parameters:
+      - in: cookie
+        name: buildzync_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_admin_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_csrf
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: header
+        name: Origin
+        required: false
+        description: Required and exact-allowlisted when a browser refresh cookie is present.
+        schema: { type: string, format: uri }
+      - in: header
+        name: X-CSRF-Token
+        required: false
+        schema: { type: string }
       responses:
         '200':
-          description: '`CommandReceipt` (revokedCount: n)'
+          description: Other active families revoked; current family preserved.
+          headers:
+            Cache-Control: { schema: { type: string, const: no-store } }
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/ProvisionalPayload'
-        '400':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+              schema: { $ref: '#/components/schemas/RevokeOtherSessionsResponse' }
         '401':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '403':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '404':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '409':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '412':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '422':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '429':
-          description: RFC9457 ProblemDetails
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+          description: Missing, invalid, or inactive session.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
   /v1/admin/verification-queue:
     get:
       tags:
@@ -22553,6 +22478,66 @@ components:
       scheme: bearer
       bearerFormat: JWT
   schemas:
+    RefreshSessionRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        refreshToken: { type: string, minLength: 32, maxLength: 512, writeOnly: true }
+      description: Flutter body transport only. Browser cookie transport must omit the body credential.
+    CsrfBootstrapResponse:
+      type: object
+      additionalProperties: false
+      required: [csrfToken]
+      properties:
+        csrfToken: { type: string, readOnly: true, minLength: 43, maxLength: 43 }
+      description: Short-lived proof bound to the matching HttpOnly CSRF cookie; keep in memory.
+    MobileRefreshSessionResponse:
+      type: object
+      additionalProperties: false
+      required: [accessToken, refreshToken, tokenType, expiresAt]
+      properties:
+        accessToken: { type: string, readOnly: true }
+        refreshToken: { type: string, readOnly: true }
+        tokenType: { type: string, const: Bearer }
+        expiresAt: { type: string, format: date-time }
+    BrowserRefreshSessionResponse:
+      type: object
+      additionalProperties: false
+      required: [accessToken, tokenType, expiresAt]
+      properties:
+        accessToken: { type: string, readOnly: true }
+        tokenType: { type: string, const: Bearer }
+        expiresAt: { type: string, format: date-time }
+    SignOutSessionResponse:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, const: LoggedOut }
+    SessionListResponse:
+      type: object
+      additionalProperties: false
+      required: [sessions]
+      properties:
+        sessions:
+          type: array
+          items: { $ref: '#/components/schemas/SessionInfoResponse' }
+    SessionInfoResponse:
+      type: object
+      additionalProperties: false
+      required: [createdAt, idleExpiresAt, familyExpiresAt, isCurrent]
+      properties:
+        createdAt: { type: string, format: date-time }
+        lastActiveAt: { type: [string, 'null'], format: date-time }
+        idleExpiresAt: { type: string, format: date-time }
+        familyExpiresAt: { type: string, format: date-time }
+        isCurrent: { type: boolean }
+    RevokeOtherSessionsResponse:
+      type: object
+      additionalProperties: false
+      required: [revokedCount]
+      properties:
+        revokedCount: { type: integer, minimum: 0 }
     ProblemDetails:
       type: object
       properties:
