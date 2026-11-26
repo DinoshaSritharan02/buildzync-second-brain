@@ -438,6 +438,40 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ProvisionalPayload'
+  /v1/auth/session/csrf:
+    get:
+      tags: [Module01]
+      summary: Bootstrap an origin-bound CSRF proof for browser session requests.
+      operationId: get__v1_auth_session_csrf
+      description: >-
+        For an exact configured browser Origin, return a short-lived CSRF proof and set a matching
+        Secure, HttpOnly, host-only cookie. Browser clients keep the returned proof in memory and
+        send it in X-CSRF-Token on cookie-authenticated state-changing requests. Responses are no-store.
+      x-buildzync-role: SESSION
+      x-buildzync-release-state: core
+      x-buildzync-screen-refs: Cross-app / shared
+      x-contract-lineage: M1-02
+      x-dto-maturity: typed
+      security: []
+      parameters:
+      - in: header
+        name: Origin
+        required: true
+        schema: { type: string, format: uri }
+      responses:
+        '200':
+          description: CSRF proof issued for the exact configured browser origin.
+          headers:
+            Cache-Control: { schema: { type: string, const: no-store } }
+            Set-Cookie:
+              description: Secure, HttpOnly, host-only CSRF cookie with configured SameSite and Path=/.
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CsrfBootstrapResponse' }
+        '403':
+          description: Missing or unapproved Origin.
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/ProblemDetails' } } }
   /v1/auth/session/refresh:
     post:
       tags: [Module01]
@@ -464,6 +498,15 @@ paths:
         name: buildzync_admin_refresh
         required: false
         schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_csrf
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: header
+        name: Origin
+        required: false
+        description: Required and exact-allowlisted for cookie transport; omit for Flutter body transport.
+        schema: { type: string, format: uri }
       - in: header
         name: X-CSRF-Token
         required: false
@@ -602,6 +645,28 @@ paths:
       x-dto-maturity: typed
       security:
       - BearerAuth: []
+      parameters:
+      - in: cookie
+        name: buildzync_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_admin_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_csrf
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: header
+        name: Origin
+        required: false
+        description: Required and exact-allowlisted when a browser refresh cookie is present.
+        schema: { type: string, format: uri }
+      - in: header
+        name: X-CSRF-Token
+        required: false
+        schema: { type: string }
       responses:
         '200':
           description: Current family revoked; applicable refresh cookies cleared.
@@ -1125,6 +1190,28 @@ paths:
       x-dto-maturity: typed
       security:
       - BearerAuth: []
+      parameters:
+      - in: cookie
+        name: buildzync_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_admin_refresh
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: cookie
+        name: buildzync_csrf
+        required: false
+        schema: { type: string, writeOnly: true }
+      - in: header
+        name: Origin
+        required: false
+        description: Required and exact-allowlisted when a browser refresh cookie is present.
+        schema: { type: string, format: uri }
+      - in: header
+        name: X-CSRF-Token
+        required: false
+        schema: { type: string }
       responses:
         '200':
           description: Other active families revoked; current family preserved.
@@ -22397,6 +22484,13 @@ components:
       properties:
         refreshToken: { type: string, minLength: 32, maxLength: 512, writeOnly: true }
       description: Flutter body transport only. Browser cookie transport must omit the body credential.
+    CsrfBootstrapResponse:
+      type: object
+      additionalProperties: false
+      required: [csrfToken]
+      properties:
+        csrfToken: { type: string, readOnly: true, minLength: 43, maxLength: 43 }
+      description: Short-lived proof bound to the matching HttpOnly CSRF cookie; keep in memory.
     MobileRefreshSessionResponse:
       type: object
       additionalProperties: false

@@ -192,7 +192,7 @@ The shared ASP.NET Core backend owns a C# AI gateway/orchestrator, .NET document
 ## 8. Canonical endpoint inventory — full v2.4 route/role coverage
 The following is the 271-operation route-level inventory. **Detailed intent, request/response contract summaries, screen mappings and release flags for every row** are in `BuildZync_API_v2.4_Complete_Endpoint_Register.csv`. Fully machine-typed key Google identity, claims and RAG schemas are in the OpenAPI file. Other routes retain a deliberately marked `ProvisionalPayload`: **not a generated-client-ready DTO definition**.
 
-### Module 01: Identity, Authentication & Session Security (23 operations)
+### Module 01: Identity, Authentication & Session Security (24 operations)
 | Method | Path | Actor scope / release |
 |---|---|---|
 | `POST` | `/v1/auth/contractor/register` | `PUBLIC` |
@@ -200,6 +200,7 @@ The following is the 271-operation route-level inventory. **Detailed intent, req
 | `POST` | `/v1/auth/owner/register` | `PUBLIC` |
 | `POST` | `/v1/auth/recovery/complete` | `PUBLIC` |
 | `POST` | `/v1/auth/recovery/start` | `PUBLIC` |
+| `GET` | `/v1/auth/session/csrf` | `SESSION` — exact-Origin bootstrap; returns a no-store proof and sets a matching Secure HttpOnly host-only cookie |
 | `POST` | `/v1/auth/session/refresh` | `SESSION` — typed Flutter body or browser cookie refresh; no-store response, gated until issuer configuration |
 | `POST` | `/v1/auth/sign-in` | `PUBLIC` |
 | `POST` | `/v1/auth/sign-out` | `AUTHENTICATED_SCOPED` |
