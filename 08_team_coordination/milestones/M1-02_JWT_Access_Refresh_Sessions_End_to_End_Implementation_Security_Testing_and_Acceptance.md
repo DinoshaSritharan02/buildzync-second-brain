@@ -11,6 +11,8 @@
 | Documentation branch | `docs/m1-02-jwt-sessions` |
 | Backend HEAD at initial M1-02 verification | `73220e7cb6d40e94bd7db7cc3fe8b083628380ad`; subsequent atomic-rotation commit is `cf249aa4745ac44410cfd4c0dc517a506f1c171d` |
 | Status | PostgreSQL persistence verified on the isolated M1-02 target; API publication, family-expiry schema review, production integration and formal acceptance remain pending |
+| Status | User-approved D01–D10 design; gated JWT primitives implemented and offline verified; API/schema/live integration/formal review remain pending |
+| Status | Partial infrastructure and rule tests; production issuance and integration blocked by OPEN_POLICY |
 | Formal approval | No M1-02 owner sign-off, PR or merge recorded |
 
 ## 2. Executive Summary

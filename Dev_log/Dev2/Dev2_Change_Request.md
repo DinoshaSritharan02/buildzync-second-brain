@@ -6,3 +6,8 @@
 
 | Date | Requested Change | Affected Dev(s) | Reason / Impact | Status / Approval |
 |---|---|---|---|---|
+| **2026-11-19** | Retarget solution `net10.0` → **`net8.0`** | **Dev1**, Dev2 | Temporary Dev2 TFM pin | **SUPERSEDED 2026-11-22** — `develop` is .NET 10; `dev2` merged develop and retargeted to **net10.0** / SDK 10.0.404 |
+| **2026-11-19** | Active/Admin provisional DTO + `/v1/active` + `/v1/admin` skeletons (M0-08/09) | Dev4, Dev6, Dev7; Dev1 composition | Handoff shapes; **not frozen**; 501 until typed | **SUPERSEDED in part 2026-11-25** — real Active/Admin HTTP now on `dev2` (synthetic actor); **M0-17 freeze still open**; legacy `/v1/active/...` 501 skeletons retained as placeholders |
+| **2026-11-19** | Synthetic ACTIVE fixture + fake read client (M0-10) | Dev1, Dev4/Dev6/Dev7 test consumers | Auth-independent tests only | **Extended 2026-11-25** — synthetic header `X-BuildZync-Synthetic-UserId` drives HTTP ITs; **not** production Auth / not ACTIVE bypass / not M7-11 MFA |
+| **2026-11-22** | Align Procurement with develop EF entities + Dev2 `*Behavior` records | Dev1 (schema/EF owner), Dev2 | Post-merge compile break: Dev2 Guid records vs develop string EF configs | **Resolved on `origin/dev2` @ `2bede01`** — keep both layers (not duplicates); full test **293/293** at that tip |
+| **2026-11-25** | Publish provisional Active/Admin HTTP surface (role paths under `/v1/contractor|owner|supervisor|projects|files|admin`) for Dev4/Dev6 handoff testing | Dev4, Dev6, Dev7; Dev1 Auth later | Consumers can exercise milestone HTTP with synthetic fixtures; OpenAPI **not** frozen until M0-17 | **On `dev2` @ `b7710ca`** — awaiting M0-17 freeze + Dev1 JWT swap; no shared Auth/DB contract change by Dev2 |
