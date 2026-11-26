@@ -17,16 +17,16 @@
 
 ### Last completed (see History)
 
-- Stack on **`dev2` @ `b7710ca`** (Saranjan-Dev)
-- Domain M0/M4/M5/M6/M7/M8 Done slices (Nov 19–22) **plus** real Active Project + Admin **HTTP** (synthetic fixtures) for those milestones — see History rows dated **2026-11-25**
-- Tests @ tip: **Domain 231 + Application 194 + Integration 299 passed** (10 Integration skipped = Postgres gated)
-- Remaining solo blockers: wait/shared integrate only (**M0-17, M7-02, M7-11, M4-10, M5-13, M6-20**); optional thin gaps (WBS write HTTP, RFI) not started
-- PR `dev2` → `develop`: refresh after push of HTTP tip
+- Stack on **`dev2` @ `fd51151`** (Saranjan-Dev) — HTTP tip `f1d3be3` + merge `develop` (Identity/session) conflict resolve
+- Domain M0/M4/M5/M6/M7/M8 Done slices **plus** Active Project + Admin **HTTP** (synthetic fixtures): detail GETs, remaining mutations, COMPLETE readiness, quality evidence links, outbox enqueue — see History **2026-11-25** and **2026-11-26**
+- Tests @ HTTP tip / post-merge build: **Domain 231 + Application 194 + Integration 329 passed** (10 Integration skipped = Postgres gated)
+- Remaining solo blockers: wait/shared integrate only (**M0-17, M7-02, M7-11, M4-10, M5-13, M6-20**); optional thin gaps (WBS write HTTP, RFI, AI) not started
+- PR **#32** `dev2` → `develop`: conflicts resolved (`fd51151`); refresh mergeability on GitHub
 
 ### Next actions
 
 1. Wait Dev1 / Dev7 / multi-dev for M0-17, M7-02, M7-11, M4-10, M5-13, M6-20
-2. Keep PR review feedback loop; no Auth/MFA invention on Dev2
+2. Keep PR #32 review feedback loop; no Auth/MFA invention on Dev2
 3. Push this Dev2 log sync to `buildzync-second-brain` `dev-2` when asked
 
 ### Rules reminder (Dev2)
