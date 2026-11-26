@@ -14,6 +14,59 @@
 | **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **282/282 Tests Passed (100%)** & **159/159 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-023 Finance Tab, OWN-SCR-024 Milestone Claim Detail Screen, FinancialUtils integer minor units LKR exact decimal roundtrip, 3-category cost architecture (Base, Variation, Unforeseen), Claim Approval & Mandatory-reason Rejection, External Bank Remittance Form F13 with slip attachment selection/preview, separate Payment Sent vs PM Verified Receipt Reconciliation Status, duplicate reference guard, private drafts shielded |
 | **M6-14** — Owner Variation Review, Approve/Reject/Return & Contract Impact Summary | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **339/339 Tests Passed (100%)** & **193/193 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete implementation and testing of OWN-SCR-028 (Scope Variations List) and OWN-SCR-029 (Variation Detail & Contract Impact Decision). Strict at-most-once contract baseline mutation (`appliedToContract: true`), exact-version optimistic concurrency guard (`409 ConflictException`), mandatory non-empty rejection justification, clarification/return note workflow, Owner cancellation/withdrawal UI, Form F14 scope change proposal modal, resulting contract impact projection (Baseline + Approved Prior + Proposed = Projected Sum), integer minor units signed LKR arithmetic, private contractor draft shielding, zero analyzer issues. |
 | **M6-18** — Owner Project Chat, Decisions Inbox, Notification Deep Links & Wrong-Project Restrictions | **COMPLETED / UNIT_VERIFIED** | `dev6` (Commit `bbeb4dd`, Jira `BZSTD-101`) | Dev5 Foundation / Mock Workspace Repo | **46/46 Dedicated Tests Passed (100%)** & **239/239 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete authentic implementation, audit, and testing of OWN-SCR-025 (Actions Tab live counters & Notification Bell), OWN-SCR-026 (Owner Decision Centre), OWN-SCR-027 (Finish Decision Detail w/ 2–4 curated finish options, photo viewer modal, exact-version concurrency, mandatory rejection reason, standard material spec, and Form F13 advance bank remittance proof), OWN-SCR-030 (Project Messages w/ Lead PM context, pre-agreement dual confirmation lock, trilingual language filter bar Sinhala/Tamil/English, Form F18 voice notes sheet, AI draft polish, attachments, and idempotency retry), OWN-SCR-032 (Notification Centre w/ category tabs and deep-link routing), and AccessDeniedScreen (wrong-project security denial guard screen). |
+| **M8-03** — Owner Digital Handover Review, Request Correction, Acknowledgement & Contractor Review Portal | **COMPLETED / UNIT_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **37/37 Dedicated Tests Passed (100%)** & **276/276 Workspace Regression Tests Passed (100%)** & **Clean Analyze (0 Issues)** | Complete authentic implementation, audit, and verification of OWN-SCR-031 (Digital Handover Review Screen) and OWN-SCR-025 (Actions Hub Digital Handover navigation card w/ dynamic status badge). Exact-version optimistic concurrency guard (`409 ConflictException`), mandatory non-empty return reason validation (Form F11), Form F15 Contractor Review Portal (1-5 star ratings, highlight chips, written review comments), authoritative completion business gates (`simulateBackendCompleteProject`), strict explicit membership authorization allowlist, wrong-project 403 denial (`AccessDeniedScreen`), resource-level project binding, unpublished draft shielding, production simulation toolbar release safety (`!kReleaseMode`), statutory wording corrections (Owner acknowledgement != engineering certification), and canonical API v2.4 contract alignment (`/v1/...`). |
+
+---
+
+## 📢 M8-03 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. Prototype Match & UI Architecture (`lib/features/workspace/presentation/`)
+BuildZync Owner Prototype (`05_ui_ux/prototypes/flutter-owner-ui/lib/features/handover/digital_handover_screen.dart`) மற்றும் UI/UX Handover (`OWN-SCR-031`, `OWN-SCR-025`, Form F11, Form F15) ஆகியவற்றிற்கு 100% துல்லியமாக presentation components கட்டமைக்கப்பட்டது:
+- **`ActionsTabView` (`project_workspace_shell.dart` — `OWN-SCR-025`):**
+  - Project Workspace Shell-ல் Tab 4 (Actions)-ல் Digital Handover card இணைக்கப்பட்டது.
+  - `workspaceHandoverStatusBadgeProvider`-ஐப் பயன்படுத்தி live dynamic badges (`Ready for Review`, `Returned for Correction`, `Completed`, `In Preparation`) dynamic colors-உடன் display செய்யப்படுகிறது.
+  - Card tap செய்யும் போது `/project/:projectId/actions/handover` route-க்கு navigate ஆகிறது.
+- **`DigitalHandoverScreen` (`digital_handover_screen.dart` — `OWN-SCR-031`):**
+  - Route `/project/:projectId/actions/handover` மற்றும் `/workspace/:projectId/actions/handover` இரண்டிலும் இயங்குகிறது.
+  - **Package Header Card:** Version badge (`v1`, `v2`), "Final Stage" chip, submission date, மற்றும் municipal/authority compliance dossier summary container.
+  - **Completion & Closeout Checklist:** Statutory clearance items (Certificate of Conformity COC, Structural Engineer Sign-off, Electrical Clearance, Plumbing/Drainage Clearance, Municipal Authority Sign-off). Checklist item-ஐ tap செய்யும் போது `ModernDocumentViewerModal.show` மூலம் authentic document inspection வசதி.
+  - **Warranty & As-Built Document Viewers:** 10-Year Structural Guarantee Certificate, Roof & Waterproofing Warranty, As-Built Architectural/Structural/MEP Plans, மற்றும் Operation & Maintenance Manuals view/download simulation.
+  - **Outstanding Defects (Retained Liability):** Unresolved defect items (e.g. Defect #14) உள்ளபோது amber alert warning container தோன்றி, acknowledgement-ஐ block செய்கிறது (`canAcknowledge == false`).
+  - **Form F11 Return for Rectification:** Mandatory non-empty reason validation modal bottom sheet. Contractor rework-க்காக return செய்யும் போது status `returnedForCompletion`-க்கு மாறும்; returned package-ல் amber return reason banner தோன்றும்.
+  - **Exact-Version Handover Acknowledgement:** Optimistic locking concurrency check-உடன் confirmation dialog. Version mismatch ஏற்பட்டால் RFC 9457 `409 ConflictException` reload dialog தோன்றும்.
+  - **Form F15 Contractor Review Portal:** Handover acknowledge செய்யப்பட்டதும் 1–5 star interactive rating, highlight chips (On-Time Delivery, Clean Site Handover, High Quality Finishes), மற்றும் written feedback comment modal.
+  - **Handover & Completion History Timeline:** Submission, returns, revisions, acknowledgement, மற்றும் project completion events-ஐ immutable audit trail-ஆகக் காட்டும் timeline card.
+  - **Wrong-Project Security Denial:** Unauthorized / 403 access-ன் போது `AccessDeniedScreen` presentation guard.
+  - **Release Safety:** Developer & QA simulation toolbar `!kReleaseMode` மற்றும் `enableSimulationToolbar` மூலம் production release builds-ல் இருந்து completely isolate செய்யப்பட்டுள்ளது.
+
+### 2. Canonical API v2.4 Contract Alignment
+Canonical API v2.4 Endpoint Register (`BuildZync_API_v2.4_Complete_Endpoint_Register.csv`) மற்றும் OpenAPI 3.1 YAML அடிப்படையில் contracts முறைப்படுத்தப்பட்டது:
+- `GET /v1/projects/{projectId}/handover` -> Published latest package retrieval.
+- `POST /v1/owner/projects/{projectId}/handover/{handoverId}/respond` -> Unified canonical respond route (`decision: "Acknowledge" | "Return"`, `returnReason?`).
+- `POST /v1/owner/projects/{projectId}/review` -> Canonical `ReviewCreateRequest` DTO (`overall`, `punctuality`, `quality`, `budget`, `text`). Client submission-ல் `isReviewVerifiedByPlatform` ஆரம்பத்தில் `false` ஆக இருக்கும்; platform verification backend authority-ஆல் மட்டுமே நிகழும்.
+- `GET /v1/projects/{projectId}/review` -> Published contractor review query.
+- `GET /v1/projects/{projectId}/status-history` -> Project status transition audit timeline.
+
+### 3. Security Boundary & Authorization Hardening (`MockWorkspaceRepository`)
+- **Strict Explicit Membership:** Hardcoded blacklist நீக்கப்பட்டு, `_authorizedProjectsForOwner` allowlist மூலம் மட்டுமே access அனுமதிக்கப்படுகிறது. Unknown project IDs (e.g. `unrelated-valid-project-999`) மற்றும் foreign project IDs நேரடியாக `ForbiddenException(403)` raise செய்யும்.
+- **Resource-Level Binding:** Target `packageId` மற்றும் `projectId` match ஆகாவிடில் forged ID access தடுக்கப்படுகிறது (`NotFoundException` / `ForbiddenException`).
+- **Unpublished Package Shielding:** Draft handover packages (`isPublishedToOwner == false` / `status == HandoverStatus.draft`) Owner-க்கு காட்டப்படாமல் `ForbiddenException(403)` மூலம் தடுக்கப்படுகிறது.
+- **Revoked Membership Support:** `revokeProjectMembership(projectId)` மூலம் stale/revoked session access உடனடியாக முடக்கப்படுகிறது.
+
+### 4. Authoritative Completion Business Gates
+`MockWorkspaceRepository.simulateBackendCompleteProject()`-ல் production completion gates enforce செய்யப்பட்டது:
+- **Gate 1:** Handover package முறைப்படி Owner-ஆல் acknowledge செய்யப்படாவிட்டால் (`acknowledgedAt == null`), completion முடக்கப்பட்டு `StateError` raise செய்யப்படும்.
+- **Gate 2:** Outstanding defects ஏதேனும் நிலுவையில் இருந்தால் (`hasOutstandingDefects == true`), completion முடக்கப்படும்.
+- **Gate 3:** Mandatory closeout checklist items முழுமை பெறாவிட்டால் (`areAllRequiredChecklistItemsComplete == false`), completion முடக்கப்படும்.
+
+### 5. Comprehensive Test & Verification Evidence
+- **Dedicated M8-03 Test Suite:** **37 / 37 Tests Passed (100%)**
+  - `handover_repository_and_providers_test.dart`: 21 / 21 Passed
+  - `digital_handover_widget_test.dart`: 13 / 13 Passed
+  - `handover_actions_hub_widget_test.dart`: 3 / 3 Passed
+- **Full Workspace Regression Suite:** **276 / 276 Tests Passed (100%)** across all 28 test files.
+- **Static Code Analysis:** `flutter analyze lib/features/workspace test/features/workspace` -> **0 Issues Found!**
+- **Milestone Official Status:** `M8-03 UNIT_VERIFIED`
 
 ---
 
