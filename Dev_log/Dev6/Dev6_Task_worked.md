@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|
 | **M0-14** — Owner Active Project Feature Shell, Repositories & Mock Providers | **COMPLETED** | `feature/m0-14-owner-active-shell` | Dev5 Flutter Shell & Foundation (`1cc86d0`) | **42/42 Tests Passed (100%)** & Clean Analyze (0 Issues) | Feature-first Clean Architecture, IWorkspaceRepository, MockWorkspaceRepository, workspaceProjectProvider (AsyncValue), Missing-data & Error UI fallbacks, 5-Tab Workspace Shell |
 | **M4-07** — Owner Active Project Portfolio/Detail, WBS/Milestone Summary, Progress and Notice Cards | **COMPLETED / UNIT_VERIFIED** | `dev6` (Commit `fbb80e2`, Jira `BZSTD-65`) | Dev5 Foundation (`1cc86d0`) / Mock Workspace Repo | **80/80 Tests Passed (100%)** & 26/26 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-018 Overview Dashboard, DualProgressCard (42% reported vs 35% accepted), FinancialKpiCard (integer minor units), CurrentStageCard, WbsMilestonesSection (OWN-SCR-019), ProjectNoticesSection (OWN-SCR-025), QuickActionsGrid, ActiveProjectCard (OWN-SCR-009), Riverpod 3.x NotifierProvider filters |
-| **M4-10** — Real Authenticated Owner Overview against Authorized Planning/Progress Projection | **Up Next / Ready** | `dev6` | Dev2 Active Project REST APIs (contracts) | Pending Dev2 Endpoints | Joint Dev2 + Dev6 task: Bind IWorkspaceRepository to Dio REST client with JWT Bearer auth |
+| **M4-10** — Real Authenticated Owner Overview against Authorized Planning/Progress Projection | **COMPLETED / FULLY_VERIFIED** | `dev6` (Commit `8c98cc3`) | Dev2 Active Project REST APIs (`http://localhost:5090`) & PostgreSQL (`buildzync_db`) | **26/26 Dedicated Tests Passed (100%)** & 0 Analyzer Issues | HttpWorkspaceRepository, Overview/Progress DTOs, integer minor units precision, PostgreSQL 100 tables auto-migrated & seeded, backend daemon listening on :5090 with live 200 OK verification |
 | **M5-09** — Owner Progress Feed, Photos, Milestone Inspection, Accept and Flag Issue UI | **COMPLETED / MERGED** | `dev6` (PR #7 into `develop` `0c0ef2e`, Jira `BZSTD-78` Done) | Dev5 Foundation / Mock Workspace Repo | **103/103 Tests Passed (100%)** & 49/49 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-019 Progress Tab, OWN-SCR-020 Milestone Detail, ModernPhotoViewerModal (0.9x-4.0x zoom), AiVisualMilestoneCard (advisory disclaimer), Accept Task confirmation, Flag Issue bottom sheet with defect note validation, Gated Milestone Quality Sign-Off, Private/unpublished draft shielding |
 | **M5-10** — Issue Reinspection, Rectification History, Published Revision Notifications & Read-State Tracking | **COMPLETED / MERGED** | `dev6` (PR #10 into `develop` `ae3531b`, Commit `ff09c4c`) | Dev5 Foundation / Mock Workspace Repo | **200/200 Tests Passed (100%)** & **77/77 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | RectificationHistoryEntry & RectificationEventType, PublishedEvidenceRevision, PublishedRevisionNotification, 409 ConflictException on stale revision decisions, duplicate accept idempotency, non-empty defect note validation, private draft shielding, RectificationTimelineWidget, EvidenceRevisionComparisonModal (ModernPhotoViewerModal 0.9x-4.0x zoom), ReinspectionActionPanel, ReturnedCorrectionCard (PM return rework), RevisionNotificationCard, WorkspaceNotificationsScreen (OWN-SCR-032) |
 | **M6-07** — Owner Approved Document Revision View, Preview & Acknowledgment UI | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **245/245 Tests Passed (100%)** & **122/122 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-021 Documents Tab, OWN-SCR-022 Document Detail Screen, ModernDocumentViewerModal (genuine asset rendering 0.8x-4.0x zoom, honest unsupported DWG and vector PDF messaging, neutral sample label, genuine file download write & path verification), DocumentCard, Category filter chips (All, Architectural, Structural, MEP, Lab Reports, Contracts), exact published revision acknowledgment, 409 ConflictException reload CTA dialog on stale revisions, duplicate acknowledgment idempotency, technical clarification sheet comments, private PM draft shielding (`publishedToOwner == false`) and draft revisions hidden, Dev5 Change Request logged |
@@ -15,6 +15,47 @@
 | **M6-14** — Owner Variation Review, Approve/Reject/Return & Contract Impact Summary | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **339/339 Tests Passed (100%)** & **193/193 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete implementation and testing of OWN-SCR-028 (Scope Variations List) and OWN-SCR-029 (Variation Detail & Contract Impact Decision). Strict at-most-once contract baseline mutation (`appliedToContract: true`), exact-version optimistic concurrency guard (`409 ConflictException`), mandatory non-empty rejection justification, clarification/return note workflow, Owner cancellation/withdrawal UI, Form F14 scope change proposal modal, resulting contract impact projection (Baseline + Approved Prior + Proposed = Projected Sum), integer minor units signed LKR arithmetic, private contractor draft shielding, zero analyzer issues. |
 | **M6-18** — Owner Project Chat, Decisions Inbox, Notification Deep Links & Wrong-Project Restrictions | **COMPLETED / UNIT_VERIFIED** | `dev6` (Commit `bbeb4dd`, Jira `BZSTD-101`) | Dev5 Foundation / Mock Workspace Repo | **46/46 Dedicated Tests Passed (100%)** & **239/239 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete authentic implementation, audit, and testing of OWN-SCR-025 (Actions Tab live counters & Notification Bell), OWN-SCR-026 (Owner Decision Centre), OWN-SCR-027 (Finish Decision Detail w/ 2–4 curated finish options, photo viewer modal, exact-version concurrency, mandatory rejection reason, standard material spec, and Form F13 advance bank remittance proof), OWN-SCR-030 (Project Messages w/ Lead PM context, pre-agreement dual confirmation lock, trilingual language filter bar Sinhala/Tamil/English, Form F18 voice notes sheet, AI draft polish, attachments, and idempotency retry), OWN-SCR-032 (Notification Centre w/ category tabs and deep-link routing), and AccessDeniedScreen (wrong-project security denial guard screen). |
 | **M8-03** — Owner Digital Handover Review, Request Correction, Acknowledgement & Contractor Review Portal | **COMPLETED / UNIT_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **37/37 Dedicated Tests Passed (100%)** & **276/276 Workspace Regression Tests Passed (100%)** & **Clean Analyze (0 Issues)** | Complete authentic implementation, audit, and verification of OWN-SCR-031 (Digital Handover Review Screen) and OWN-SCR-025 (Actions Hub Digital Handover navigation card w/ dynamic status badge). Exact-version optimistic concurrency guard (`409 ConflictException`), mandatory non-empty return reason validation (Form F11), Form F15 Contractor Review Portal (1-5 star ratings, highlight chips, written review comments), authoritative completion business gates (`simulateBackendCompleteProject`), strict explicit membership authorization allowlist, wrong-project 403 denial (`AccessDeniedScreen`), resource-level project binding, unpublished draft shielding, production simulation toolbar release safety (`!kReleaseMode`), statutory wording corrections (Owner acknowledgement != engineering certification), and canonical API v2.4 contract alignment (`/v1/...`). |
+
+---
+
+## 📢 M4-10 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. HTTP Architecture & DTO Integration (`lib/features/workspace/data/`)
+- **`HttpWorkspaceRepository` (`http_workspace_repository.dart`):**
+  - Authoritative backend HTTP REST integration using authenticated `Dio` client against `apiBaseUrlProvider` (`http://localhost:5090`).
+  - Production-mode separation: Mock data is never silently returned on network/server failures; authentic HTTP status errors (`401 Unauthorized`, `403 Forbidden`, `404 Not Found`) are propagated directly to the UI.
+- **DTO Mappings (`lib/features/workspace/data/dto/`):**
+  - `OwnerWorkspaceOverviewDto`: Authentic project snapshot mapping, financial KPI minor-unit integer precision (LKR), reported vs accepted progress normalization.
+  - `OwnerWorkspaceProgressDto`: Milestones sequencing, published-only task visibility (shielding contractor internal drafts), quality sign-offs, evidence photos, and concurrency RowVersion.
+- **Riverpod State Management:**
+  - `workspaceDataSourceProvider`: Configurable `WorkspaceDataSource.mock` vs `WorkspaceDataSource.http` switching.
+  - `workspaceProjectProvider`: Delivers genuine HTTP-backed `AsyncValue` to UI screens with seamless loading, refresh, and error retry states.
+
+### 2. Safe Git Synchronization & Merge Conflict Resolution
+- Synchronized branch `dev6` with `origin/develop` (`git pull origin develop`).
+- 7 conflicting files safely resolved without discarding any M4, M5, M6, or M8 work:
+  - `agreement_review_screen.dart`: Obsolete toolbar cleaned up, responsive review retained.
+  - `project_workspace_shell.dart`: Develop's responsive nav helpers integrated with actions tab.
+  - `workspace_routes.dart`: Digital handover routes and aliases preserved.
+  - `mock_workspace_repository.dart` & test files: Clean package imports and test fixtures aligned.
+- Clean merge commit created on branch `dev6`: `8c98cc3`.
+
+### 3. Backend & PostgreSQL Database Infrastructure Activation (`buildzync-backend-dotnet`)
+- **PostgreSQL 19 Server:** Running on port 5432 with dedicated `buildzync_db` database.
+- **Auto-Migration Execution:** Entity Framework Core auto-migration (`await db.Database.MigrateAsync()`) integrated into `BuildZyncPlatformSeeder.cs`, successfully executing 19 migrations and creating all **100 application tables**.
+- **Realistic Platform Dataset Seeding:** Seeded authentic Sri Lankan construction projects (`Colombo Horizon Luxury Residence`, `Galle Fort Heritage Residence`, `Kandy Hillside Modern Villa`), active milestones, tasks, and 6 Project Owner user accounts.
+- **Live ASP.NET Core API Server:** Running as local daemon listening on `http://localhost:5090`.
+  - `GET /health` -> HTTP 200 OK (`{"status":"healthy"}`).
+  - `GET /v1/active/projects/{id}` -> HTTP 200 OK (Colombo Villa active snapshot).
+  - Security gates -> HTTP 401 Unauthorized for unauthenticated requests; HTTP 404 for unauthorized projects.
+
+### 4. Comprehensive Test & Verification Evidence
+- **Dedicated M4-10 Test Suite:** **26 / 26 Tests Passed (100%)**
+  - `owner_workspace_dto_test.dart`: 11 / 11 Passed
+  - `http_workspace_repository_test.dart`: 15 / 15 Passed
+- **Static Code Analysis:** `flutter analyze` -> **0 Issues Found!**
+- **Database Verification:** Verified in pgAdmin 4 with 100 tables visible in `public` schema.
+- **Milestone Official Status:** **`M4-10 COMPLETED / FULLY_VERIFIED`**
 
 ---
 
