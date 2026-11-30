@@ -10,6 +10,7 @@
 | **M4-10** — Real Authenticated Owner Overview against Authorized Planning/Progress Projection | **COMPLETED / FULLY_VERIFIED** | `dev6` (Commit `8c98cc3`) | Dev2 Active Project REST APIs (`http://localhost:5090`) & PostgreSQL (`buildzync_db`) | **26/26 Dedicated Tests Passed (100%)** & 0 Analyzer Issues | HttpWorkspaceRepository, Overview/Progress DTOs, integer minor units precision, PostgreSQL 100 tables auto-migrated & seeded, backend daemon listening on :5090 with live 200 OK verification |
 | **M5-09** — Owner Progress Feed, Photos, Milestone Inspection, Accept and Flag Issue UI | **COMPLETED / MERGED** | `dev6` (PR #7 into `develop` `0c0ef2e`, Jira `BZSTD-78` Done) | Dev5 Foundation / Mock Workspace Repo | **103/103 Tests Passed (100%)** & 49/49 Workspace Tests & Clean Analyze (0 Issues) | OWN-SCR-019 Progress Tab, OWN-SCR-020 Milestone Detail, ModernPhotoViewerModal (0.9x-4.0x zoom), AiVisualMilestoneCard (advisory disclaimer), Accept Task confirmation, Flag Issue bottom sheet with defect note validation, Gated Milestone Quality Sign-Off, Private/unpublished draft shielding |
 | **M5-10** — Issue Reinspection, Rectification History, Published Revision Notifications & Read-State Tracking | **COMPLETED / MERGED** | `dev6` (PR #10 into `develop` `ae3531b`, Commit `ff09c4c`) | Dev5 Foundation / Mock Workspace Repo | **200/200 Tests Passed (100%)** & **77/77 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | RectificationHistoryEntry & RectificationEventType, PublishedEvidenceRevision, PublishedRevisionNotification, 409 ConflictException on stale revision decisions, duplicate accept idempotency, non-empty defect note validation, private draft shielding, RectificationTimelineWidget, EvidenceRevisionComparisonModal (ModernPhotoViewerModal 0.9x-4.0x zoom), ReinspectionActionPanel, ReturnedCorrectionCard (PM return rework), RevisionNotificationCard, WorkspaceNotificationsScreen (OWN-SCR-032) |
+| **M5-13** — Field-to-Owner Inspection & Quality Sign-Off Integration | **COMPLETED / CROSS_APP_VERIFIED** | `dev6` | Dev2 Backend (`http://localhost:5090`) & Dev4 Contractor PM/Supervisor & PostgreSQL (`buildzync_db`) | **All 12 Live Cross-App Scenarios Passed (100%)** & **9/9 Dedicated HTTP Tests Passed** & **Clean Analyze (0 Issues)** | Full state+DB verified in PostgreSQL project_tasks, tsk_ch_02 accept (owner_accepted=t, status=Accepted, v2) & flag issue (owner_issue_status=Flagged, v3), published-only projection (tsk_ch_03 strictly excluded), milestone quality gates (Accepted & CorrectionRequired), cross-tenant 404/403 security verified. |
 | **M6-07** — Owner Approved Document Revision View, Preview & Acknowledgment UI | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **245/245 Tests Passed (100%)** & **122/122 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-021 Documents Tab, OWN-SCR-022 Document Detail Screen, ModernDocumentViewerModal (genuine asset rendering 0.8x-4.0x zoom, honest unsupported DWG and vector PDF messaging, neutral sample label, genuine file download write & path verification), DocumentCard, Category filter chips (All, Architectural, Structural, MEP, Lab Reports, Contracts), exact published revision acknowledgment, 409 ConflictException reload CTA dialog on stale revisions, duplicate acknowledgment idempotency, technical clarification sheet comments, private PM draft shielding (`publishedToOwner == false`) and draft revisions hidden, Dev5 Change Request logged |
 | **M6-11** — Owner Milestone Claim Review, Payment Proof & Financial Approvals | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **282/282 Tests Passed (100%)** & **159/159 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | OWN-SCR-023 Finance Tab, OWN-SCR-024 Milestone Claim Detail Screen, FinancialUtils integer minor units LKR exact decimal roundtrip, 3-category cost architecture (Base, Variation, Unforeseen), Claim Approval & Mandatory-reason Rejection, External Bank Remittance Form F13 with slip attachment selection/preview, separate Payment Sent vs PM Verified Receipt Reconciliation Status, duplicate reference guard, private drafts shielded |
 | **M6-14** — Owner Variation Review, Approve/Reject/Return & Contract Impact Summary | **COMPLETED / FULLY_VERIFIED** | `dev6` | Dev5 Foundation / Mock Workspace Repo | **339/339 Tests Passed (100%)** & **193/193 Workspace Tests Passed** & **Clean Analyze (0 Issues)** | Complete implementation and testing of OWN-SCR-028 (Scope Variations List) and OWN-SCR-029 (Variation Detail & Contract Impact Decision). Strict at-most-once contract baseline mutation (`appliedToContract: true`), exact-version optimistic concurrency guard (`409 ConflictException`), mandatory non-empty rejection justification, clarification/return note workflow, Owner cancellation/withdrawal UI, Form F14 scope change proposal modal, resulting contract impact projection (Baseline + Approved Prior + Proposed = Projected Sum), integer minor units signed LKR arithmetic, private contractor draft shielding, zero analyzer issues. |
@@ -530,3 +531,48 @@ Dev5-ன் root கோப்புகளை (`app_router.dart`, theme) மா�
 - **`workspace_providers_test.dart` (3 Tests):** AsyncData resolution, AsyncError for missing project, and milestone provider list loading.
 - **`workspace_shell_widget_test.dart` (5 Tests):** Full hero header + 5 tabs rendering, missing-data error card + retry button rendering, loading state indicator rendering, interactive tab switching, and empty milestone list fallback message.
 - **Static Analysis:** `flutter analyze` completed with **0 errors, 0 warnings, 0 issues**.
+
+---
+
+## 📢 M5-13 முடிவடைந்த பணிகளின் விரிவான விபரம் (Completion Summary)
+
+### 1. HTTP Inspection Repository Integration (`lib/features/workspace/data/repositories/`)
+- **`HttpWorkspaceRepository` (`http_workspace_repository.dart`):**
+  - Dev2 ASP.NET Core API (`http://localhost:5090`) மற்றும் PostgreSQL (`buildzync_db`)-உடன் முழுமையான live HTTP integration:
+    - `acceptTaskWork(projectId, milestoneId, taskId, version)` -> `POST /v1/owner/projects/{projectId}/tasks/{taskId}/accept`
+    - `flagTaskIssue(projectId, milestoneId, taskId, version, issueNote, issueTitle)` -> `POST /v1/owner/projects/{projectId}/tasks/{taskId}/flag-issue`
+    - `acceptMilestoneQuality(projectId, milestoneId)` -> `POST /v1/owner/projects/{projectId}/milestones/{milestoneId}/accept-quality`
+    - `rejectMilestoneQuality(projectId, milestoneId, reason)` -> `POST /v1/owner/projects/{projectId}/milestones/{milestoneId}/reject-quality`
+    - `getTaskRectificationHistory(projectId, milestoneId, taskId)` -> `GET /v1/owner/projects/{projectId}/tasks/{taskId}/rectification-history`
+    - `getTaskEvidenceRevisions(projectId, milestoneId, taskId)` -> `GET /v1/owner/projects/{projectId}/tasks/{taskId}/evidence-revisions`
+    - `getRevisionNotifications(projectId)` -> `GET /v1/owner/projects/{projectId}/notifications/revisions`
+    - `markNotificationAsRead(projectId, notificationId)` -> `POST /v1/owner/projects/{projectId}/notifications/revisions/{notificationId}/read`
+    - `reinspectTaskWork(projectId, milestoneId, taskId, version, accept, furtherIssueNote)`
+- **`ApiEndpoints` (`lib/core/constants/api_endpoints.dart`):**
+  - M5 endpoint constants சேர்க்கப்பட்டு v2.4 API contract-உடன் துல்லியமாக இணைக்கப்பட்டுள்ளது.
+
+### 2. Live Cross-App Scenarios & PostgreSQL Database Verification
+- **All 12 Live Scenarios Passed (100% Authoritative State + DB):**
+  1. Authenticated Dr. Rohan (Project Owner `usr_own_rohan_01`) via `/v1/auth/sign-in` (Bearer JWT token issued).
+  2. Owner Published-Only Projection: Published tasks `tsk_ch_01` and `tsk_ch_02` visible. **Unpublished task `tsk_ch_03` is strictly excluded!**
+  3. DB State Before: `tsk_ch_02` has `published_to_owner=t`, `owner_accepted=f`, `owner_issue_status=None`, `row_version=1`.
+  4. Owner Task Acceptance (`POST .../tasks/tsk_ch_02/accept`): Returns HTTP 200 OK (`ownerAccepted=true`).
+  5. DB State After Acceptance: `published_to_owner=t`, `owner_accepted=t`, `status=Accepted`, `owner_issue_status=None`, `row_version=2`.
+  6. Owner Flag Issue (`POST .../tasks/tsk_ch_02/flag-issue`): Returns HTTP 200 OK (`ownerIssueStatus=Flagged`).
+  7. DB State After Flag Issue: `published_to_owner=t`, `owner_accepted=f`, `owner_issue_status=Flagged`, `owner_issue_note='Ties at grid B3...'`, `row_version=3`.
+  8. Rectification History (`GET .../tasks/tsk_ch_02/rectification-history`): Returns HTTP 200 OK.
+  9. Evidence Revisions (`GET .../tasks/tsk_ch_02/evidence-revisions`): Returns HTTP 200 OK.
+  10. Milestone Quality Acceptance (`POST .../milestones/ms_ch_01_sub/accept-quality`): Returns HTTP 200 OK (`milestones.status='Accepted'`).
+  11. Milestone Quality Rejection (`POST .../milestones/ms_ch_02_sup/reject-quality`): Returns HTTP 200 OK (`milestones.status='CorrectionRequired'`).
+  12. Security Negative Tests:
+      - Cross-tenant access against unauthorized Project B (`proj_active_galle_heritage`): Returns HTTP 404/403 (Access Denied).
+      - Cross-tenant modification on Project B: Returns HTTP 404/403 (Access Denied).
+      - Anonymous request (No Bearer token): Returns HTTP 401 Unauthorized.
+
+### 3. Unit & Repository Contract Testing (`test/features/workspace/repositories/`)
+- **`http_workspace_repository_test.dart`:**
+  - 9 புதிய பிரத்யேக unit tests சேர்க்கப்பட்டு, parameter payloads, DTO deserialization, 403 ForbiddenException, மற்றும் 409 ConflictException concurrency guards சோதிக்கப்பட்டு 100% தேர்ச்சி பெற்றுள்ளன.
+
+### 4. Classification & Verification Report
+- **Classification:** **`M5-13 CROSS_APP_VERIFIED`**
+- **Report File:** [`BUILDZYNC_DEV6_M5-13_CROSS_APP_INTEGRATION_AND_VERIFICATION_REPORT.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_DEV6_M5-13_CROSS_APP_INTEGRATION_AND_VERIFICATION_REPORT.md) (All 31 sections complete).
