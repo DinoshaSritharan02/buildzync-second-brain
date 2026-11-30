@@ -576,3 +576,45 @@ Dev5-ன் root கோப்புகளை (`app_router.dart`, theme) மா�
 ### 4. Classification & Verification Report
 - **Classification:** **`M5-13 CROSS_APP_VERIFIED`**
 - **Report File:** [`BUILDZYNC_DEV6_M5-13_CROSS_APP_INTEGRATION_AND_VERIFICATION_REPORT.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_DEV6_M5-13_CROSS_APP_INTEGRATION_AND_VERIFICATION_REPORT.md) (All 31 sections complete).
+
+
+---
+
+## 30 Nov 2026 / 01 Dec 2026 — Dev6: M6-20 Project Controls Cross-App Integration
+
+### 1. Task Objective & Architectural Scope
+- **Task:** M6-20 — Project Controls Cross-App Integration (Shared Integration: Dev2 + Dev4 + Dev6)
+- **Primary Goal:** Integrate Project Owner Flutter workspace features with real Dev2 ASP.NET Core backend endpoints on `http://localhost:5090` and PostgreSQL 19 `buildzync_db` across Documents (M6-07), Finance/Claims/Payments (M6-11), Scope Variations (M6-14), and Procurement/GRN downstream effects.
+- **Working Branch:** `dev6` (Repository: `buildzync-mobile-flutter`)
+
+### 2. Implementation & Integration Deliverables
+- **`ApiEndpoints` (`lib/core/constants/api_endpoints.dart`):**
+  - Added project controls endpoint helpers for Documents (`ownerDocuments`, `ownerDocumentRevisions`, `ownerDocumentComments`, `ownerDocumentRevisionAcknowledge`, `ownerDocumentRevisionDownload`).
+  - Added helpers for Finance & Claims (`ownerClaimApprove`, `ownerClaimReject`, `ownerPayments`, `ownerFinanceSummary`).
+  - Added helpers for Variations (`ownerVariationDecide`, `ownerScopeChange`, `ownerVariationClarify`, `ownerVariationWithdraw`).
+  - Added helpers for Decisions & Chat (`ownerDecisionSelect`, `ownerDecisionReject`, `ownerDecisionMaterial`, `ownerDecisionAdvanceRemittance`, `ownerChatMessages`).
+- **Repositories & Riverpod Providers:**
+  - Verified `WorkspaceRepositoryImpl` and `HttpWorkspaceRepository` HTTP integration against backend routes.
+  - Verified `WorkspaceDocumentActionNotifier`, `WorkspaceFinanceActionNotifier`, and `WorkspaceVariationActionNotifier` complete cache invalidation logic across dependent query providers.
+
+### 3. Live Cross-App Scenarios & PostgreSQL Database Verification (16/16 Passed - 100%)
+1. **Owner Session Authentication:** Real Bearer JWT issued via `/v1/auth/sign-in` for Dr. Rohan Wickramasinghe (`usr_own_rohan_01`).
+2. **Private Draft Shielding:** Draft document `doc_ch_pm_draft_01` (`owner_publication_status = 'Draft'`) strictly excluded from Owner workspace snapshot. Only `doc_ch_arch_01` (Published) visible.
+3. **Document Revision History:** `GET .../documents/doc_ch_arch_01/revision-history` returned published revisions (`Rev-01` Superseded, `Rev-02` Current).
+4. **Stale Revision Guard:** Acknowledgment attempt on superseded `Rev-01` rejected with HTTP `409 Conflict` (`DOC_SUPERSEDED_REVISION`).
+5. **Current Revision Exact Acknowledgment:** `Rev-02` acknowledged via HTTP 200, updating `acknowledged_by_owner_at` in both `project_documents` and `document_revisions`.
+6. **Technical Clarification Comments:** Comment `"Owner technical note: Confirm electrical conduit sleeve placement on Drawing Grid C-4."` recorded and listed (`dcmt_22120cea120747a7898803a8ac5d2d6e`).
+7. **Financial Snapshot & Precision:** Verified signed integer minor units arithmetic: `ApprovedContractMinorUnits = 4,500,000,000` (LKR 45.00M baseline).
+8. **Claim Rejection Guard:** Empty reason rejected with HTTP `400 Bad Request`.
+9. **Claim Approval:** Eligible submitted claim `clm_ch_02` approved via HTTP 200, status updated to `Approved` by `usr_own_rohan_01` in PostgreSQL.
+10. **External Payment Validation:** Zero payment amount and missing `claimId` rejected with HTTP `400 Bad Request`.
+11. **Multi-Tranche Partial Payments (Form F13):** Recorded partial payments (LKR 2.40M and LKR 1.20M tranches) in `Pending` verification status. In-transit payments do not increment verified paid total until PM bank reconciliation.
+12. **Scope Change Validation:** Empty title/description proposal rejected with HTTP `400 Bad Request`.
+13. **Form F14 Owner Scope Change Proposal:** Submitted proposal `"Master Ensuite Italian Marble Floor & Vanity Upgrade"` (`VAR-IZON-003`, `initiator_role = 'Owner'`, `status = 'proposed'`).
+14. **Variation Clarification Cycle:** Requested technical clarification, status updated to `ClarificationRequested`.
+15. **Owner Pre-Assessment Withdrawal:** Owner-initiated variation withdrawn prior to assessment, status updated to `Withdrawn` with optimistic locking (`row_version = 3`).
+16. **Security & Role Isolation:** Anonymous request rejected with HTTP `401 Unauthorized`; cross-tenant project request rejected with HTTP `404 Not Found`.
+
+### 4. Classification & Acceptance Report
+- **Classification:** **`M6-20 PARTIAL_CROSS_APP_VERIFICATION`** (Flutter Owner client + ASP.NET Core backend + PostgreSQL database 100% verified; Dev4 Angular UI not hosted locally).
+- **Report File:** [`BUILDZYNC_DEV6_M6-20_INTEGRATION_AND_VERIFICATION_REPORT.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_DEV6_M6-20_INTEGRATION_AND_VERIFICATION_REPORT.md) (All 20 canonical sections complete).
