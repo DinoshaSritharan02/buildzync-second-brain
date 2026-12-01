@@ -618,3 +618,37 @@ Dev5-ன் root கோப்புகளை (`app_router.dart`, theme) மா�
 ### 4. Classification & Acceptance Report
 - **Classification:** **`M6-20 PARTIAL_CROSS_APP_VERIFICATION`** (Flutter Owner client + ASP.NET Core backend + PostgreSQL database 100% verified; Dev4 Angular UI not hosted locally).
 - **Report File:** [`BUILDZYNC_DEV6_M6-20_INTEGRATION_AND_VERIFICATION_REPORT.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_DEV6_M6-20_INTEGRATION_AND_VERIFICATION_REPORT.md) (All 20 canonical sections complete).
+
+
+---
+
+## 01 Dec 2026 — Dev6: M8-07 Active Project to Digital Handover End-to-End Regression Audit
+
+### 1. Scope & Dev6 Flutter Integration Hardening (`buildzync-mobile-flutter`, branch `dev6`)
+- **`lib/core/constants/api_endpoints.dart`:**
+  - Added canonical `ownerHandoverAcknowledge(projectId)` endpoint helper (`/v1/owner/projects/{projectId}/handover/acknowledge`).
+- **`lib/features/workspace/data/repositories/workspace_repository_impl.dart`:**
+  - Fixed `_mapError(DioException)` to return typed `BuildZyncException` subclasses (`UnauthorizedException` 401, `ForbiddenException` 403, `NotFoundException` 404, `ConflictException` 409) instead of flattening them into generic `ApiException`.
+  - Updated `acknowledgeHandoverPackage` and `returnHandoverForRectification` to transmit canonical `packageId`, `expectedVersion`, `decision`, `Idempotency-Key` header, and enforce mandatory non-empty return reasons client-side.
+  - Added defense-in-depth `ForbiddenException` shielding in `getDigitalHandoverPackage` to block unpublished Draft packages.
+- **`test/features/workspace/repositories/m8_07_handover_and_controls_http_regression_test.dart`:**
+  - Added 8 dedicated M8-07 HTTP handover & security regression tests (**8/8 Passed — 100%**).
+
+### 2. Verified Test Suites & Real Multi-Role Live API + PostgreSQL E2E
+- **Flutter Tests:**
+  - New M8-07 HTTP regression tests: **8/8 Passed**.
+  - Workspace suite (`flutter test --no-pub test/features/workspace/`): **312 Passed, 2 Failed** (1 `--no-pub` missing Dev5 `speech_to_text` package in `project_messages_widget_test.dart`; 1 pre-existing finder mismatch in `documents_tab_widget_test.dart:169`).
+  - Static analysis (`flutter analyze --no-pub`): **0 issues** in Dev6 `lib/features/workspace/`, `test/features/workspace/`, and `api_endpoints.dart`.
+- **Backend Tests (`dotnet test`):**
+  - `BuildZync.Domain.Tests`: **336/336 Passed**.
+  - `BuildZync.Application.Tests`: **266/266 Passed**.
+  - Total Backend Unit Suites: **602/602 Passed (100%)**. (`BuildZync.IntegrationTests` build blocked by locked `BuildZync.Api.dll` while live daemon ran on port 5090).
+- **Live Authenticated Multi-Role API + PostgreSQL E2E (5 Real `/v1/auth/sign-in` Actors, 43 Scenarios):**
+  - **37/43 Passed** across Owner (`usr_own_rohan_01`), Contractor PM (`usr_pm_crest_01`), Wrong-Org PM (`usr_pm_southern_03`), Assigned Supervisor (`usr_sup_sunil_01`), and Cross-Org Supervisor (`usr_sup_nimal_04`).
+  - Verified live Supervisor Daily Report submit $\rightarrow$ PM return $\rightarrow$ Supervisor resubmit (v2) $\rightarrow$ PM publish; Supervisor task submit (hidden from Owner) $\rightarrow$ PM publish $\rightarrow$ Owner Flag Issue $\rightarrow$ PM rectification dispatch (`RCT-004`) $\rightarrow$ Supervisor revised evidence $\rightarrow$ PM republish $\rightarrow$ Owner reinspect & accept (`tsk_ch_03`); PO issuance (`po_06c89d16ef0a44`) $\rightarrow$ PM/Owner/Cross-Org GRN 403 guards $\rightarrow$ Assigned Supervisor GRN discrepancy (`GRN-20261201-001-E32A`) $\rightarrow$ PM resolution; duplicate variation baseline 409; stale document revision 409; cross-project deep-link 403; handover publish/return/republish/review (Form F15); and 401/403/404/revoked-session security guards.
+  - **7 Real Dev2 Backend Defects Reproduced & Logged:** `BZ-BUG-DEV2-M5-001`, `BZ-BUG-DEV2-M5-002` (both still reproducible), plus new defects `BZ-BUG-DEV2-M8-001`, `BZ-BUG-DEV2-M8-002` (P0 Security), `BZ-BUG-DEV2-M8-004`, `BZ-BUG-DEV2-M8-005` (P0 M8-04 Completion Gate), and `BZ-BUG-DEV2-M8-006`.
+- **Dev4 Angular Suite:** **BLOCKED** (`buildzync-web-contractor` not cloned locally; ports 4200/4300 closed).
+
+### 3. Classification & Report Reference
+- **Classification:** **`M8-07 PARTIALLY_VERIFIED`**
+- **Report File:** [`BUILDZYNC_DEV6_M8-07_ACTIVE_TO_HANDOVER_E2E_REGRESSION_REPORT.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_DEV6_M8-07_ACTIVE_TO_HANDOVER_E2E_REGRESSION_REPORT.md) (All 38 canonical sections complete).
