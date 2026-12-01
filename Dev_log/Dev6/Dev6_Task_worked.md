@@ -652,3 +652,28 @@ Dev5-ன் root கோப்புகளை (`app_router.dart`, theme) மா�
 ### 3. Classification & Report Reference
 - **Classification:** **`M8-07 PARTIALLY_VERIFIED`**
 - **Report File:** [`BUILDZYNC_DEV6_M8-07_ACTIVE_TO_HANDOVER_E2E_REGRESSION_REPORT.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_DEV6_M8-07_ACTIVE_TO_HANDOVER_E2E_REGRESSION_REPORT.md) (All 38 canonical sections complete).
+
+
+---
+
+## 01 Dec 2026 — Dev6: M8-10 Client Route, State, EN/TA/SI Localization, Accessibility & Responsive Regression
+
+### 1. Verified Dev6 Client Fixes Implemented (`buildzync-mobile-flutter`, branch `dev6`)
+- **Document Download Regression (`BZ-BUG-DEV6-M8-001`):** Wired `onDownload` callback in `DocumentsTabView` $\rightarrow$ `DocumentCard` $\rightarrow$ `ModernDocumentViewerModal`, restoring the `"Download File"` action and fixing `documents_tab_widget_test.dart:169`.
+- **Logout & Account-Switch Cache Isolation (`BZ-BUG-DEV6-M8-002`):** Added `workspaceAuthSessionKeyProvider` in `workspace_providers.dart` watching `authNotifierProvider` inside `workspaceRepositoryProvider` and `ownerProjectsProvider`, guaranteeing protected workspace caches invalidate automatically on sign-out or user switch.
+- **Route Tab Sync & Multilingual TabBar Scaling (`BZ-BUG-DEV6-M8-003`):** Added `didUpdateWidget` tab sync and `TextScaler`-aware `_SliverTabBarDelegate` height in `ProjectWorkspaceShell`.
+- **EN / TA / SI Workspace Localization (`BZ-BUG-DEV6-M8-004`):** Added 24 canonical workspace & construction-control keys across `lib/l10n/app_en.arb`, `app_ta.arb`, and `app_si.arb` (84 total keys per locale; 100% key and placeholder parity), regenerated via `flutter gen-l10n`, and wired `AppLocalizations` into `ProjectWorkspaceShell`, `WorkspaceErrorView`, and `WorkspaceLoadingView`.
+- **Accessibility Semantics & Unlabeled IconButtons (`BZ-BUG-DEV6-M8-005`):** Added `Semantics(liveRegion: true)` / `Semantics(header: true)` / $\ge 48\text{dp}$ buttons to loading/error views, added descriptive `tooltip:` labels to all **22 unlabeled `IconButton`s** across 11 Dev6 screens/modals, and upgraded Form F15 review stars in `DigitalHandoverScreen` to 44x44dp touch targets with star-rating labels.
+- **Responsive `RenderFlex` Overflows (`BZ-BUG-DEV6-M8-006..009`):** Fixed horizontal overflows in `DualProgressCard` (429px/55px), `FinancialKpiCard` (141px/312px), `CurrentStageCard` (90px/125px/193px), and `FinanceTabView` (34px).
+- **Dedicated M8-10 Regression Suite (`test/features/workspace/m8_10_client_quality_regression_test.dart`):** Added 15 automated tests covering GoRouter workspace routes, Riverpod logout/project isolation, EN/TA/SI ARB parity & runtime rendering, narrow/landscape/text-scaled responsive checks, accessibility semantics/touch targets, and Offline/401/403/404/409 error recovery.
+
+### 2. Verified Test Execution Evidence
+- **`flutter test --no-pub test/features/workspace/`:** **335 / 335 Passed (100.0%)**, 0 Failed, 0 Skipped.
+- **`flutter analyze --no-pub`:** **0 issues** across all Dev6 workspace, localization, and test files (7 pre-existing Dev5 warnings/infos in non-Dev6 files).
+- **`flutter test --no-pub` (Full Repo):** **542 Passed** + 3 pre-existing Dev5 failures (`file_storage_repository_test.dart` x1, `project_draft_unit_test.dart` x2).
+- **Cross-Team Blockers Logged:** Dev5 shared widget overflow (`BZ-BUG-DEV5-M8-001` in `lib/shared/widgets/dual_progress_bar.dart:35`), Dev3/Dev4 (`buildzync-web-contractor`) and Dev7 (`buildzync-web-admin`) unavailable locally, and physical Android TalkBack manual execution pending device attachment.
+
+### 3. Classification & Deliverable References
+- **Classification:** **`M8-10 DEV6_UNIT_VERIFIED`**
+- **Quality Report:** [`BUILDZYNC_DEV6_M8-10_CLIENT_QUALITY_AND_REGRESSION_REPORT.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_DEV6_M8-10_CLIENT_QUALITY_AND_REGRESSION_REPORT.md) (38 sections)
+- **Shared Matrix:** [`BUILDZYNC_M8-10_SHARED_CLIENT_TEST_MATRIX.md`](file:///C:/Users/DELL/.gemini/antigravity/brain/304c5435-9aae-461b-ad4b-e02ef6bb46cc/BUILDZYNC_M8-10_SHARED_CLIENT_TEST_MATRIX.md)
