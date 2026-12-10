@@ -1,0 +1,15 @@
+﻿id,decision,owner,impact,status
+DEC-NFR-01,"SLO/SLI: availability, API/app p95/p99 and health checks",Engineering+Operations,No numeric service promise until measured/approved,OPEN
+DEC-NFR-02,"Expected concurrent users, data growth, photo/file ceilings, device/network test baseline",Product+Engineering,Capacity and performance test workloads blocked,OPEN
+DEC-NFR-03,"PostgreSQL RPO/RTO, object backup retention, offsite/immutable backup and DR exercise frequency",Operations+Security,No production restore commitment,OPEN
+DEC-NFR-04,Precise retention/delete/export/legal hold by workforce/GPS/files/AI/finance and backup exception,Privacy+Legal,Personal data purge SLA incomplete,OPEN
+DEC-NFR-05,"Financial tax, rounding, retentions, claim allocation and external proof sufficiency",Product+Finance+Legal,No unapproved money calculation policy,OPEN
+DEC-NFR-06,"Google OIDC clients, redirect allowlist, session TTL, staff Google linking, recovery",Security+Engineering,OIDC production configuration incomplete,OPEN
+DEC-NFR-07,"Admin MFA recovery, re-enrollment, step-up actions and metadata allowlist",Security+Product,Privileged access policy incomplete,OPEN
+DEC-NFR-08,"Privacy-safe logging, Admin audit export access and observability retention",Security+Operations,No logging vendor config as approved,OPEN
+DEC-NFR-09,"Hosting region, cloud, object store, email/SMS/push, AI provider, external provider contracts",Engineering+Operations,Infrastructure selection and data transfer review pending,OPEN
+DEC-NFR-10,"AI provider, prompts/model retention, token budget, embedding model/dimension, AI evaluation thresholds",AI+Privacy+Engineering,Model operation budgets & quality thresholds pending,OPEN
+DEC-NFR-11,"Accessibility signoff level, EN/TA/SI complete localization, supported device/browser list",UX+QA+Product,A11Y and compat support targets pending,OPEN
+DEC-NFR-12,"Engineer invite/permissions, Contractor private project Owner-link flow, 3 extra AI feature activation",Product+Security,Feature flags off until approved,OPEN
+DEC-NFR-13,All provisional API v2.4 DTO schemas and unregistered Admin/Owner/Contractor actions,API+Product+QA,Client contract tests not fully executable,OPEN
+DEC-NFR-14,"Alert severity thresholds, on-call coverage, incident communication and change approvals",Operations+Security,Incident/operations service target pending,OPEN

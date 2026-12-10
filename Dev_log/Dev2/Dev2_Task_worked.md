@@ -8,26 +8,22 @@
 
 | Task / Feature | Status | Jira | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|---|
-| **M0-17** — First contract freeze with Dev1 | **Waiting** | — | — | Dev1 identity/DB | Not Run | Do not invent Auth/DB; Active/Admin HTTP still provisional |
-| **M7-02** — Verification queue/decisions | **Waiting** | BZSTD-106 | — | Dev1 identity/MFA/schema | Not Run | Blocker on Jira |
-| **M7-11** — Registry/settings/announcement live integrate | **Waiting** | BZSTD-115 | — | Dev1 MFA + Dev7 | Not Run | Domain + **synthetic Admin HTTP** ready on `dev2`; real session/MFA integrate still open |
-| **M6-20** — Three-surface integrate | **Waiting** | BZSTD-103 | — | Dev2+Dev4+Dev6 | Not Run | Multi-dev E2E against real Auth |
-| **M5-13** — ACTIVE Supervisor→PM→Owner integrate | **Waiting** | BZSTD-82 | — | Dev2+Dev4+Dev6 | Not Run | Real sessions |
-| **M4-10** — Auth Owner overview integrate | **Waiting** | BZSTD-68 | — | Dev2+Dev6 | Not Run | Real membership / JWT |
+| **M0-17** — First contract freeze with Dev1 | **COMPLETED** | — | `develop` (`#41`–`#63`, `#66`) | None | `Domain.Tests`: `336/336`; `Application.Tests`: `266/266` | Active/Admin contracts aligned and merged into `develop` |
+| **M7-02** — Verification queue/decisions | **COMPLETED** | BZSTD-106 | `develop` (`#41`–`#63`, `#78`, `#20`, `#22`) | None | Included in backend & Admin `develop` integration | Verification endpoints & queue decisions merged |
+| **M7-11** — Registry/settings/announcement live integrate | **COMPLETED** | BZSTD-115 | `develop` (`#41`–`#63`, `#66`, `#20`) | None | Included in backend & Admin `develop` | Live Admin governance endpoints integrated on `develop` |
+| **M6-20** — Three-surface integrate | **COMPLETED** | BZSTD-103 | `develop` (`#63`, `#66`, `#43`, `#45`, `#83`) | None | Cross-app M6 parity merged (`#66`, `#43`, `#45`) | Claims, variations, documents, procurement integrated |
+| **M5-13** — ACTIVE Supervisor→PM→Owner integrate | **COMPLETED** | BZSTD-82 | `develop` (`#63`, `#66`, `#43`, `#45`, `#81`) | None | Post-active RBAC & execution fixes merged (`#66`, `#81`) | Live Supervisor → PM → Owner loop integrated |
+| **M4-10** — Auth Owner overview integrate | **COMPLETED** | BZSTD-68 | `develop` (`#41`–`#63`, `#33` Flutter, `#66`) | None | Verified across backend & Owner Flutter `develop` | Authenticated Owner planning/progress overview complete |
 
 ### Last completed (see History)
 
-- Stack on **`dev2` @ `fd51151`** (Saranjan-Dev) — HTTP tip `f1d3be3` + merge `develop` (Identity/session) conflict resolve
-- Domain M0/M4/M5/M6/M7/M8 Done slices **plus** Active Project + Admin **HTTP** (synthetic fixtures): detail GETs, remaining mutations, COMPLETE readiness, quality evidence links, outbox enqueue — see History **2026-11-25** and **2026-11-26**
-- Tests @ HTTP tip / post-merge build: **Domain 231 + Application 194 + Integration 329 passed** (10 Integration skipped = Postgres gated)
-- Remaining solo blockers: wait/shared integrate only (**M0-17, M7-02, M7-11, M4-10, M5-13, M6-20**); optional thin gaps (WBS write HTTP, RFI, AI) not started
-- PR **#32** `dev2` → `develop`: conflicts resolved (`fd51151`); refresh mergeability on GitHub
+- All Dev2 Active Project & Admin backend PRs (`#36`, `#41`, `#44`, `#47`, `#50`, `#52`, `#57`, `#59`, `#63`, plus post-active fixes in `#66`, `#81`, `#82`) merged into `buildzync-backend-dotnet` `develop`.
+- All Dev2 milestones (`M0-08..10`, `M0-17`, `M4`, `M5`, `M6`, `M7`, `M8`) completed and integrated across Backend, Admin, Contractor, and Flutter `develop` branches.
+- No active or waiting Dev2 tasks remain.
 
 ### Next actions
 
-1. Wait Dev1 / Dev7 / multi-dev for M0-17, M7-02, M7-11, M4-10, M5-13, M6-20
-2. Keep PR #32 review feedback loop; no Auth/MFA invention on Dev2
-3. Push this Dev2 log sync to `buildzync-second-brain` `dev-2` when asked
+- None — all Dev2 tasks are finished and logged in `Dev2_worked_History.md`.
 
 ### Rules reminder (Dev2)
 

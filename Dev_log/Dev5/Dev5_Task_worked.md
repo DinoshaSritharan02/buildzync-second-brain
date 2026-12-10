@@ -5,10 +5,10 @@
 
 | Task / Feature | Status | Branch / PR | Dependency | Test Result | Notes |
 |---|---|---|---|---|---|
-| **M0-13** — Owner Flutter Foundation, Shell & Design Tokens | **COMPLETED** | `dev5` | None | **27/27 Tests Passed (100%)** & Clean Analyze (0 Issues) | Feature-first Clean Architecture, GoRouter, Riverpod, Material 3 ThemeData, Tokens, Formatters, Reusable Widgets |
-| **M0-16** — Shared Frontend Contract Alignment | **COMPLETED** | `dev5` | Dev1 (Backend), Dev3 (Contractor), Dev7 (Admin) | **Passed** (RFC 7807 ProblemDetails + LKR Minor Units + Active Fixture) | Cross-app baseline frozen |
-| **M1-06** — Owner Google Auth & Onboarding UI (Prototype Aligned) | **COMPLETED (PROTOTYPE_VERIFIED)** | `feature/m1-owner-auth` | Dev1 M1-01 / M1-04 backend endpoints | **54/54 Tests Passed (100%)** & Clean Analyze (0 Issues) | Exact Project Owner Prototype visual styling applied to OWN-SCR-001, 002, 003, 004, and 033; Google OIDC, onboarding form (25 districts, LK phone, consent), profile screen, Riverpod session, protected GoRouter guards |
-| **M1-09** — Shared Real Auth Integration (Dev1 + Dev3 + Dev5) | **BLOCKED (Client Seam Ready)** | `feature/m1-owner-auth` | Dev1 live deployed identity endpoints (`POST /v1/auth/google/*`) | **Unit Verified via FakeAuthRepository** | Owner client remote data source (`AuthRemoteDataSource`) and DTOs implemented to API v2.4 spec. Live integration blocked awaiting Dev1 server deployment |
+| **M0-13** — Owner Flutter Foundation, Shell & Design Tokens | **COMPLETED** | `develop` (`dev5`) | None | **27/27 Tests Passed (100%)** & Clean Analyze (0 Issues) | Feature-first Clean Architecture, GoRouter, Riverpod, Material 3 ThemeData, Tokens, Formatters, Reusable Widgets |
+| **M0-16** — Shared Frontend Contract Alignment | **COMPLETED** | `develop` (`dev5`) | None | **Passed** (RFC 7807 ProblemDetails + LKR Minor Units + Active Fixture) | Cross-app baseline frozen |
+| **M1-06** — Owner Google Auth & Onboarding UI (Prototype Aligned) | **COMPLETED (VERIFIED)** | `develop` (`450eb18` / `#43`) | None | **551/551 Tests Passed** (`#43` tip parity) | Exact Project Owner Prototype visual styling applied to OWN-SCR-001, 002, 003, 004, and 033; Google OIDC, onboarding form, profile screen, Riverpod session, protected GoRouter guards |
+| **M1-09, M2-07, M2-08 & M3-05** — Real Auth Integration, Project Draft Wizard, Tenders, Quotations & Agreement Review | **COMPLETED** | `develop` (`4ef9caf` / `#9`, `9578dbb` / `#11`, `d066301` / `#14`, `450eb18` / `#43`, `89d5873` / `#46`, `b3811a8` / `#48`, `ebd7835` / `#49`) | None | **551/551 Test Parity** (`450eb18` / `#43`); live quotation refresh & AI UI fixes (`#46`, `#48`, `#49`) | Completed full M1–M3 Owner Flutter flows, live Render API integration, AI 06 explainer, View Quotation action button, live auto-refresh Owner quotation inbox, plus cross-app testing (`web-contractor` `#55`–`#56`, `backend` `#49`/`#72`/`#73`); no active Dev5 tasks remain |
 
 ---
 

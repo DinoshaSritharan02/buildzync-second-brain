@@ -108,3 +108,23 @@ When moving, approving, replacing, or freezing a source, add an entry like this 
 ```
 
 **Never delete traceable old versions without an archive decision. Never mark `IMPLEMENTED_VERIFIED` based only on an MD/PDF or a mock screenshot.**
+
+### 2026-11-26 — M2 core wire contract C1–C10
+- Old version / path: API v2.4 register and OpenAPI ProblemDetails.errorCode
+- New version / exact relative path: `02_architecture/api-contracts/v2.4/BuildZync_Final_Shared_API_Contract_v2.4_Corrected/BuildZync_API_v2.4/BuildZync_API_v2.4_Complete_Endpoint_Register.csv` and the same folder's OpenAPI `ProblemDetails.code`
+- Review/approval owner(s): Dev1, under user-reported Dev3 and Dev5 delegation. Delegation evidence PENDING. No separate Dev3 or Dev5 signature.
+- Decision/contract maturity: CONTRACT_READY for the limited rows named in DEC-M2-CORE-2026-11-26. Remaining M2 rows stay DESIGN_PROPOSED.
+- Path verification: PATH_VERIFIED in this workspace on 2026-11-26
+- Affected Devs / API DTOs / migrations / statuses / tests: Dev1, Dev3, Dev5. No migration.
+- Review/PR reference (real link or `PENDING`): PENDING
+- Archived old source path (if superseded): prior register cells remain in git history
+
+### 2026-11-30 — M0-17 (`D1–D13`), M5-14 (`media_upload_intents`), M6-21 Tax/Rounding Policy & Schema Uniqueness (Migration 20)
+- Old version / path: `OPEN_POLICY` placeholders in `LkrMinorUnits.cs`, overloaded `'intent://'` keys in `file_assets`, and `OPEN` rows in `docs/m0-17-approval-matrix.md` & `docs/database/proposals/2026-11-29-m5-14-*.md` / `2026-11-29-m6-21-*.md`
+- New version / exact relative path: `09_decisions/decision_register.md` (`DEC-D1-D13-2026-11-30`, `DEC-M5-14-SCHEMA-2026-11-30`, `DEC-M6-21-POLICY-2026-11-30`, `DEC-M2-M6-UNIQUENESS-2026-11-30`) paired with `buildzync-backend-dotnet` Migration `20261130083011_AddM5MediaUploadIntentsM6FinanceAndUniqueConstraints` (`20` migrations, `100` tables, `300` foreign keys)
+- Review/approval owner(s): Product Owner / Dev1 (user-authorized on `2026-11-30`)
+- Decision/contract maturity: APPROVED for backend schema, LKR Commercial HalfUp rounding/tax rules, and `D1–D13` backend/shared boundaries; external binaries/credentials (`pgvector` `B13`, R2 `SecretAccessKey`, live LLM/OAuth providers) remain externally gated
+- Path verification: PATH_VERIFIED in this workspace on `2026-11-30`
+- Affected Devs / API DTOs / migrations / statuses / tests: Dev1, Dev2, Dev3–Dev7; Migration `20`; `M5SchemaGovernanceTests`, `M6SchemaGovernanceTests`, `M0FoundationTests`, `M0SchemaGovernanceTests`, `M004MigrationAcceptanceTests`, `M6MoneyIntegrityTests`
+- Review/PR reference (real link or `PENDING`): `new-dev01` / Jira `BZSTD-26`, `BZSTD-83`, `BZSTD-104`, `BZSTD-127`
+- Archived old source path (if superseded): prior `2026-11-29` `19`-migration / `99`-table baseline preserved in `M0FoundationTests` hash table and git history

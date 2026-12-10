@@ -33,6 +33,7 @@
 
 | Date | Completed Task | PR / Commit | Tests | What was done (detail) |
 |---|---|---|---|---|
+| **2026-12-09** | **Dev2 Final Completion (`M0-17`, `M4-10`, `M5-13`, `M6-20`, `M7-02`, `M7-11`, `M8` Post-Active Integration)** | `buildzync-backend-dotnet` `develop` (`#36`, `#41`, `#44`, `#47`, `#50`, `#52`, `#57`, `#59`, `d3f9d4b` / `#63`, `61df579` / `#66`, `19b74ba` / `#81`, `4f833bb` / `#82`) | `BuildZync.sln` build clean; `Domain.Tests`: `336/336`; `Application.Tests`: `266/266` | Merged all Dev2 Active Project and Admin governance HTTP modules to `develop`, integrated with live auth/PostgreSQL across Owner Flutter (`#33`, `#43`), Contractor Web (`#45`), and Admin Web (`#20`), resolved post-active RBAC/handover defects (`#66`), WBS task assignee resolution (`#81`), and supervisor invite activation links (`#82`). |
 | **2026-11-19** | **net8.0 retarget** (shared TFM) | Later superseded by develop .NET 10; was on `7b8f2b6` | Covered at push | Temporary Dev2 net8 pin; **superseded 2026-11-22** when merging `develop` (.NET 10). |
 | **2026-11-19** | **M0-08** — Active Project provisional contracts + `/v1/active` skeletons | On `origin/dev2` (via stack → `2bede01`) | Included in suite | `ActiveProjectSnapshotDto` + summaries; `ActiveProjectEndpointExtensions` 501; **not frozen** OpenAPI. |
 | **2026-11-19** | **M0-09** — Admin Governance provisional contracts + `/v1/admin` skeletons | On `origin/dev2` → `2bede01` | Included | Admin registry/dashboard DTOs; 501 skeletons; MFA-gated Admin projection policy. |
@@ -105,14 +106,6 @@
 | **2026-11-26** | **M8-04 HTTP** — COMPLETE readiness preflight | `f1d3be3` → `fd51151` | Completion ITs | `GET …/complete-readiness` evaluates milestone / open-issue / finance gates (409-shaped codes, no mutate). |
 | **2026-11-26** | **Merge `develop` → `dev2`** (PR #32 conflict clear) | `fd51151` | API build green | Kept Dev2 Active/Admin HTTP on 27 add/add conflicts; absorbed develop Identity/session (M1) surface. |
 
-### Intentionally NOT done by Dev2 yet
+### Remaining items
 
-| Task | Why noted |
-|---|---|
-| **M0-17** | First contract freeze with Dev1 — waiting Dev1 identity/DB baseline; HTTP shapes still provisional |
-| **M7-02** | Verification queue/decisions — needs Dev1 identity/schema |
-| **M7-11** | Live session/MFA + registry/settings/announcement **production** integrate — Dev1 MFA + Dev7; synthetic Admin HTTP ≠ M7-11 Done |
-| **M4-10 / M5-13 / M6-20** | Multi-dev real Auth/session E2E |
-| **M4-01 HTTP write** | Domain validator only — no WBS mutation service/HTTP |
-| **Technical RFI HTTP** | Entity only — no domain service yet |
-| AI-gated forecasts | Capability gate remains off |
+- None — all Dev2 tasks (`M0-17`, `M4-10`, `M5-13`, `M6-20`, `M7-02`, `M7-11`, `M8`) are finished and merged into `develop`.

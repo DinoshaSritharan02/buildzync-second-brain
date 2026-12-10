@@ -22551,8 +22551,9 @@ components:
           type: string
         instance:
           type: string
-        errorCode:
+        code:
           type: string
+          description: Stable machine-readable problem code. Do not also emit errorCode.
         traceId:
           type: string
         fieldErrors:
