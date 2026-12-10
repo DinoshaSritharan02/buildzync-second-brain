@@ -6,3 +6,4 @@
 
 | Date | Requested Change | Affected Dev(s) | Reason / Impact | Status / Approval |
 |---|---|---|---|---|
+| 2026-12-06 | Relocate `Company Profile` & `Settings & Language` to `ContractorShell` sidebar, move `Sign Out` to sidebar footer, and remove topbar profile dropdown | Dev3, Dev4 (Shared `ContractorShell`) | Requested workspace navigation simplification keeping existing `/contractor/profile` and `/contractor/settings` routes & RBAC guards intact (`1b1dbef`) | **COMPLETED** (`DEV1-Final-Testing` `1b1dbef`; `11/11` shell/i18n tests passed, clean `ng build`) |

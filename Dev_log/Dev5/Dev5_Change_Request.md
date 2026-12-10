@@ -6,3 +6,4 @@
 
 | Date | Requested Change | Affected Dev(s) | Reason / Impact | Status / Approval |
 |---|---|---|---|---|
+| 2026-11-24 | Add `path_provider` and vector PDF rendering package (`pdfx` or `flutter_pdfview`) to `pubspec.yaml` | Dev5, Dev6 | Required for in-app native vector PDF sheet preview and canonical OS downloads path resolution for Owner Document Vault (M6-07). | **RESOLVED / COMPLETED** (Integrated across Flutter `develop` `#12`–`#49`) |
